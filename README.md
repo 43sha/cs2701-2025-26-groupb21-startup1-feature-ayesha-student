@@ -13,33 +13,35 @@ Use this template to inform your clients about:
 
 ---
 
-## Group number : 
-
+## Group number : B21
 ---
 
 ---
 
-## Start-up : (Start-up 1/Start-up 2) 
+## Start-up : Start-up 1 
 
 ---
 
 ### Start-up Members:
 
-Name | Student ID | Feature Contribution |
------|------------|--------------|
+Name  | Student ID | Feature Contribution |
+Aishka|  2407169   |--------------|
+Ayesha|  2421306   |--------------|
+Josie |  2412544   |--------------|
+Ehsan |  2456473   |--------------|
 
 
 ---
 
-## Project Idea:
+## Project Idea: Funding and Grant Finder
 
-### UN Sustainable Development Goal number: 
+### UN Sustainable Development Goal number: 9
 
-### Problem Statement: 
+### Problem Statement: Students with creative ideas in tech and design often lack access to prototyping resources.
 
-### Motivation:
+### Motivation: 
 
-### Features:
+### Features: 
 
 ---
 
