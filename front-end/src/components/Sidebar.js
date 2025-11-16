@@ -4,6 +4,7 @@ function Sidebar({ onNavigate, onLogout, currentSection }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'users', label: 'Users' },
+    { id: 'analytics', label: 'Analytics' },
     { id: 'settings', label: 'Settings' },
     { id: 'reports', label: 'Reports' }
   ];

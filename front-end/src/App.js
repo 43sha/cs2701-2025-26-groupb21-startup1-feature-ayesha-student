@@ -5,6 +5,7 @@ import Dashboard from './components/Dashboard';
 import Users from './components/Users';
 import Settings from './components/Settings';
 import Reports from './components/Reports';
+import Analytics from './components/Analytics';
 
 function App() {
   const [currentSection, setCurrentSection] = useState('dashboard');
@@ -19,6 +20,8 @@ function App() {
         return <Settings />;
       case 'reports':
         return <Reports />;
+      case 'analytics':
+        return <Analytics />;
       default:
         return <Dashboard />;
     }
