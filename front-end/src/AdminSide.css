@@ -213,3 +213,103 @@ body {
     background-color: #f8d7da;
     color: #721c24;
 }
+
+.status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Full Width Chart */
+.chart-card.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Leaderboard Styles */
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.leader-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #fdfdfd;
+    border: 1px solid #ecf0f1;
+}
+
+.leader-rank {
+    font-weight: 700;
+    color: #2c3e50;
+    width: 40px;
+}
+
+.leader-name {
+    flex: 1;
+    margin-left: 10px;
+    color: #34495e;
+}
+
+.leader-value {
+    font-weight: 700;
+    color: #2ecc71;
+}
+
+/* Funnel Visualization */
+.funnel-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.funnel-stage {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.funnel-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    min-height: 60px;
+}
+
+.funnel-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.funnel-count {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.funnel-conversion {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Compact Table Styles */
+.data-table.compact-table {
+    font-size: 13px;
+}
+
+.data-table.compact-table th,
+.data-table.compact-table td {
+    padding: 8px;
+}
