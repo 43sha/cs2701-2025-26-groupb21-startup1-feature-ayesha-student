@@ -70,7 +70,62 @@ function Reports() {
     },
   ];
 
+  // Mock users database for demo moderation actions
+  const initialUsers = {
+    'USER-1234': {
+      id: 'USER-1234',
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      status: 'Active',
+      registered: '2024-03-12',
+      lastActive: '2025-11-15',
+      projects: 3,
+      bio: 'Student studying computer science. Interested in community projects.'
+    },
+    'USER-5678': {
+      id: 'USER-5678',
+      name: 'Bob Johnson',
+      email: 'bob.johnson@example.com',
+      status: 'Active',
+      registered: '2023-08-01',
+      lastActive: '2025-11-10',
+      projects: 6,
+      bio: 'Claims management background; now crowdfunding projects.'
+    },
+    'USER-9012': {
+      id: 'USER-9012',
+      name: 'Diana Prince',
+      email: 'diana.prince@example.com',
+      status: 'Banned',
+      registered: '2022-12-05',
+      lastActive: '2025-11-12',
+      projects: 1,
+      bio: 'Account suspended due to prior harassment policy violations.'
+    },
+    'USER-3456': {
+      id: 'USER-3456',
+      name: 'Frank Miller',
+      email: 'frank.miller@example.com',
+      status: 'Active',
+      registered: '2024-06-20',
+      lastActive: '2025-11-11',
+      projects: 0,
+      bio: 'Suspected duplicate accounts; under investigation.'
+    },
+    'USER-7890': {
+      id: 'USER-7890',
+      name: 'Henry Clark',
+      email: 'henry.clark@example.com',
+      status: 'Active',
+      registered: '2021-07-30',
+      lastActive: '2025-11-05',
+      projects: 2,
+      bio: 'Has prior warning for plagiarism.'
+    }
+  };
+
   const [reports, setReports] = useState(initialReports);
+  const [users, setUsers] = useState(initialUsers);
   const [selectedReport, setSelectedReport] = useState(null);
   const [filterStatus, setFilterStatus] = useState('All');
   const [filterSeverity, setFilterSeverity] = useState('All');
@@ -123,47 +178,58 @@ function Reports() {
   };
 
   const confirmAction = () => {
-    if (modalAction === 'ban') {
-      const updatedReports = reports.map((r) =>
-        r.id === selectedReport.id
-          ? { ...r, actions: [...r.actions, 'Banned'], status: 'Resolved' }
-          : r
-      );
-      setReports(updatedReports);
-      alert(`✓ User ${selectedReport.reportedUser} has been banned.`);
-    } else if (modalAction === 'delete') {
-      const updatedReports = reports.map((r) =>
-        r.id === selectedReport.id
-          ? { ...r, actions: [...r.actions, 'Account Deleted'], status: 'Resolved' }
-          : r
-      );
-      setReports(updatedReports);
-      alert(`✓ Account for ${selectedReport.reportedUser} has been deleted.`);
-    } else if (modalAction === 'approve') {
-      const updatedReports = reports.map((r) =>
-        r.id === selectedReport.id
-          ? { ...r, status: 'Approved', actions: [...r.actions, 'Approved'] }
-          : r
-      );
-      setReports(updatedReports);
-      alert(`✓ Report ${selectedReport.id} has been approved.`);
-    } else if (modalAction === 'reject') {
-      const updatedReports = reports.map((r) =>
-        r.id === selectedReport.id
-          ? { ...r, status: 'Resolved', actions: [...r.actions, 'Rejected'] }
-          : r
-      );
-      setReports(updatedReports);
-      alert(`✓ Report ${selectedReport.id} has been rejected.`);
-    } else if (modalAction === 'warning') {
-      const updatedReports = reports.map((r) =>
-        r.id === selectedReport.id
-          ? { ...r, actions: [...r.actions, 'Warning Issued'], status: 'Resolved' }
-          : r
-      );
-      setReports(updatedReports);
-      alert(`✓ Warning sent to ${selectedReport.reportedUser}.`);
+    if (!selectedReport) return;
+
+    const updatedReports = reports.map((r) => {
+      if (r.id !== selectedReport.id) return r;
+      let newActions = [...r.actions];
+      let newStatus = r.status;
+
+      if (modalAction === 'ban') {
+        newActions.push('Banned');
+        newStatus = 'Resolved';
+      } else if (modalAction === 'delete') {
+        newActions.push('Account Deleted');
+        newStatus = 'Resolved';
+      } else if (modalAction === 'approve') {
+        newActions.push('Approved');
+        newStatus = 'Approved';
+      } else if (modalAction === 'reject') {
+        newActions.push('Rejected');
+        newStatus = 'Resolved';
+      } else if (modalAction === 'warning') {
+        newActions.push('Warning Issued');
+        newStatus = 'Resolved';
+      }
+
+      return { ...r, actions: newActions, status: newStatus };
+    });
+
+    setReports(updatedReports);
+
+    // Apply changes to mock user DB when banning or deleting
+    if (modalAction === 'ban' || modalAction === 'delete') {
+      const uid = selectedReport.userId;
+      setUsers((prev) => {
+        const copy = { ...prev };
+        if (copy[uid]) {
+          copy[uid] = {
+            ...copy[uid],
+            status: modalAction === 'ban' ? 'Banned' : 'Deleted',
+            lastAction: modalAction === 'ban' ? 'Banned by moderator' : 'Account deleted by moderator',
+          };
+        }
+        return copy;
+      });
     }
+
+    // Friendly feedback
+    if (modalAction === 'ban') alert(`✓ User ${selectedReport.reportedUser} has been banned.`);
+    if (modalAction === 'delete') alert(`✓ Account for ${selectedReport.reportedUser} has been deleted.`);
+    if (modalAction === 'approve') alert(`✓ Report ${selectedReport.id} has been approved.`);
+    if (modalAction === 'reject') alert(`✓ Report ${selectedReport.id} has been rejected.`);
+    if (modalAction === 'warning') alert(`✓ Warning sent to ${selectedReport.reportedUser}.`);
+
     setShowModal(false);
     setModalAction(null);
   };
@@ -273,6 +339,43 @@ function Reports() {
                 <span className="detail-value">{selectedReport.issue}</span>
               </div>
             </div>
+          </div>
+
+          {/* User Mini-Profile */}
+          <div className="details-section">
+            <h4>User Profile</h4>
+            {users[selectedReport.userId] ? (
+              <div className="user-profile">
+                <div className="profile-row">
+                  <div>
+                    <strong>{users[selectedReport.userId].name}</strong>
+                    <div className="subtle">{users[selectedReport.userId].email}</div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div className="status-badge" style={{ backgroundColor: users[selectedReport.userId].status === 'Active' ? '#2ecc71' : users[selectedReport.userId].status === 'Banned' ? '#e74c3c' : '#95a5a6' }}>
+                      {users[selectedReport.userId].status}
+                    </div>
+                    <div className="subtle">Registered: {users[selectedReport.userId].registered}</div>
+                  </div>
+                </div>
+                <div className="profile-details">
+                  <div className="detail-item">
+                    <span className="detail-label">Last Active:</span>
+                    <span className="detail-value">{users[selectedReport.userId].lastActive}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Projects:</span>
+                    <span className="detail-value">{users[selectedReport.userId].projects}</span>
+                  </div>
+                  <div className="detail-item" style={{ gridColumn: '1 / -1' }}>
+                    <span className="detail-label">Bio:</span>
+                    <span className="detail-value">{users[selectedReport.userId].bio}</span>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p>User profile not found.</p>
+            )}
           </div>
 
           {/* Description */}
