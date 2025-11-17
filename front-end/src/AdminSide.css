@@ -772,3 +772,29 @@ body {
 .modal-buttons .btn {
     padding: 10px 20px;
 }
+
+/* Quick action buttons in report rows */
+.btn-quick {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-quick:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+
+.btn-quick.ban { background-color: #e74c3c; }
+.btn-quick.ban:hover { background-color: #c0392b; }
+.btn-quick.delete { background-color: #c0392b; }
+.btn-quick.delete:hover { background-color: #a93226; }
+
+/* Tweak small spacing in report row right area */
+.report-row-right .btn-quick { margin-left: 6px; }

@@ -290,6 +290,20 @@ function Reports() {
                   <span className="status-badge" style={{ backgroundColor: statusColors[report.status] }}>
                     {report.status}
                   </span>
+                  <button
+                    className="btn-quick ban"
+                    title={`Ban ${report.reportedUser}`}
+                    onClick={() => handleActionClick('ban', report)}
+                  >
+                    🚫
+                  </button>
+                  <button
+                    className="btn-quick delete"
+                    title={`Delete ${report.reportedUser}`}
+                    onClick={() => handleActionClick('delete', report)}
+                  >
+                    🗑️
+                  </button>
                   <button className="btn-view" onClick={() => setSelectedReport(report)}>
                     View Details
                   </button>
@@ -375,6 +389,36 @@ function Reports() {
               </div>
             ) : (
               <p>User profile not found.</p>
+            )}
+          </div>
+
+          {/* Additional Report Metadata */}
+          <div className="details-section">
+            <h4>Report Metadata</h4>
+            <div className="details-grid">
+              <div className="detail-item">
+                <span className="detail-label">Reporter Contact:</span>
+                <span className="detail-value">{selectedReport.reporterContact || '—'}</span>
+              </div>
+              <div className="detail-item">
+                <span className="detail-label">IP Address:</span>
+                <span className="detail-value">{selectedReport.ipAddress || '—'}</span>
+              </div>
+              <div className="detail-item">
+                <span className="detail-label">Location:</span>
+                <span className="detail-value">{selectedReport.location || '—'}</span>
+              </div>
+              <div className="detail-item">
+                <span className="detail-label">Associated Reports:</span>
+                <span className="detail-value">{selectedReport.associatedReports ?? 0}</span>
+              </div>
+            </div>
+
+            {selectedReport.conversationExcerpt && (
+              <div style={{ marginTop: 12 }}>
+                <strong>Conversation Excerpt</strong>
+                <div className="description-text" style={{ marginTop: 8 }}>{selectedReport.conversationExcerpt}</div>
+              </div>
             )}
           </div>
 
