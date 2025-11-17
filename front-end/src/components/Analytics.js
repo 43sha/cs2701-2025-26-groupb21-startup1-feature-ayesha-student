@@ -4,9 +4,6 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   AreaChart,
   Area,
   XAxis,
@@ -19,17 +16,6 @@ import {
 
 // Analytics focused on sponsor funding for student projects
 function Analytics() {
-  // ==================== FUNDS OVER TIME ====================
-  const fundsOverTime = [
-    { month: 'Jan', funds: 8000 },
-    { month: 'Feb', funds: 12000 },
-    { month: 'Mar', funds: 17000 },
-    { month: 'Apr', funds: 24000 },
-    { month: 'May', funds: 30000 },
-    { month: 'Jun', funds: 42000 },
-    { month: 'Jul', funds: 51000 },
-  ];
-
   // ==================== TOP 5 PROJECT CATEGORIES ====================
   const topCategories = [
     { category: 'AI/ML', totalFunds: 52000, projectsCount: 8, avgGrant: 6500 },
@@ -59,14 +45,6 @@ function Analytics() {
     { month: 'May', grantsCount: 22, totalAmount: 54000, approved: 18, pending: 3, rejected: 1 },
     { month: 'Jun', grantsCount: 20, totalAmount: 48000, approved: 16, pending: 3, rejected: 1 },
     { month: 'Jul', grantsCount: 24, totalAmount: 62000, approved: 20, pending: 3, rejected: 1 },
-  ];
-
-  // ==================== DONOR DISTRIBUTION BY TYPE ====================
-  const donorType = [
-    { name: 'Corporate', value: 55, color: '#3498db' },
-    { name: 'Alumni', value: 20, color: '#2ecc71' },
-    { name: 'Grants', value: 15, color: '#e74c3c' },
-    { name: 'Individual', value: 10, color: '#f39c12' },
   ];
 
   // ==================== CHANNEL BREAKDOWN ====================
@@ -146,59 +124,18 @@ function Analytics() {
         </div>
       </div>
 
-      {/* ============ 1. FUNDS OVER TIME (Line Chart) ============ */}
+      {/* ============ 2. TOP 5 PROJECT CATEGORIES (Bar Chart) ============ */}
       <div className="card chart-card full-width">
-        <h3>Funds Raised Over Time</h3>
+        <h3>Top 5 Project Categories by Funding</h3>
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={fundsOverTime}>
+          <BarChart data={topCategories} layout="vertical" margin={{ left: 100 }}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" />
-            <YAxis />
+            <XAxis type="number" />
+            <YAxis dataKey="category" type="category" width={95} />
             <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
-            <Legend />
-            <Line type="monotone" dataKey="funds" stroke="#2ecc71" strokeWidth={3} name="Total Funds" dot={{ r: 4 }} />
-          </LineChart>
+            <Bar dataKey="totalFunds" fill="#3498db" name="Total Funds" />
+          </BarChart>
         </ResponsiveContainer>
-      </div>
-
-      {/* ============ 2. TOP 5 PROJECT CATEGORIES (Bar Chart + Table) ============ */}
-      <div className="charts-container">
-        <div className="card chart-card">
-          <h3>Top 5 Project Categories by Funding</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={topCategories} layout="vertical" margin={{ left: 100 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" />
-              <YAxis dataKey="category" type="category" width={95} />
-              <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
-              <Bar dataKey="totalFunds" fill="#3498db" name="Total Funds" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="card">
-          <h3>Category Details</h3>
-          <table className="data-table compact-table">
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Funds</th>
-                <th>Projects</th>
-                <th>Avg Grant</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topCategories.map((cat, idx) => (
-                <tr key={idx}>
-                  <td>{cat.category}</td>
-                  <td>${cat.totalFunds.toLocaleString()}</td>
-                  <td>{cat.projectsCount}</td>
-                  <td>${cat.avgGrant.toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </div>
 
       {/* ============ 3. USER GROWTH & ENGAGEMENT (Area Chart with Multiple Lines) ============ */}
@@ -288,29 +225,6 @@ function Analytics() {
               );
             })}
           </div>
-        </div>
-
-        {/* ============ 7. DONOR DISTRIBUTION BY TYPE (Pie Chart) ============ */}
-        <div className="card chart-card">
-          <h3>Donor Distribution by Type</h3>
-          <ResponsiveContainer width="100%" height={280}>
-            <PieChart>
-              <Pie
-                data={donorType}
-                cx="50%"
-                cy="50%"
-                labelLine={false}
-                label={({ name, value }) => `${name}: ${value}%`}
-                outerRadius={90}
-                dataKey="value"
-              >
-                {donorType.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
         </div>
       </div>
 
