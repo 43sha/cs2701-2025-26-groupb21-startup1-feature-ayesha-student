@@ -9,13 +9,17 @@ function Dashboard() {
       underReview: 1,
       approved: 1,
       rejected: 0,
-      topBudget: '$200,000'
+      topBudget: '$200,000',
+      avgBudget: '$71,000',
+      totalFunded: '$355,000'
     },
     reports: {
       total: 25,
       unreviewed: 8,
       critical: 3,
       resolved: 12,
+      thisWeek: 7,
+      avgResolutionTime: '2.5 days',
       recent: [
         { id: 'RPT-001', type: 'Harassment', severity: 'High' },
         { id: 'RPT-002', type: 'Fraud', severity: 'Critical' },
@@ -26,21 +30,31 @@ function Dashboard() {
       active: 1234,
       banned: 12,
       flagged: 8,
-      newThisWeek: 45
+      newThisWeek: 45,
+      retention: '94.2%',
+      avgSessionTime: '18 min',
+      topCountry: 'United Kingdom'
     },
-    system: {
-      status: 'Operational',
-      uptime: '99.8%',
-      lastBackup: 'Today at 02:00 AM',
-      timestamp: new Date().toLocaleString()
-    }
+    analytics: {
+      conversionRate: '8.3%',
+      bounceRate: '12.5%',
+      averageValue: '$4,250',
+      engagementScore: '7.8/10',
+      topReferrer: 'Direct',
+      peakHour: '2-3 PM'
+    },
+    trending: [
+      { name: 'Computer Science', count: 3, trend: 'up' },
+      { name: 'Engineering', count: 2, trend: 'up' },
+      { name: 'Business', count: 1, trend: 'stable' }
+    ]
   });
 
   return (
     <>
       <div className="header">
         <h2>Dashboard Overview</h2>
-        <p className="timestamp">Last updated: {dashboardData.system.timestamp}</p>
+        <p className="timestamp">Last updated: {new Date().toLocaleString()}</p>
       </div>
 
       {/* Top KPI Cards */}
@@ -72,12 +86,12 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="kpi-card kpi-system">
-          <div className="kpi-icon">⚙️</div>
+        <div className="kpi-card kpi-analytics">
+          <div className="kpi-icon">📊</div>
           <div className="kpi-content">
-            <h3>System</h3>
-            <div className="kpi-value">{dashboardData.system.status}</div>
-            <div className="kpi-subtext">Uptime: {dashboardData.system.uptime}</div>
+            <h3>Conversion</h3>
+            <div className="kpi-value">{dashboardData.analytics.conversionRate}</div>
+            <div className="kpi-subtext">Engagement: {dashboardData.analytics.engagementScore}</div>
           </div>
         </div>
       </div>
@@ -161,35 +175,95 @@ function Dashboard() {
               <span className="value success">{dashboardData.users.newThisWeek}</span>
             </div>
             <div className="summary-item">
-              <span className="label">Flagged:</span>
-              <span className="value warning">{dashboardData.users.flagged}</span>
+              <span className="label">Retention Rate:</span>
+              <span className="value success">{dashboardData.users.retention}</span>
             </div>
             <div className="summary-item">
-              <span className="label">Banned:</span>
-              <span className="value critical">{dashboardData.users.banned}</span>
+              <span className="label">Avg Session:</span>
+              <span className="value">{dashboardData.users.avgSessionTime}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Top Country:</span>
+              <span className="value">{dashboardData.users.topCountry}</span>
             </div>
           </div>
         </div>
 
-        {/* System Health */}
+        {/* Analytics Performance */}
         <div className="card summary-card">
-          <h3>🔧 System Health</h3>
+          <h3>📈 Performance Metrics</h3>
           <div className="summary-content">
             <div className="summary-item">
-              <span className="label">Status:</span>
-              <span className="value success">● {dashboardData.system.status}</span>
+              <span className="label">Conversion Rate:</span>
+              <span className="value success">{dashboardData.analytics.conversionRate}</span>
             </div>
             <div className="summary-item">
-              <span className="label">Uptime:</span>
-              <span className="value">{dashboardData.system.uptime}</span>
+              <span className="label">Bounce Rate:</span>
+              <span className="value warning">{dashboardData.analytics.bounceRate}</span>
             </div>
             <div className="summary-item">
-              <span className="label">Last Backup:</span>
-              <span className="value">{dashboardData.system.lastBackup}</span>
+              <span className="label">Engagement Score:</span>
+              <span className="value">{dashboardData.analytics.engagementScore}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Average Value:</span>
+              <span className="value">{dashboardData.analytics.averageValue}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Peak Hour:</span>
+              <span className="value">{dashboardData.analytics.peakHour}</span>
             </div>
           </div>
-          <div className="health-indicator">
-            <div className="health-bar" style={{width: '99.8%', backgroundColor: '#2ecc71'}}></div>
+        </div>
+
+        {/* Sponsor Insights */}
+        <div className="card summary-card">
+          <h3>💼 Sponsor Insights</h3>
+          <div className="summary-content">
+            <div className="summary-item">
+              <span className="label">Total Sponsors:</span>
+              <span className="value">{dashboardData.sponsors.total}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Total Funded:</span>
+              <span className="value success">{dashboardData.sponsors.totalFunded}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Average Budget:</span>
+              <span className="value">{dashboardData.sponsors.avgBudget}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Highest Budget:</span>
+              <span className="value">{dashboardData.sponsors.topBudget}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Pending Approvals:</span>
+              <span className="value warning">{dashboardData.sponsors.pending}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Trending Focus Areas */}
+        <div className="card summary-card">
+          <h3>🎯 Trending Focus Areas</h3>
+          <div className="summary-content">
+            {dashboardData.trending.map((area, i) => (
+              <div key={i} className="summary-item">
+                <span className="label">{area.name}:</span>
+                <div className="trend-item">
+                  <span className="value">{area.count} sponsors</span>
+                  <span className={`trend-indicator ${area.trend}`}>{area.trend === 'up' ? '📈' : '➡️'}</span>
+                </div>
+              </div>
+            ))}
+            <div className="summary-item">
+              <span className="label">Avg Resolution:</span>
+              <span className="value success">{dashboardData.reports.avgResolutionTime}</span>
+            </div>
+            <div className="summary-item">
+              <span className="label">Reports This Week:</span>
+              <span className="value">{dashboardData.reports.thisWeek}</span>
+            </div>
           </div>
         </div>
       </div>

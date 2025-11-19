@@ -94,8 +94,8 @@ body {
     border-left-color: #3498db;
 }
 
-.kpi-card.kpi-system {
-    border-left-color: #2ecc71;
+.kpi-card.kpi-analytics {
+    border-left-color: #1abc9c;
 }
 
 .kpi-icon {
@@ -300,6 +300,16 @@ body {
     border-radius: 6px;
     background-color: #2ecc71;
     transition: all 0.3s;
+}
+
+.trend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trend-indicator {
+    font-size: 16px;
 }
 
 /* ====================================== */
