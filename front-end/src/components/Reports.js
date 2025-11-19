@@ -8,12 +8,23 @@ function Reports() {
       reportedUser: 'John Doe',
       userId: 'USER-1234',
       reportedBy: 'Alice Smith',
-      reportDate: '2025-11-16',
+      reporterContact: 'alice.smith@example.com',
+      reportDate: '2025-11-16 13:22',
       issue: 'Inappropriate project description',
       severity: 'Medium',
       status: 'Pending',
-      description: 'User posted a project with offensive language and discriminatory content.',
+      description: 'User posted a project with offensive language and discriminatory content. Example excerpt shown below.',
+      conversationExcerpt: "\"This project is for people like X and they should not get help\" — posted in project description.",
+      ipAddress: '82.45.12.101',
+      location: 'London, UK',
+      associatedReports: 2,
+      lastActive: '2025-11-15',
       evidence: ['Screenshot-1.png', 'Screenshot-2.png', 'Project-Link'],
+      evidenceContent: {
+        'Screenshot-1.png': '[Image - Screenshot of project description with offensive content]',
+        'Screenshot-2.png': '[Image - Screenshot of user profile with inappropriate language]',
+        'Project-Link': 'https://example.com/projects/123'
+      },
       actions: [],
     },
     {
@@ -21,12 +32,22 @@ function Reports() {
       reportedUser: 'Bob Johnson',
       userId: 'USER-5678',
       reportedBy: 'Charlie Brown',
-      reportDate: '2025-11-15',
+      reporterContact: 'charlie.brown@example.com',
+      reportDate: '2025-11-15 09:04',
       issue: 'Fraud - Fake funding claims',
       severity: 'High',
       status: 'In Review',
-      description: 'User claims to have received funding that doesn\'t exist. Evidence shows inconsistent information.',
+      description: 'User claims to have received funds which do not match platform records. Bank-like documents appear altered.',
+      conversationExcerpt: '"I received 10k from sponsor XYZ" — private message that doesn\'t match records.',
+      ipAddress: '185.62.47.20',
+      location: 'Manchester, UK',
+      associatedReports: 4,
+      lastActive: '2025-11-10',
       evidence: ['Email-Screenshot.pdf', 'Bank-Statement-Fake.jpg'],
+      evidenceContent: {
+        'Email-Screenshot.pdf': '[PDF - Email claiming $10,000 received from unknown sponsor]',
+        'Bank-Statement-Fake.jpg': '[Image - Doctored bank statement screenshot]'
+      },
       actions: [],
     },
     {
@@ -34,12 +55,32 @@ function Reports() {
       reportedUser: 'Diana Prince',
       userId: 'USER-9012',
       reportedBy: 'Eve Wilson',
-      reportDate: '2025-11-14',
+      reporterContact: 'eve.wilson@example.com',
+      reportDate: '2025-11-14 18:40',
       issue: 'Harassment and bullying',
       severity: 'High',
       status: 'Resolved',
       description: 'User sent harassing messages to other students, creating hostile environment.',
+      conversationExcerpt: '"You are worthless" — multiple chat messages directed at a user.',
+      ipAddress: '213.14.77.38',
+      location: 'Leeds, UK',
+      associatedReports: 1,
+      lastActive: '2025-11-12',
       evidence: ['Chat-Log-1.txt', 'Chat-Log-2.txt', 'Complaint-Letter.pdf'],
+      evidenceContent: {
+        'Chat-Log-1.txt': `2025-11-10 14:22 - John Doe: You are worthless
+2025-11-10 14:23 - System: Message flagged
+2025-11-10 14:24 - John Doe: Nobody wants you here
+2025-11-10 14:25 - Sarah Lee: Please stop this
+2025-11-10 14:26 - John Doe: Get out of our community
+2025-11-10 14:27 - Admin: User warned`,
+        'Chat-Log-2.txt': `2025-11-11 09:15 - John Doe: You're a disgrace
+2025-11-11 09:16 - John Doe: Everyone agrees
+2025-11-11 09:18 - Mike Torres: This is harassment
+2025-11-11 09:20 - John Doe: I don't care
+2025-11-11 09:22 - Admin: Escalated to moderation`,
+        'Complaint-Letter.pdf': '[PDF Document - Formal complaint from affected user]'
+      },
       actions: ['Banned', 'Email Sent'],
     },
     {
@@ -47,12 +88,22 @@ function Reports() {
       reportedUser: 'Frank Miller',
       userId: 'USER-3456',
       reportedBy: 'Grace Lee',
-      reportDate: '2025-11-13',
+      reporterContact: 'grace.lee@example.com',
+      reportDate: '2025-11-13 11:03',
       issue: 'Multiple duplicate accounts',
       severity: 'Low',
       status: 'Pending',
       description: 'User appears to have created multiple accounts to manipulate voting.',
+      conversationExcerpt: null,
+      ipAddress: '45.33.21.8',
+      location: 'Bristol, UK',
+      associatedReports: 3,
+      lastActive: '2025-11-11',
       evidence: ['Account-List.jpg', 'IP-Analysis.pdf'],
+      evidenceContent: {
+        'Account-List.jpg': '[Image - List of flagged accounts with matching details]',
+        'IP-Analysis.pdf': '[PDF Document - IP tracking analysis showing same network for 3 accounts]'
+      },
       actions: [],
     },
     {
@@ -60,12 +111,23 @@ function Reports() {
       reportedUser: 'Henry Clark',
       userId: 'USER-7890',
       reportedBy: 'Iris Johnson',
-      reportDate: '2025-11-12',
+      reporterContact: 'iris.johnson@example.com',
+      reportDate: '2025-11-12 15:28',
       issue: 'Plagiarized project description',
       severity: 'Medium',
       status: 'Approved',
       description: 'Project description copied directly from another student\'s submission without attribution.',
+      conversationExcerpt: null,
+      ipAddress: '91.102.11.56',
+      location: 'London, UK',
+      associatedReports: 1,
+      lastActive: '2025-11-05',
       evidence: ['Original-Project.pdf', 'Plagiarized-Project.pdf', 'Similarity-Report.pdf'],
+      evidenceContent: {
+        'Original-Project.pdf': '[PDF - Original project by another student dated 2024-09-01]',
+        'Plagiarized-Project.pdf': '[PDF - Flagged project dated 2025-01-15 with identical content]',
+        'Similarity-Report.pdf': '[PDF - 98% similarity match report from plagiarism detector]'
+      },
       actions: ['Warning Issued'],
     },
   ];
@@ -132,6 +194,7 @@ function Reports() {
   const [showModal, setShowModal] = useState(false);
   const [modalAction, setModalAction] = useState(null);
   const [confirmMessage, setConfirmMessage] = useState('');
+  const [viewingEvidence, setViewingEvidence] = useState(null);
 
   const severityColors = {
     Low: '#3498db',
@@ -464,7 +527,12 @@ function Reports() {
                   <div key={idx} className="evidence-item">
                     <span className="evidence-icon">📎</span>
                     <span className="evidence-name">{file}</span>
-                    <button className="btn-view-evidence">View</button>
+                    <button
+                      className="btn-view-evidence"
+                      onClick={() => setViewingEvidence({ reportId: selectedReport.id, fileName: file })}
+                    >
+                      View
+                    </button>
                   </div>
                 ))
               )}
@@ -522,6 +590,65 @@ function Reports() {
                 onClick={() => handleActionClick('delete', selectedReport)}
               >
                 🗑️ Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============ EVIDENCE VIEWER MODAL ============ */}
+      {viewingEvidence && selectedReport && (
+        <div className="modal-overlay">
+          <div className="modal-content evidence-modal">
+            <div className="evidence-header">
+              <h3>{viewingEvidence.fileName}</h3>
+              <button className="btn-close" onClick={() => setViewingEvidence(null)}>
+                ✕
+              </button>
+            </div>
+            <div className="evidence-viewer">
+              {selectedReport.evidenceContent && selectedReport.evidenceContent[viewingEvidence.fileName] ? (
+                (() => {
+                  const content = selectedReport.evidenceContent[viewingEvidence.fileName];
+                  const isImage = viewingEvidence.fileName.endsWith('.png') || viewingEvidence.fileName.endsWith('.jpg');
+                  const isPdf = viewingEvidence.fileName.endsWith('.pdf');
+                  const isLink = viewingEvidence.fileName === 'Project-Link';
+                  const isChatLog = viewingEvidence.fileName.endsWith('.txt');
+
+                  if (isChatLog) {
+                    return (
+                      <div className="chatlog-viewer">
+                        {content.split('\n').map((line, idx) => (
+                          <div key={idx} className="chatlog-line">
+                            {line}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  } else if (isImage) {
+                    return <div className="evidence-placeholder image-placeholder">{content}</div>;
+                  } else if (isPdf) {
+                    return <div className="evidence-placeholder pdf-placeholder">{content}</div>;
+                  } else if (isLink) {
+                    return (
+                      <div className="evidence-placeholder link-placeholder">
+                        <p>{content}</p>
+                        <a href={content} target="_blank" rel="noopener noreferrer" className="external-link">
+                          Open Link →
+                        </a>
+                      </div>
+                    );
+                  } else {
+                    return <div className="evidence-placeholder">{content}</div>;
+                  }
+                })()
+              ) : (
+                <div className="evidence-placeholder">Content not available</div>
+              )}
+            </div>
+            <div className="modal-buttons">
+              <button className="btn btn-secondary" onClick={() => setViewingEvidence(null)}>
+                Close
               </button>
             </div>
           </div>

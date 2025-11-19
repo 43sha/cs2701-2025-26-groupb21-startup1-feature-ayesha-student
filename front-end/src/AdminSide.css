@@ -798,3 +798,139 @@ body {
 
 /* Tweak small spacing in report row right area */
 .report-row-right .btn-quick { margin-left: 6px; }
+
+/* ============ EVIDENCE VIEWER MODAL ============ */
+.evidence-modal {
+    max-width: 800px;
+    width: 95%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.evidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #3498db;
+}
+
+.evidence-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    word-break: break-word;
+    flex: 1;
+}
+
+.evidence-viewer {
+    flex: 1;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+
+.chatlog-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chatlog-line {
+    padding: 8px 12px;
+    background-color: white;
+    border-left: 3px solid #3498db;
+    border-radius: 4px;
+    color: #34495e;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.chatlog-line:nth-child(odd) {
+    background-color: #f0f8ff;
+}
+
+.evidence-placeholder {
+    text-align: center;
+    padding: 30px 20px;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.image-placeholder {
+    background-color: #ecf0f1;
+    border: 2px dashed #95a5a6;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-placeholder {
+    background-color: #fef5e7;
+    border: 2px dashed #f39c12;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.link-placeholder {
+    background-color: #e8f8f5;
+    border: 2px dashed #27ae60;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.external-link {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #2980b9;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.external-link:hover {
+    background-color: #2980b9;
+    color: white;
+}
+
+.subtle {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.user-profile {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 12px;
+}
