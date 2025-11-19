@@ -5,7 +5,6 @@ function Sidebar({ onNavigate, onLogout, currentSection }) {
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'sponsors', label: 'Sponsors' },
     { id: 'analytics', label: 'Analytics' },
-    { id: 'settings', label: 'Settings' },
     { id: 'reports', label: 'Reports' }
   ];
 
