@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-function Users() {
+function Sponsors() {
   const initialSponsors = [
     {
       id: 'SPNSR-001',
@@ -133,19 +133,42 @@ function Users() {
         <div className="sponsors-list">
           {filteredSponsors.map(sponsor => (
             <div key={sponsor.id} className="sponsor-row">
-              <div className="sponsor-row-left">
-                <div className="sponsor-company">{sponsor.companyName}</div>
-                <div className="sponsor-info">
-                  <p className="sponsor-contact">Contact: {sponsor.contactName}</p>
-                  <p className="sponsor-date">Applied: {sponsor.appliedDate}</p>
-                  <p className="sponsor-budget">Budget: {sponsor.budgetRange}</p>
+              <div className="sponsor-row-content">
+                <div className="sponsor-header">
+                  <div className="sponsor-company">{sponsor.companyName}</div>
+                  <span className="status-badge" style={{ backgroundColor: statusColors[sponsor.status] }}>{sponsor.status}</span>
+                </div>
+                <div className="sponsor-info-grid">
+                  <div className="info-item">
+                    <span className="info-label">Contact:</span>
+                    <span className="info-value">{sponsor.contactName}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Email:</span>
+                    <span className="info-value"><a href={`mailto:${sponsor.email}`}>{sponsor.email}</a></span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Budget:</span>
+                    <span className="info-value">{sponsor.budgetRange}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Focus:</span>
+                    <span className="info-value">{sponsor.focusArea}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Applied:</span>
+                    <span className="info-value">{sponsor.appliedDate}</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="info-label">Phone:</span>
+                    <span className="info-value">{sponsor.phone}</span>
+                  </div>
                 </div>
               </div>
-              <div className="sponsor-row-right">
-                <span className="status-badge" style={{ backgroundColor: statusColors[sponsor.status] }}>{sponsor.status}</span>
-                <button className="btn-action approve" onClick={() => handleActionClick('approve', sponsor)}>✓</button>
-                <button className="btn-action review" onClick={() => handleActionClick('review', sponsor)}>⋯</button>
-                <button className="btn-action reject" onClick={() => handleActionClick('reject', sponsor)}>✕</button>
+              <div className="sponsor-row-actions">
+                <button className="btn-action approve" onClick={() => handleActionClick('approve', sponsor)} title="Approve">✓</button>
+                <button className="btn-action review" onClick={() => handleActionClick('review', sponsor)} title="Request more info">⋯</button>
+                <button className="btn-action reject" onClick={() => handleActionClick('reject', sponsor)} title="Reject">✕</button>
                 <button className="btn-view" onClick={() => setSelectedSponsor(sponsor)}>Details</button>
               </div>
             </div>
@@ -191,4 +214,4 @@ function Users() {
   );
 }
 
-export default Users;
+export default Sponsors;

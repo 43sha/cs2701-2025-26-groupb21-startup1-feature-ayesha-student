@@ -3,7 +3,7 @@ import React from 'react';
 function Sidebar({ onNavigate, onLogout, currentSection }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard' },
-    { id: 'users', label: 'Users' },
+    { id: 'sponsors', label: 'Sponsors' },
     { id: 'analytics', label: 'Analytics' },
     { id: 'settings', label: 'Settings' },
     { id: 'reports', label: 'Reports' }

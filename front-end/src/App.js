@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './AdminSide.css';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
-import Users from './components/Users';
+import Sponsors from './components/Sponsors';
 import Settings from './components/Settings';
 import Reports from './components/Reports';
 import Analytics from './components/Analytics';
@@ -14,8 +14,8 @@ function App() {
     switch(currentSection) {
       case 'dashboard':
         return <Dashboard />;
-      case 'users':
-        return <Users />;
+      case 'sponsors':
+        return <Sponsors />;
       case 'settings':
         return <Settings />;
       case 'reports':

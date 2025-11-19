@@ -940,58 +940,91 @@ body {
 .sponsors-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
 }
 
 .sponsor-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 16px;
+    align-items: flex-start;
+    padding: 24px;
     background-color: #f8f9fa;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
     transition: all 0.3s;
+    min-height: 200px;
 }
 
 .sponsor-row:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(52, 152, 219, 0.15);
     border-color: #3498db;
+    background-color: #fafbfc;
 }
 
-.sponsor-row-left {
+.sponsor-row-content {
     flex: 1;
     min-width: 0;
 }
 
-.sponsor-row-right {
+.sponsor-row-actions {
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 10px;
-    margin-left: 20px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    margin-left: 24px;
+}
+
+.sponsor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
 }
 
 .sponsor-company {
     font-weight: 700;
-    font-size: 16px;
+    font-size: 18px;
     color: #2c3e50;
-    margin-bottom: 8px;
-    word-break: break-word;
 }
 
-.sponsor-info {
+.sponsor-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.info-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-    color: #7f8c8d;
+    padding: 12px;
+    background-color: white;
+    border: 1px solid #ecf0f1;
+    border-radius: 6px;
 }
 
-.sponsor-contact, .sponsor-date, .sponsor-budget {
-    margin: 0;
-    padding: 0;
+.info-label {
+    font-weight: 600;
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 13px;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.info-value a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.info-value a:hover {
+    text-decoration: underline;
 }
 
 .status-badge {
@@ -1005,14 +1038,14 @@ body {
 }
 
 .btn-action {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    border: 1px solid #bdc3c7;
-    border-radius: 4px;
+    border: 2px solid #bdc3c7;
+    border-radius: 6px;
     background-color: white;
     color: #2c3e50;
-    font-size: 18px;
+    font-size: 20px;
     cursor: pointer;
     transition: all 0.2s;
     display: flex;
@@ -1021,9 +1054,10 @@ body {
 }
 
 .btn-action:hover {
-    transform: scale(1.1);
+    transform: scale(1.15);
     border-color: #3498db;
     color: #3498db;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
 }
 
 .btn-action.approve {
@@ -1034,6 +1068,7 @@ body {
 .btn-action.approve:hover {
     background-color: #2ecc71;
     color: white;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.3);
 }
 
 .btn-action.review {
@@ -1044,6 +1079,7 @@ body {
 .btn-action.review:hover {
     background-color: #f39c12;
     color: white;
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
 }
 
 .btn-action.reject {
@@ -1054,19 +1090,22 @@ body {
 .btn-action.reject:hover {
     background-color: #e74c3c;
     color: white;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
 }
 
 .btn-view {
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 8px 16px;
+    font-size: 13px;
     font-weight: 600;
     background-color: #3498db;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.2s;
+    width: 100%;
+    max-width: 120px;
 }
 
 .btn-view:hover {
