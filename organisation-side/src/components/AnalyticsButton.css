@@ -45,12 +45,10 @@
   padding: 10px;
 }
 
-/* Bar chart gets more width */
 .chart-box.bar {
   width: 65%;
 }
 
-/* Pie chart smaller */
 .chart-box.pie {
   width: 35%;
 }
