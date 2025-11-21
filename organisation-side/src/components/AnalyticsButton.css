@@ -1,0 +1,56 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.analytics-modal {
+  width: 70%;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #eee;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 18px;
+}
+
+.charts-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 25px;
+  align-items: flex-start;
+}
+
+.chart-box {
+  background: #ffffff;
+  padding: 10px;
+}
+
+/* Bar chart gets more width */
+.chart-box.bar {
+  width: 65%;
+}
+
+/* Pie chart smaller */
+.chart-box.pie {
+  width: 35%;
+}

@@ -1,13 +1,33 @@
 import "./Dashboard.css";
+import { useState } from "react";
+import AnalyticsButton from "../components/AnalyticsButton";
 
 function Dashboard() {
+  
+  const [showAnalytics, setShowAnalytics] = useState(false);
+
   return (
     <div className="dashboard-container">
-      <h1>Hello, FinTech Corp!</h1>
-      <p>Welcome back to your Dashboard</p>
 
-      {/* ---- TOP STATS ---- */}
+      {/* ---- Title and Welcome text ---- */}
+      <div className="dashboard-header">
+        <div>
+          <h1>Hello, FinTech Corp!</h1>
+          <p>Welcome back to your Dashboard</p>
+        </div>
+      
+      {/* ---- View Analytics Button ---- */}
+      <button
+        className="analytics-btn"
+        onClick={() => setShowAnalytics(true)}
+      >
+        View Analytics
+      </button>
+    </div>
+
+      {/* ---- Top Stats ---- */}
       <div className="stats-row">
+        
         <div className="stat-card blue">
           <h2>8</h2>
           <p>Total Posts</p>
@@ -29,7 +49,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* ---- RECENT ACTIVITY + QUICK ACCESS ---- */}
+      {/* ---- Recent Activity + Quick Access ---- */}
       <div className="bottom-section">
 
         {/* Recent Activity */}
@@ -66,6 +86,11 @@ function Dashboard() {
         </div>
 
       </div>
+
+      {/* ---- Analytics PopUp ---- */}
+      {showAnalytics && (
+        <AnalyticsButton close={() => setShowAnalytics(false)} />
+      )}
     </div>
   );
 }
