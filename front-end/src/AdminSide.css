@@ -51,7 +51,7 @@ body {
     background-color: #3498db;
 }
 
-/* ========== DASHBOARD OVERVIEW ========== */
+/* === Dashboard Overview === */
 
 .timestamp {
     font-size: 12px;
@@ -312,7 +312,7 @@ body {
     font-size: 16px;
 }
 
-/* ====================================== */
+/* === End Section === */
 
 .main-content {
     flex: 1;
@@ -354,7 +354,7 @@ body {
     font-size: 14px;
 }
 
-/* Analytics Styles */
+/* === Analytics Styles === */
 .metric-card {
     display: flex;
     flex-direction: column;
@@ -482,12 +482,12 @@ body {
     color: #856404;
 }
 
-/* Full Width Chart */
+/* === Full Width Chart === */
 .chart-card.full-width {
     grid-column: 1 / -1;
 }
 
-/* Leaderboard Styles */
+/* === Leaderboard Styles === */
 .leaderboard {
     display: flex;
     flex-direction: column;
@@ -521,7 +521,7 @@ body {
     color: #2ecc71;
 }
 
-/* Funnel Visualization */
+/* === Funnel Visualization === */
 .funnel-container {
     display: flex;
     flex-direction: column;
@@ -567,7 +567,7 @@ body {
     opacity: 0.9;
 }
 
-/* Compact Table Styles */
+/* === Compact Table Styles === */
 .data-table.compact-table {
     font-size: 13px;
 }
@@ -577,9 +577,9 @@ body {
     padding: 8px;
 }
 
-/* ============ REPORTS SECTION STYLES ============ */
+/* === Reports Section Styles === */
 
-/* Filters Card */
+/* === Filters Card === */
 .filters-card {
     margin-bottom: 20px;
 }
@@ -623,7 +623,7 @@ body {
     box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
 }
 
-/* Reports List */
+/* === Reports List === */
 .reports-list {
     display: flex;
     flex-direction: column;
@@ -730,7 +730,7 @@ body {
     font-style: italic;
 }
 
-/* Report Details Card */
+/* === Report Details Card === */
 .report-details-card {
     margin-top: 20px;
     background-color: #fafafa;
@@ -764,7 +764,7 @@ body {
     color: #e74c3c;
 }
 
-/* Details Sections */
+/* === Details Sections === */
 .details-section {
     margin-bottom: 20px;
 }
@@ -812,7 +812,7 @@ body {
     margin: 0;
 }
 
-/* Evidence List */
+/* === Evidence List === */
 .evidence-list {
     display: flex;
     flex-direction: column;
@@ -861,7 +861,7 @@ body {
     background-color: #229954;
 }
 
-/* Actions History */
+/* === Actions History === */
 .actions-history {
     display: flex;
     flex-direction: column;
@@ -889,7 +889,7 @@ body {
     font-weight: 500;
 }
 
-/* Action Buttons */
+/* === Action Buttons === */
 .action-buttons-section {
     border-top: 1px solid #e0e0e0;
     padding-top: 15px;
@@ -980,7 +980,7 @@ body {
     background-color: #7f8c8d;
 }
 
-/* Confirmation Modal */
+/* === Confirmation Modal === */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -1036,7 +1036,7 @@ body {
     padding: 10px 20px;
 }
 
-/* Quick action buttons in report rows */
+/* === Quick Action Buttons in Report Rows === */
 .btn-quick {
     padding: 6px 8px;
     border-radius: 6px;
@@ -1059,10 +1059,10 @@ body {
 .btn-quick.delete { background-color: #c0392b; }
 .btn-quick.delete:hover { background-color: #a93226; }
 
-/* Tweak small spacing in report row right area */
+/* === Report Row Spacing Tweaks === */
 .report-row-right .btn-quick { margin-left: 6px; }
 
-/* ============ EVIDENCE VIEWER MODAL ============ */
+/* === Evidence Viewer Modal === */
 .evidence-modal {
     max-width: 800px;
     width: 95%;
@@ -1547,7 +1547,7 @@ body {
     background-color: #c0392b !important;
 }
 
-/* ====================================== */
+/* === End Section === */
 
 /* ========== ENHANCED DASHBOARD STYLING ========== */
 

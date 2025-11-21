@@ -16,7 +16,7 @@ import {
 
 // Analytics focused on sponsor funding for student projects
 function Analytics() {
-  // ==================== TOP 5 PROJECT CATEGORIES ====================
+  // === Top 5 Project Categories ===
   const topCategories = [
     { category: 'AI/ML', totalFunds: 52000, projectsCount: 8, avgGrant: 6500 },
     { category: 'EdTech', totalFunds: 45000, projectsCount: 12, avgGrant: 3750 },
@@ -25,7 +25,7 @@ function Analytics() {
     { category: 'FinTech', totalFunds: 18000, projectsCount: 4, avgGrant: 4500 },
   ];
 
-  // ==================== USER GROWTH & ENGAGEMENT ====================
+  // === User Growth & Engagement ===
   const userGrowthData = [
     { month: 'Jan', newDonors: 15, activeDonors: 45, activeStudents: 22, sessions: 140 },
     { month: 'Feb', newDonors: 22, activeDonors: 62, activeStudents: 35, sessions: 210 },
@@ -36,7 +36,7 @@ function Analytics() {
     { month: 'Jul', newDonors: 45, activeDonors: 210, activeStudents: 148, sessions: 680 },
   ];
 
-  // ==================== MONTHLY TRANSACTIONS ====================
+  // === Monthly Transactions ===
   const monthlyTransactions = [
     { month: 'Jan', grantsCount: 8, totalAmount: 18000, approved: 6, pending: 1, rejected: 1 },
     { month: 'Feb', grantsCount: 12, totalAmount: 25000, approved: 10, pending: 1, rejected: 1 },
@@ -47,7 +47,7 @@ function Analytics() {
     { month: 'Jul', grantsCount: 24, totalAmount: 62000, approved: 20, pending: 3, rejected: 1 },
   ];
 
-  // ==================== CHANNEL BREAKDOWN ====================
+  // === Channel Breakdown ===
   const channelBreakdown = [
     { month: 'Jan', events: 3200, campaigns: 2800, direct: 2000 },
     { month: 'Feb', events: 4500, campaigns: 3800, direct: 3700 },
@@ -58,7 +58,7 @@ function Analytics() {
     { month: 'Jul', events: 12000, campaigns: 14000, direct: 13000 },
   ];
 
-  // ==================== FUNDING FUNNEL ====================
+  // === Funding Funnel ===
   const fundingFunnel = [
     { stage: 'Applications', count: 450, color: '#3498db' },
     { stage: 'Shortlisted', count: 180, color: '#9b59b6' },
@@ -66,7 +66,7 @@ function Analytics() {
     { stage: 'Funded', count: 48, color: '#f39c12' },
   ];
 
-  // ==================== SPONSOR ACTIVITY & RETENTION ====================
+  // === Sponsor Activity & Retention ===
   const sponsorRetention = [
     { month: 'Jan', newSponsors: 12, repeatSponsors: 5, avgDonation: 667 },
     { month: 'Feb', newSponsors: 18, repeatSponsors: 10, avgDonation: 694 },
@@ -77,7 +77,7 @@ function Analytics() {
     { month: 'Jul', newSponsors: 38, repeatSponsors: 68, avgDonation: 838 },
   ];
 
-  // ==================== TOP PROJECTS (LEADERBOARD) ====================
+  // === Top Projects (Leaderboard) ===
   const topProjects = [
     { name: 'SmartTutor', funds: 15000 },
     { name: 'HealthTrack', funds: 12500 },
@@ -85,7 +85,7 @@ function Analytics() {
     { name: 'VisionAI', funds: 8600 },
   ];
 
-  // ==================== RECENT GRANTS TABLE ====================
+  // === Recent Grants Table ===
   const recentGrants = [
     { date: '2025-11-16', project: 'SmartTutor', student: 'Aisha K', amount: 5000, status: 'Approved' },
     { date: '2025-11-15', project: 'HealthTrack', student: 'Tom B', amount: 3000, status: 'Approved' },

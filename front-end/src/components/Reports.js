@@ -303,7 +303,7 @@ function Reports() {
         <h2>Reports & Moderation</h2>
       </div>
 
-      {/* ============ FILTERS ============ */}
+      {/* === Filters === */}
       <div className="card filters-card">
         <h3>Filter Reports</h3>
         <div className="filters-grid">
@@ -329,7 +329,7 @@ function Reports() {
         </div>
       </div>
 
-      {/* ============ REPORTS LIST ============ */}
+      {/* === Reports List === */}
       <div className="card">
         <h3>Reports ({filteredReports.length})</h3>
         <div className="reports-list">
@@ -377,7 +377,7 @@ function Reports() {
         </div>
       </div>
 
-      {/* ============ REPORT DETAILS PANEL ============ */}
+      {/* === Report Details Panel === */}
       {selectedReport && (
         <div className="card report-details-card">
           <div className="details-header">
@@ -387,7 +387,7 @@ function Reports() {
             </button>
           </div>
 
-          {/* Basic Info */}
+          {/* === Basic Info === */}
           <div className="details-section">
             <h4>Basic Information</h4>
             <div className="details-grid">
@@ -418,7 +418,7 @@ function Reports() {
             </div>
           </div>
 
-          {/* User Mini-Profile */}
+          {/* === User Mini Profile === */}
           <div className="details-section">
             <h4>User Profile</h4>
             {users[selectedReport.userId] ? (
@@ -455,7 +455,7 @@ function Reports() {
             )}
           </div>
 
-          {/* Additional Report Metadata */}
+          {/* === Additional Report Metadata === */}
           <div className="details-section">
             <h4>Report Metadata</h4>
             <div className="details-grid">
@@ -485,13 +485,13 @@ function Reports() {
             )}
           </div>
 
-          {/* Description */}
+          {/* === Description === */}
           <div className="details-section">
             <h4>Issue Description</h4>
             <p className="description-text">{selectedReport.description}</p>
           </div>
 
-          {/* Severity & Status */}
+          {/* === Severity & Status === */}
           <div className="details-section">
             <h4>Status Information</h4>
             <div className="details-grid">
@@ -516,7 +516,7 @@ function Reports() {
             </div>
           </div>
 
-          {/* Evidence */}
+          {/* === Evidence === */}
           <div className="details-section">
             <h4>Evidence & Attachments</h4>
             <div className="evidence-list">
@@ -539,7 +539,7 @@ function Reports() {
             </div>
           </div>
 
-          {/* Actions Taken */}
+          {/* === Actions Taken === */}
           <div className="details-section">
             <h4>Actions Taken</h4>
             <div className="actions-history">
@@ -556,7 +556,7 @@ function Reports() {
             </div>
           </div>
 
-          {/* Action Buttons */}
+          {/* === Action Buttons === */}
           <div className="details-section action-buttons-section">
             <h4>Moderation Actions</h4>
             <div className="button-grid">
@@ -596,7 +596,7 @@ function Reports() {
         </div>
       )}
 
-      {/* ============ EVIDENCE VIEWER MODAL ============ */}
+      {/* === Evidence Viewer Modal === */}
       {viewingEvidence && selectedReport && (
         <div className="modal-overlay">
           <div className="modal-content evidence-modal">
@@ -655,7 +655,7 @@ function Reports() {
         </div>
       )}
 
-      {/* ============ CONFIRMATION MODAL ============ */}
+      {/* === Confirmation Modal === */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal-content">

@@ -57,7 +57,7 @@ function Dashboard() {
         <p className="timestamp">Last updated: {new Date().toLocaleString()}</p>
       </div>
 
-      {/* Top KPI Cards */}
+      {/* === Top KPI Cards === */}
       <div className="kpi-grid">
         <div className="kpi-card kpi-sponsors">
           <div className="kpi-icon">🤝</div>
@@ -96,9 +96,9 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Summary Sections */}
+      {/* === Summary Sections === */}
       <div className="summary-grid">
-        {/* Sponsor Summary */}
+        {/* === Sponsor Summary === */}
         <div className="card summary-card">
           <h3>📊 Sponsor Pipeline</h3>
           <div className="summary-content">
@@ -130,7 +130,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Reports Summary */}
+        {/* === Reports Summary === */}
         <div className="card summary-card">
           <h3>🚨 Moderation Status</h3>
           <div className="summary-content">
@@ -162,7 +162,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Users Summary */}
+        {/* === Users Summary === */}
         <div className="card summary-card">
           <h3>👤 User Activity</h3>
           <div className="summary-content">
@@ -189,7 +189,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Analytics Performance */}
+        {/* === Analytics Performance === */}
         <div className="card summary-card">
           <h3>📈 Performance Metrics</h3>
           <div className="summary-content">
@@ -216,7 +216,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Sponsor Insights */}
+        {/* === Sponsor Insights === */}
         <div className="card summary-card">
           <h3>💼 Sponsor Insights</h3>
           <div className="summary-content">
@@ -243,7 +243,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Trending Focus Areas */}
+        {/* === Trending Focus Areas === */}
         <div className="card summary-card">
           <h3>🎯 Trending Focus Areas</h3>
           <div className="summary-content">
