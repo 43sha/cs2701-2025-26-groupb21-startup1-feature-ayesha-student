@@ -1,5 +1,8 @@
 .app-container {
   display: flex;
-  min-height: 100vh;
-  background-color: #f5f7fb;
+}
+
+.dashboard-container {
+  margin-left: 250px;   /* same width as sidebar */
+  flex: 1;
 }
