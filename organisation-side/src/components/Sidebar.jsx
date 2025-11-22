@@ -1,4 +1,5 @@
 import "./Sidebar.css";
+import { Link } from "react-router-dom";
 
 function Sidebar() {
   return (
@@ -6,8 +7,8 @@ function Sidebar() {
       <h2 className="logo">Fund Finder</h2>
 
       <nav className="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Opportunities</a>
+        <Link to="/">Home</Link>
+        <Link to="/opportunities">Opportunities</Link>
         <a href="#">Fund Tracker</a>
         <a href="#">Messages</a>
         <a href="#">Settings</a>
