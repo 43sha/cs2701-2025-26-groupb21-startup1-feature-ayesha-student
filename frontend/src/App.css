@@ -1,0 +1,349 @@
+:root {
+    /* ... Variables ... */
+    --h1: 40px;
+    --h2: 32px;
+    --h3: 28px;
+    --h4: 24px;
+    --h5: 20px;
+    --h6: 16px;
+    --blue_100: rgb(34, 49, 72);
+    --white_100: white;
+    --gradient1: linear-gradient(180deg,#997300,#dc970d);
+    --black_100: black;
+    --font1: 'Arial', serif;
+}
+
+/* Universal Reset & Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial for responsive layouts */
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.text-gradient {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.heading1 {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  font-size: var(--h1);
+  text-align: center;
+}
+
+
+.bridge {
+    fill: var(--blue_100);
+    display: flex;
+    width: 80px; /* Adjusted initial size */
+    height: 80px;
+    min-width: 60px; /* Ensures minimum size for tap target */
+    min-height: 60px;
+}
+
+/* --- Section 1 (Main Content) --- */
+
+.section1 {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 40px;
+flex-wrap: wrap;
+padding: 5px 70px 5px;
+}
+
+
+.section1__left{
+  display: flex;
+  justify-content: flex-start;
+  padding: 20px;
+  /**flex: 1 1 550px;**/
+  flex: 1 1 48%;
+  width: auto;
+
+  align-self: flex-start;
+}
+
+
+.section1--image {
+  width: 100%;
+  display: flex;
+  flex: 1 1 48%;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+
+
+  /**flex: 1 1 800px; **/
+  /** order: 1; **/
+}
+
+.responsive-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+}
+
+/* --- Color Box --- */
+.colorBox {
+    width: 100%;
+    background-color: #f8bc8d;
+    color: var(--black_100);
+    padding: 55px 50px 15px 50px;
+    font-family: var(--font1);
+    border-radius: 30px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    line-height: 1.5;
+    font-size: var(--h4);
+    text-align: left;
+    height: auto;
+}
+
+/* --- Navbar --- */
+nav {
+    background-color: var(--blue_100);
+    padding: 0;
+    /* FIX 1: Use 100% width, NOT 100vh height */
+    width: 100%; 
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* logo left, links right */
+  align-items: center;
+  height: 60px;
+
+
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.navbar__logo--text {
+  font-size: var(--h2);
+  font-weight: bold;
+
+}
+
+.links-container {
+    display: flex; /* Default: visible on desktop */
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--white_100);
+    font-size: var(--h5);
+    padding: 0 10px;
+}
+
+nav a:hover {
+    background-color: var(--black_100);
+}
+
+nav svg {
+    fill: var(--white_100)
+}
+
+#sidebar-active {
+    display: none;
+}
+
+/* FIX 2: Hide sidebar icons by default on large screens */
+.openSidebar, .closeSidebar {
+    display: none;
+}
+
+/* --- Mobile Controls (Buttons/Bridge) --- */
+.regBtn, .loginBtn {
+    cursor: pointer;
+    font-size: var(--h5);
+    font-family: var(--font1);
+    border: none;
+    color: var(--white_100);
+    border-radius: 10px;
+    background-color: var(--blue_100);
+    padding: 20px;
+    width: 100px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Prevents buttons from shrinking */
+}
+
+.bottom_controls {
+    display: flex;
+    justify-content: center; /* Use center with gap for consistent spacing */
+    align-items: center;
+    width: 100%; 
+    margin-top: 20px;
+    padding: 0 10px;
+    gap: 15px;
+}
+
+/* ========================================================= */
+/* RESPONSIVENESS                      */
+/* ========================================================= */
+
+/* Tablet Breakpoint: 1000px (Mobile Menu Activation) */
+@media(max-width: 1000px){
+    /* Hamburger/Close icons visible */
+    .openSidebar, .closeSidebar {
+        padding: 20px;
+        display: block; 
+    }
+    
+    /* Links hidden and positioned for mobile menu */
+    .links-container{
+        display: none; 
+        flex-direction: column;
+        align-items: flex-start;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 300px;
+        background-color: rgba(34, 49, 72, 0.7);
+        gap: 10px;
+        width: 70%; /* Give the menu a defined width */
+        height: 100vh;
+        padding-top: 80px;
+    }
+    
+    nav a {
+        height: auto;
+        padding: 20px 30px;
+        justify-content: flex-start;
+    }
+    
+    #sidebar-active:checked ~ .links-container {
+        display: flex;
+    }
+}
+
+/* Tablet to Small Phone Breakpoint: 768px (Column Stacking) */
+@media (max-width: 768px) {
+    /* Stack the main content columns */
+    .section1__left, 
+    .section1--image {
+        flex: 0 0 100%; 
+        width: 100%;
+    }
+    
+    /* Reduce side padding on main section for more horizontal room */
+    .section1 {
+        padding: 5px 30px 0px; 
+    }
+    
+    .heading1 {
+        font-size: var(--h2);
+    }
+}
+
+/* Smallest Mobile Breakpoint: 576px (Aggressive adjustments for tight fit) */
+@media (max-width: 576px) {
+    /* Aggressively reduce overall side padding */
+    .section1 {
+        padding: 5px 10px 0px; 
+    }
+
+    /* Reduce padding inside the color box */
+    .colorBox {
+        padding: 20px 15px; 
+        font-size: var(--h5); /* Use smaller font */
+    }
+
+    /* Reduce heading size and padding */
+    .heading1 {
+        font-size: var(--h3); 
+        padding: 0 10px; 
+    }
+    
+    /* Reduce button sizes slightly */
+    .regBtn, .loginBtn {
+        width: 80px;
+        height: 50px;
+        font-size: var(--body);
+        padding: 10px;
+    }
+    
+    .bridge {
+        width: 50px;
+        height: 50px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+.registration, .Login-form {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 25px;
+    background-color:  #f8bc8d;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
