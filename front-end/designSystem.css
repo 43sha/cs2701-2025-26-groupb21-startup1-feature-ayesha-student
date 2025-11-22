@@ -1,0 +1,336 @@
+:root {
+
+
+    --h1: 40px;
+    --h2: 32px;
+    --h3: 28px;
+    --h4: 24px;
+    --h5: 20px;
+    --h6: 16px;
+ 
+    --sub: 20px;
+
+
+    --label: 16px;
+    --ls: 5px;          /** letter spacing**/
+
+
+    --body: 14px;
+
+
+    --font1: 'Arial', serif;
+
+
+    --blue_100: rgb(34, 49, 72);
+    --white_100: white;
+    --orange_30: rgba(247, 146, 69, 0.30);
+    --gradient1: linear-gradient(180deg,#997300,#dc970d);
+    --black_100: black;
+}
+
+
+.text-gradient {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* for Firefox */
+    color: transparent;
+}
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+
+.heading1 {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  font-size: var(--h1);
+  text-align: center;
+}
+
+
+.bridge {
+  fill: var(--blue_100);
+  display: flex;
+  width: 100px;
+  height: 100px;
+}
+
+
+
+
+.section1 {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 40px;
+flex-wrap: wrap;
+padding: 5px 70px 5px;
+}
+
+
+.section1__left{
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px;
+  /**flex: 1 1 550px;**/
+  flex: 0 0 auto;
+  width: 50%;
+}
+
+
+.section1--image {
+  width: 100%;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+
+
+  /**flex: 1 1 800px; **/
+  /** order: 1; **/
+}
+
+
+/** for responsive images **/
+.responsive-image {
+  width: 100%;
+  max-width: 1000px; /* Controls how big it can get */
+  height: auto;
+  display: block;
+}
+
+
+/** grid of 2 colums of equal witdh**/
+
+
+/** textbox color across homepage **/
+.colorBox {
+  width: 100%;
+
+
+  min-height: 200px;
+
+
+  background-color: #f8bc8d;
+  color: var(--black_100);
+  /** border: 2px solid black; creates solid black boarder**/
+  padding: 50px;
+  font-family: var(--font1);
+  text-align: center;
+  border-radius: 30px;
+
+
+
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  line-height: 1.5;
+  font-size: var(--h4);
+ 
+  text-align: left; /** center **/
+}
+
+
+
+
+nav {
+  background-color: var(--blue_100);
+  padding: 0;
+  width: 100%;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* logo left, links right */
+  align-items: center;
+  height: 60px;
+
+
+}
+
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.navbar__logo--image {
+  width: 40px;
+  height: auto;
+}
+
+
+.navbar__logo--text {
+  font-size: var(--h2);
+  font-weight: 500;
+  font-family: var(--font1);
+}
+
+
+.links-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+
+nav a {
+  text-decoration: none;
+  color: var(--white_100);
+  font-size: var(--h5);
+  padding: 0 10px;
+}
+
+
+nav a:hover {
+  background-color: var(--black_100);
+}
+
+
+nav svg {
+    fill: var(--white_100)
+}
+
+
+#sidebar-active {
+    display: none;
+
+
+}
+
+
+.openSidebar, .closeSidebar {
+    display: none;
+}
+
+
+@media(max-width: 1000px){
+    .links-container{
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+
+
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 300px;
+
+
+        background-color: rgba(34, 49, 72, 0.7);
+    }
+
+
+    nav a {
+        height: auto;
+        padding: 20px 30px;
+        justify-content: flex-start;
+    }
+
+
+    .openSidebar, .closeSidebar {
+        padding: 20px;
+        display: block;
+    }
+    #sidebar-active:checked ~ .links-container {
+        display: flex;
+    }  
+}
+
+
+.regBtn, .loginBtn {
+  cursor: pointer;
+  font-size: var(--h5);
+  font-family: var(--font1);
+  border: none;
+  color: var(--white_100);
+  border-radius: 10px;
+  background-color: var(--blue_100);
+  padding: 20px;
+
+
+  width: 100px;
+  height: 60px;
+
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+}
+
+
+
+
+
+
+.bottom_controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 75%;
+  margin-top: 15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
