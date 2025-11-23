@@ -1,8 +1,8 @@
-.app-container {
-  display: flex;
-}
+  .app-container {
+    display: flex;
+  }
 
-.dashboard-container {
-  margin-left: 250px;   /* same width as sidebar */
-  flex: 1;
-}
+  .dashboard-container {
+    margin-left: 250px;   /* same width as sidebar */
+    flex: 1;
+  }
