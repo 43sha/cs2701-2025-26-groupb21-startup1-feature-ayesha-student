@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Sidebar() {
   return (
@@ -7,11 +7,11 @@ function Sidebar() {
       <h2 className="logo">Fund Finder</h2>
 
       <nav className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/opportunities">Opportunities</Link>
-        <a href="#">Fund Tracker</a>
-        <a href="#">Messages</a>
-        <a href="#">Settings</a>
+        <NavLink to="/" className="nav-item">Home</NavLink>
+        <NavLink to="/opportunities" className="nav-item">Opportunities</NavLink>
+        <NavLink to="/fund-tracker" className="nav-item">Fund Tracker</NavLink>
+        <NavLink to="/messages" className="nav-item">Messages</NavLink>
+        <NavLink to="/settings" className="nav-item">Settings</NavLink>
       </nav>
     </div>
   );
