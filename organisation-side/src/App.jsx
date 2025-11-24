@@ -2,6 +2,7 @@
   import Sidebar from "./components/Sidebar";
   import Dashboard from "./pages/Dashboard";
   import Opportunities from "./pages/Opportunities";
+  import FundTracker from "./pages/FundTracker";
   import "./App.css";
 
   function App() {
@@ -15,6 +16,7 @@
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/opportunities" element={<Opportunities />} />
+              <Route path="/fund-tracker" element={<FundTracker />} />
             </Routes>
           </div>
         </div>
