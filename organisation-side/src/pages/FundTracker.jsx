@@ -1,11 +1,13 @@
 import React, { useState, useMemo } from "react";
 import "./FundTracker.css";
-import CompleteTransaction from "../components/CompleteTransaction";   // View/Edit Modal
-import Verification from "../components/Verification"; // 2FA Modal
-
-// 🟢 NEW IMPORTS: For Feedback and Analytics
+import CompleteTransaction from "../components/CompleteTransaction";
+import Verification from "../components/Verification";
 import Feedback from "../components/Feedback"; 
 import SuccessRateAnalytics from "../components/SuccessRateAnalytics"; 
+
+// 🟢 Chart.js imports and Registration
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+ChartJS.register(ArcElement, Tooltip, Legend);
 
 // Local image you uploaded (optional)
 const HERO_IMG = "/mnt/data/Organisation Side - Fund Tracker Page.png";
