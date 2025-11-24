@@ -1,58 +1,89 @@
 import React, { useMemo } from 'react';
-
-// You would replace this simple structure with a real chart library (like Recharts)
-const PieChartMock = ({ successCount, failureCount }) => {
-    const total = successCount + failureCount;
-    const successRate = total > 0 ? (successCount / total) * 100 : 0;
-    const failureRate = total > 0 ? (failureCount / total) * 100 : 0;
-
-    return (
-        <div style={{ textAlign: 'center', padding: '20px', backgroundColor: '#f9f9f9', borderRadius: '10px' }}>
-            <h4>Project Success Rate</h4>
-            <div style={{ 
-                width: '150px', 
-                height: '150px', 
-                borderRadius: '50%', 
-                margin: '20px auto', 
-                background: `conic-gradient(#6ddf6d 0% ${successRate}%, #e53935 ${successRate}% 100%)`, 
-                boxShadow: '0 0 10px rgba(0,0,0,0.1)'
-            }}>
-                <div style={{ paddingTop: '60px', color: '#333' }}>
-                    <strong>{successRate.toFixed(1)}%</strong>
-                </div>
-            </div>
-            <p>
-                🟢 Successful: {successCount} ({successRate.toFixed(1)}%)
-            </p>
-            <p>
-                🔴 Unsuccessful: {failureCount} ({failureRate.toFixed(1)}%)
-            </p>
-            <p style={{ marginTop: '10px', fontSize: '12px', color: '#888' }}>
-                (Based on {total} completed projects with feedback)
-            </p>
-        </div>
-    );
-};
+import { Pie } from "react-chartjs-2"; 
+// Note: Assuming ChartJS registration (ArcElement, Tooltip, Legend) is done in FundTracker.jsx
 
 export default function SuccessRateAnalytics({ transactions, onClose }) {
-    // 1. Calculate Success/Failure based on transactions that have been completed AND have feedback (rating/isSuccessful field)
+    
     const stats = useMemo(() => {
+        // Filter for transactions that are completed AND have feedback (i.e., isSuccessful is set)
         const completedWithFeedback = transactions.filter(t => t.isSuccessful !== undefined);
         const success = completedWithFeedback.filter(t => t.isSuccessful === true).length;
         const failure = completedWithFeedback.filter(t => t.isSuccessful === false).length;
         
         return { success, failure };
     }, [transactions]);
+    
+    const total = stats.success + stats.failure;
+    const successRate = total > 0 ? (stats.success / total) * 100 : 0;
+
+    // CHART DATA STRUCTURE
+    const successRateData = {
+        labels: ["Successful", "Unsuccessful"],
+        datasets: [
+            {
+                data: [stats.success, stats.failure],
+                backgroundColor: ["#6ddf6d", "#ff6b6b"], // Green for Success, Red for Failure
+                hoverOffset: 15, 
+            },
+        ],
+    };
+
+    // CHART OPTIONS: Custom options for styling and legend placement
+    const chartOptions = {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom', // Place legend below the chart
+                labels: {
+                    padding: 20,
+                }
+            },
+            title: {
+                display: false, 
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.label || '';
+                        if (label) {
+                            label += ': ';
+                        }
+                        if (context.parsed !== null) {
+                            const value = context.parsed;
+                            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) + '%' : '0%';
+                            label += `${value} transactions (${percentage})`;
+                        }
+                        return label;
+                    }
+                }
+            }
+        },
+    };
 
     return (
-        // Reusing your modal styling classes
         <div className="create-modal-overlay"> 
-            <div className="create-modal" style={{ maxWidth: 500 }}>
+            <div className="create-modal analytics-modal-ft" style={{ maxWidth: 500 }}> 
                 <button className="create-close" onClick={onClose}>✖</button>
-                <h2>Completed Project Analytics</h2>
+                <h2>Project Success Analytics</h2>
                 
-                {stats.success + stats.failure > 0 ? (
-                    <PieChartMock successCount={stats.success} failureCount={stats.failure} />
+                {total > 0 ? (
+                    <div style={{ textAlign: 'center', margin: '20px 0' }}>
+                        
+                        <h3>Project Success Rate: {successRate.toFixed(1)}%</h3>
+                        
+                        {/* 🟢 MODIFIED: Added a container with constrained dimensions (300px x 300px) */}
+                        <div style={{ padding: '20px', width: '300px', height: '300px', margin: '0 auto' }}>
+                            <Pie data={successRateData} options={chartOptions} />
+                        </div>
+                        
+                        {/* 🟢 RE-ADDED: The detailed success/failure count line */}
+                        <p style={{ marginTop: '5px', fontSize: '15px', color: '#555' }}>
+                            Successful projects: {stats.success} | Unsuccessful projects: {stats.failure} </p>
+
+                        <p style={{ marginTop: '15px', fontSize: '12px', color: '#888' }}>
+                            (Based on {total} completed projects with feedback)
+                        </p>
+                    </div>
                 ) : (
                     <p style={{ textAlign: 'center', padding: '50px 0' }}>
                         No project success data available yet. Complete a transaction and provide feedback!
