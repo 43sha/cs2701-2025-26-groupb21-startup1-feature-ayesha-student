@@ -3,6 +3,7 @@
   import Dashboard from "./pages/Dashboard";
   import Opportunities from "./pages/Opportunities";
   import FundTracker from "./pages/FundTracker";
+  import Settings from "./pages/Settings";
   import "./App.css";
 
   function App() {
@@ -17,6 +18,7 @@
               <Route path="/" element={<Dashboard />} />
               <Route path="/opportunities" element={<Opportunities />} />
               <Route path="/fund-tracker" element={<FundTracker />} />
+              <Route path="/settings" element={<Settings />} />
             </Routes>
           </div>
         </div>
