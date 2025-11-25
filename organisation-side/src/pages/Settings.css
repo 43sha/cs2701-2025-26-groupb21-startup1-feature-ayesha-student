@@ -58,7 +58,8 @@
 
 .settings-profile-info,
 .settings-password-notifications,
-.settings-security-info {
+.settings-payment-info, /* Added for Payment Tab columns */
+.settings-security-info { /* Added for Payment Tab columns */
     flex: 1;
 }
 
@@ -69,8 +70,20 @@
     color: #444;
 }
 
+/* 🟢 NEW: Specific margin for the Security H3 to align with Payment Details */
+.settings-security-info h3 {
+    /* Removed the inline style { marginTop: '30px' } or { marginBottom: '20px' } 
+       and relied on the default margin-bottom, or adjusted if necessary for alignment */
+    margin-bottom: 20px; 
+}
+
+
 /* --- Input Styling --- */
-.settings-content-grid label {
+/* Target all relevant columns for inputs and labels */
+.settings-profile-info label,
+.settings-password-notifications label,
+.settings-payment-info label,
+.settings-security-info label {
     display: block;
     margin-top: 15px;
     margin-bottom: 5px;
@@ -79,7 +92,10 @@
     font-weight: 500;
 }
 
-.settings-content-grid input {
+.settings-profile-info input,
+.settings-password-notifications input,
+.settings-payment-info input,
+.settings-security-info input {
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;
@@ -94,6 +110,38 @@
     cursor: not-allowed;
 }
 
+/* 🟢 NEW: Error styling for input fields */
+.input-error {
+    border-color: red !important;
+}
+
+/* 🟢 NEW: Error message styling */
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* --- Location Selector --- */
+/* 🟢 NEW CLASS: Styles for the Organisation Location Selector (replaces inline styles) */
+.settings-location-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    gap: 15px; /* Added spacing between label and button */
+}
+
+/* Ensure the label inside the selector is positioned correctly */
+.settings-location-selector label {
+    margin: 0; /* Remove default margin-top/bottom */
+    font-weight: 600;
+}
+
+
 /* --- Toggle Button (2FA and Notifications) --- */
 .settings-notifications,
 .settings-2fa {
@@ -103,6 +151,8 @@
     margin-top: 20px;
     padding: 10px 0;
     border-bottom: 1px dashed #eee;
+    /* 🟢 FIX: Added gap for spacing between label and button */
+    gap: 15px; 
 }
 
 .toggle-btn {
@@ -111,7 +161,7 @@
     border-radius: 20px;
     cursor: pointer;
     font-weight: 600;
-    width: 100px;
+    width: 150px; /* Increased width to accommodate longer text */
     transition: background-color 0.3s, color 0.3s;
 }
 
