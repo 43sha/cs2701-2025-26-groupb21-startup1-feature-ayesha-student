@@ -3,11 +3,11 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import HomePage from './pages/HomePage';
-import RegistrationPage from './pages/Registration';
-import LoginPage from './pages/Login';
-import ForSponsors from './pages/ForSponsors'; 
-import ForStudents from './pages/ForStudents'; 
+import HomePage from './Home/HomePage';
+import RegistrationPage from './Home/Registration';
+import LoginPage from './Home/Login';
+import ForSponsors from './Home/ForSponsors'; 
+import ForStudents from './Home/ForStudents'; 
 import Navbar from './components/Navbar';
 
 
