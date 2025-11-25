@@ -22,8 +22,8 @@ const Sidebar = () => {
       <div>
         {/* Logo and Title */}
         <div className="flex items-center mb-6">
-          <div className="w-8 h-8 bg-purple-400 mr-3"></div>
-          <h1 className="text-xl font-bold">logo and title here</h1>
+          <div className="https://share.google/images/MBAwafbAHFEkKl7Yc"></div>
+          <h1 className="text-xl font-bold">Fund Finders</h1>
         </div>
 
         {/* Search Bar */}

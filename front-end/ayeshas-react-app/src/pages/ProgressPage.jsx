@@ -2,9 +2,9 @@ import React from 'react';
 
 const ProgressPage = () => {
   return (
-    //this is for the progress title
-    <div className="text-4xl font-bold p-4 text-center underline">
-      Progress
+    <div className="p-6 bg-purple-50 rounded-xl shadow-lg">
+      <h2 className="text-2xl font-semibold text-purple-700 mb-4">Progress Tracker</h2>
+      <p className="text-purple-800">Visualizations and stats on student activity and achievements.</p>
     </div>
   );
 };
