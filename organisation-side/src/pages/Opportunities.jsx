@@ -59,29 +59,29 @@ function Opportunities() {
 
   // (Your initial mock data arrays go here...)
   const initialFundingPosts = [
-    { title: "AI Student Innovation Grant", projectBy: "Aishka Verma", category: "AI", deadline: "2025-11-25", fund: "$15,000", description: "A grant for students developing new AI applications." },
-    { title: "Green Energy Research Fund", projectBy: "Josie Barreto", category: "Technology", deadline: "2025-12-02", fund: "$50,000", description: "Funding for research into sustainable energy sources." },
-    { title: "EdTech Startup Support", projectBy: "Ayesha Ali", category: "Education", deadline: "2025-12-20", fund: "$30,000", description: "Support for startups innovating in educational technology." },
-    { title: "Healthcare Innovation Grant", projectBy: "Ehsan Daad", category: "Health", deadline: "2026-01-15", fund: "$40,000", description: "Grants for projects improving healthcare delivery." },
-    { title: "AgriTech Development Fund", projectBy: "Carlos Ramirez", category: "Agriculture", deadline: "2026-02-10", fund: "$25,000", description: "Funding for technological advancements in agriculture." },
-    { title: "Business Growth Initiative", projectBy: "Sofia Kim", category: "Business", deadline: "2026-03-05", fund: "$35,000", description: "Initiative to support small business growth through technology." },
-    { title: "Communication Tech Grant", projectBy: "Ethan Brown", category: "Communication", deadline: "2026-04-01", fund: "$20,000", description: "Grants for projects enhancing communication technologies." },
-    { title: "Environmental Solutions Fund", projectBy: "Olivia Wilson", category: "Environment", deadline: "2026-05-20", fund: "$45,000", description: "Funding for innovative solutions to environmental challenges." },
-    { title: "Design Innovation Grant", projectBy: "Noah Davis", category: "Design", deadline: "2026-06-15", fund: "$28,000", description: "Grants for projects pushing the boundaries of design." },
-    { title: "Tech for Good Fund", projectBy: "Emma Garcia", category: "Technology", deadline: "2026-07-10", fund: "$60,000", description: "Funding for technology projects with a social impact." },
+    { title: "AI Student Innovation Grant", projectBy: "Aishka Verma", category: "AI", deadline: "2025-11-25", fund: "£15,000", description: "A grant for students developing new AI applications." },
+    { title: "Green Energy Research Fund", projectBy: "Josie Barreto", category: "Technology", deadline: "2025-12-02", fund: "£50,000", description: "Funding for research into sustainable energy sources." },
+    { title: "EdTech Startup Support", projectBy: "Ayesha Ali", category: "Education", deadline: "2025-12-20", fund: "£30,000", description: "Support for startups innovating in educational technology." },
+    { title: "Healthcare Innovation Grant", projectBy: "Ehsan Daad", category: "Health", deadline: "2026-01-15", fund: "£40,000", description: "Grants for projects improving healthcare delivery." },
+    { title: "AgriTech Development Fund", projectBy: "Carlos Ramirez", category: "Agriculture", deadline: "2026-02-10", fund: "£25,000", description: "Funding for technological advancements in agriculture." },
+    { title: "Business Growth Initiative", projectBy: "Sofia Kim", category: "Business", deadline: "2026-03-05", fund: "£35,000", description: "Initiative to support small business growth through technology." },
+    { title: "Communication Tech Grant", projectBy: "Ethan Brown", category: "Communication", deadline: "2026-04-01", fund: "£20,000", description: "Grants for projects enhancing communication technologies." },
+    { title: "Environmental Solutions Fund", projectBy: "Olivia Wilson", category: "Environment", deadline: "2026-05-20", fund: "£45,000", description: "Funding for innovative solutions to environmental challenges." },
+    { title: "Design Innovation Grant", projectBy: "Noah Davis", category: "Design", deadline: "2026-06-15", fund: "£28,000", description: "Grants for projects pushing the boundaries of design." },
+    { title: "Tech for Good Fund", projectBy: "Emma Garcia", category: "Technology", deadline: "2026-07-10", fund: "£60,000", description: "Funding for technology projects with a social impact." },
   ];
 
   const initialTesterPosts = [
-    { title: "Robotics Trial Program", applications: 15, payment: "$20", status: "open", deadline: "2025-12-10", description: "Test our new robotics arm." },
-    { title: "Mobile App Beta Testing", applications: 30, payment: "$15", status: "open", deadline: "2026-01-05", description: "Beta test our new social media app." },
-    { title: "E-Learning Platform Testing", applications: 22, payment: "$18", status: "closed", deadline: "2025-11-20", description: "Help us improve our e-learning platform." },
-    { title: "Smart Home Device Testing", applications: 10, payment: "$25", status: "open", deadline: "2026-02-15", description: "Test our latest smart home device." },
-    { title: "Fitness Tracker App Testing", applications: 18, payment: "$15", status: "closed", deadline: "2025-12-30", description: "Provide feedback on our fitness tracker app." },
-    { title: "Virtual Reality Game Testing", applications: 25, payment: "$30", status: "open", deadline: "2026-03-10", description: "Test our new VR game experience." },
-    { title: "AI Chatbot Testing", applications: 12, payment: "$22", status: "open", deadline: "2026-01-25", description: "Help us refine our AI chatbot." },
-    { title: "E-Commerce Website Testing", applications: 20, payment: "$18", status: "closed", deadline: "2025-11-30", description: "Test our new e-commerce platform." },
-    { title: "Language Learning App Testing", applications: 14, payment: "$16", status: "open", deadline: "2026-04-05", description: "Provide feedback on our language learning app." },
-    { title: "Travel Booking Platform Testing", applications: 19, payment: "$20", status: "open", deadline: "2026-05-15", description: "Help us improve our travel booking experience." },
+    { title: "Robotics Trial Program", applications: 15, payment: "£20", status: "open", deadline: "2025-12-10", description: "Test our new robotics arm." },
+    { title: "Mobile App Beta Testing", applications: 30, payment: "£15", status: "open", deadline: "2026-01-05", description: "Beta test our new social media app." },
+    { title: "E-Learning Platform Testing", applications: 22, payment: "£18", status: "closed", deadline: "2025-11-20", description: "Help us improve our e-learning platform." },
+    { title: "Smart Home Device Testing", applications: 10, payment: "£25", status: "open", deadline: "2026-02-15", description: "Test our latest smart home device." },
+    { title: "Fitness Tracker App Testing", applications: 18, payment: "£15", status: "closed", deadline: "2025-12-30", description: "Provide feedback on our fitness tracker app." },
+    { title: "Virtual Reality Game Testing", applications: 25, payment: "£30", status: "open", deadline: "2026-03-10", description: "Test our new VR game experience." },
+    { title: "AI Chatbot Testing", applications: 12, payment: "£22", status: "open", deadline: "2026-01-25", description: "Help us refine our AI chatbot." },
+    { title: "E-Commerce Website Testing", applications: 20, payment: "£18", status: "closed", deadline: "2025-11-30", description: "Test our new e-commerce platform." },
+    { title: "Language Learning App Testing", applications: 14, payment: "£16", status: "open", deadline: "2026-04-05", description: "Provide feedback on our language learning app." },
+    { title: "Travel Booking Platform Testing", applications: 19, payment: "£20", status: "open", deadline: "2026-05-15", description: "Help us improve our travel booking experience." },
   ];
 
   const initialMyProjects = [

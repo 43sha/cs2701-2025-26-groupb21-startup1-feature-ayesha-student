@@ -8,7 +8,7 @@ function Dashboard() {
 
   // Dummy post data (later this will come from backend)
   const posts = [
-    { title: "AI Innovation Grant", deadline: "2025-11-24" },
+    { title: "AI Innovation Grant", deadline: "2025-11-28" },
     { title: "Green Energy Research Fund", deadline: "2025-12-02" },
     { title: "Robotics Testing Opportunity", deadline: "2025-12-10" }
   ];
@@ -61,7 +61,7 @@ function Dashboard() {
         </div>
 
         <div className="stat-card purple">
-          <h2>$25,000</h2>
+          <h2>£25,000</h2>
           <p>Funds Allocated</p>
         </div>
 
