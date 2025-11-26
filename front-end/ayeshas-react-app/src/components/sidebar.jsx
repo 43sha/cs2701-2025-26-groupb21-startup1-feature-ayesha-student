@@ -1,32 +1,40 @@
 //this is the code for the sidebar component 
 import React from 'react';
+//i added this line becuase i need to update my imports to use Link
+import { Link, useLocation } from 'react-router-dom';
 // Import the Link component
 
 // Array of navigation items that contain the differnt page tab names
 const navItems = [
-  { name: 'student dashboard', icon: '🏠', active: false },
-  { name: 'opportunities', icon: '💡', active: false },
-  { name: 'my posts', icon: '📝', active: false },
-  { name: 'messages', icon: '✉️', active: false },
-  { name: 'saved', icon: '💾', active: false },
-  { name: 'progress', icon: '📈', active: true }, // The active link example
+  //changed the hardcoding of links to use the to property instead so that it works with react router which means the page wont refresh when you click a link
+  { name: 'student dashboard', icon: '🏠', to: '/dashboard', },
+  { name: 'opportunities', icon: '💡', to: '/opportunities', },
+  { name: 'my posts', icon: '📝', to: '/myposts'},
+  { name: 'messages', icon: '✉️', to: '/messages' },
+  { name: 'progress', icon: '📈', to:'/progress' }, // The active link example
 ];
 
 const Sidebar = () => {
+  //creating a hook to get the current location
+  const location = useLocation();
+  const currentPath = location.pathname;
+
   return (
+
+    //I used gemini in order to find a gradient background for the sidebar
     <div className="w-72 h-screen flex flex-col justify-between 
                     bg-gradient-to-t from-black via-indigo-900 to-violet-600 
                     text-white p-6 shadow-2xl sticky top-0">
 
-      {/* Top Section: Logo, Title, and Search */}
+
       <div>
-        {/* Logo and Title */}
+        {/* Logo and title*/}
         <div className="flex items-center mb-6">
           <div className="https://share.google/images/MBAwafbAHFEkKl7Yc"></div>
           <h1 className="text-xl font-bold">Fund Finders</h1>
         </div>
 
-        {/* Search Bar */}
+        {/* Search bar */}
         <div className="mb-8">
           <input 
             type="text" 
@@ -46,11 +54,13 @@ const Sidebar = () => {
                           transition-colors duration-200 
                           ${
                             item.active
-                              ? 'bg-purple-600 shadow-lg' // Active style from mockup
+                              ? 'bg-purple-600 shadow-lg'
+                              //when you hover over the other links they change color
                               : 'bg-indigo-700/50 hover:bg-indigo-600'
                           }`}
-            >
-              <span className="mr-3">{item.icon}</span>
+            > 
+            /{/*mr sets the margin to the right of the icon*/}
+              <span className="mr-3">{item.icon}</span> 
               {item.name}
             </a>
           ))}
@@ -60,8 +70,8 @@ const Sidebar = () => {
       {/* Bottom Section: Settings Gear */}
       <div className="pb-4">
         <button className="text-white hover:text-purple-400 transition-colors">
-          {/* Gear icon using a common library (e.g., Heroicons, you'd install this) 
-              For now, we'll use a simple unicode gear */}
+          {/* Gear icon, emoji taken from keyboard but will be replaced with an image*/}
+              
           <span className="text-3xl">⚙️</span>
         </button>
       </div>

@@ -1,10 +1,16 @@
 import React from 'react';
-
+//Student Dashboard main page
 const DashboardPage = () => {
   return (
-    <div className="p-6 bg-white rounded-xl">
-      <h2 className="text-2xl font-semibold text-gray-800 mb-4">Dashboard Overview</h2>
-      <p className="text-gray-600">This is the main dashboard content. Use the sidebar to navigate.</p>
+    <div> 
+      <h1 className="text-4xl font-extrabold text-gray-800 mb-8 border-b pb-3">
+        Student Dashboard
+      </h1>
+    
+      <div className="p-6"> {/*dummy data*/}
+        <h2 className="text-4xl font-semibold text-gray-800 mb-4">Dashboard Overview</h2>
+        <p className="text-gray-600">This is the main dashboard content. Use the sidebar to navigate.</p>
+      </div>
     </div>
   );
 };
