@@ -1,7 +1,7 @@
 // src/App.jsx
 
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useLocation, BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import HomePage from './Home/HomePage';
 import RegistrationPage from './Home/Registration';
@@ -9,19 +9,40 @@ import LoginPage from './Home/Login';
 import ForSponsors from './Home/ForSponsors'; 
 import ForStudents from './Home/ForStudents'; 
 import Navbar from './components/Navbar';
+import MessagesPage from './Messages/Messages';
 
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Navbar />
+const AppContent = () =>  {
+  const location = useLocation();
+
+    const noNavBar = ['/Messages']
+
+    /**Checks if current location is in the noNavBar */
+
+    const isExcluded = noNavBar.includes(location.pathname);
+
+    const showNavBar = !isExcluded;
+
+    return (
+      <>
+      {showNavBar && <Navbar />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/Registration" element={<RegistrationPage />} />
         <Route path="/Login" element={<LoginPage />} />
         <Route path="/ForSponsors" element={<ForSponsors />} />
         <Route path="/ForStudents" element={<ForStudents />} />
+        <Route path="/Messages" element={<MessagesPage />} />
+       
       </Routes>
+      </>
+    );
+  };
+  
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
