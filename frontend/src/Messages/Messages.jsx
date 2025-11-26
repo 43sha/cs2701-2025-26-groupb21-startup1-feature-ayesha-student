@@ -1,11 +1,9 @@
-import React from 'react';
 import '../App.css';
-import './List/Messages.css';
 import UserList from './List/UserList';
-import UserInfo from './List/UserInfo';
 import SearchBar from './List/SearchBar';
-
-
+import TopChat from './Chat/TopChat';
+import CenterChat from './Chat/CenterChat';
+import BottomChat from './Chat/BottomChat';
 
 const MessagesPage = () => {
     return (
@@ -14,13 +12,14 @@ const MessagesPage = () => {
 
                 <div className="List">
                     <SearchBar />
-                    <UserInfo />
                     <UserList />
                 </div>
 
-                <div className="Chat">Chat</div>
-
-                <div className="Details">Details</div>
+                <div className="Chat">
+                    <TopChat />
+                    <CenterChat />
+                    <BottomChat />   
+                </div>
 
             </div>
         </div>
