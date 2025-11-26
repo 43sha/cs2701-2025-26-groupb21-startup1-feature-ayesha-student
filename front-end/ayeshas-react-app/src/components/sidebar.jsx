@@ -11,7 +11,7 @@ const navItems = [
   { name: 'opportunities', icon: '💡', to: '/opportunities', },
   { name: 'my posts', icon: '📝', to: '/myposts'},
   { name: 'messages', icon: '✉️', to: '/messages' },
-  { name: 'progress', icon: '📈', to:'/progress' }, // The active link example
+  { name: 'progress', icon: '📈', to:'/progress' },
 ];
 
 const Sidebar = () => {
@@ -46,24 +46,31 @@ const Sidebar = () => {
 
         {/* Navigation Links */}
         <nav className="space-y-3">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={`/${item.name.replace(/\s/g, '-')}`} // Simple placeholder link
-              className={`flex items-center p-3 rounded-md font-medium capitalize 
-                          transition-colors duration-200 
-                          ${
-                            item.active
+          {navItems.map((item) => {
+
+            const isActive = currentPath.includes(item.to) || (item.to === '/dashboard' && currentPath === '/');
+
+            return (
+              <Link
+                key={item.name}
+                to={item.to} // Use the 'to' property for routing
+                className={`flex items-center p-3 rounded-md font-medium capitalize
+                            transition-colors duration-200
+                            ${isActive
                               ? 'bg-purple-600 shadow-lg'
                               //when you hover over the other links they change color
                               : 'bg-indigo-700/50 hover:bg-indigo-600'
-                          }`}
-            > 
-            /{/*mr sets the margin to the right of the icon*/}
-              <span className="mr-3">{item.icon}</span> 
-              {item.name}
-            </a>
-          ))}
+                            }`}
+              >
+                {/*mr sets the margin to the right of the icon*/}
+
+                <span className="mr-3">{item.icon}</span>
+                {item.name}
+              </Link>
+
+
+            )}
+          )}
         </nav>
       </div>
 
