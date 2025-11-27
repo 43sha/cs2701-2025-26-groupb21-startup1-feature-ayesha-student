@@ -9,8 +9,8 @@ const MyPostsPage = () => {
 
     <div className="flex justify-center mb-6 mt-8 ">
     <button
-        // You will add the onClick function here in Step 3
-        className="flex flex-col items-center justify-center w-64 h-64 bg-purple-200 hover:bg-indigo-400 text-blue-950 font-bold rounded-lg shadow-md transition duration-150 border-4 border-black"
+        // the styling for the create post button
+        className="flex flex-col items-center justify-center w-64 h-64 bg-orange-400 hover:bg-orange-700 text-blue-950 font-bold rounded-lg shadow-md transition duration-300 hover:scale-105 hover:shadow-lg border-4 border-black"
     >
         {/* The Plus Icon */}
         <span className="text-8xl font-bold">+</span> 

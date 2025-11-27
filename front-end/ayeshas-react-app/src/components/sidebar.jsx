@@ -44,7 +44,7 @@ const Sidebar = () => {
             type="text" 
             placeholder="search" 
             className="w-full p-2 rounded-md bg-blue-600/50 
-                       border border-indigo-500 placeholder-white/80 focus:outline-none"
+                       border border-black placeholder-white/80 focus:outline-none"
           />
         </div>
 
