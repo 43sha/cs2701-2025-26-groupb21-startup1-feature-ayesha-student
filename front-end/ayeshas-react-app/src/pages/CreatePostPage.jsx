@@ -1,6 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const CreatePostPage = () => {
+const [thumbnailUrl, setThumbnailUrl] = useState(null);
+const [thumbnailFile, setThumbnailFile] = useState(null);
+
+
+const handleThumbnailChange = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    setThumbnailUrl(url);
+    setThumbnailFile(file);
+    }
+};
   return (
     
     <div className="p-6">
@@ -17,31 +29,107 @@ const CreatePostPage = () => {
           <input
             id="post-title"
             type="text"
-            placeholder="A descriptive title for your post"
+            placeholder="Title for your post"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150"
           />
         </div>
 
-        {/* Content Textarea */}
+        {/*Where the user inputs their project description*/}
         <div>
-          <label htmlFor="post-content" className="block text-sm font-medium text-gray-700 mb-1">
-            Content
+          <label htmlFor="post-description" className="block text-sm font-medium text-gray-700 mb-1">
+            Post description
           </label>
+
+
           <textarea
             id="post-content"
             rows="6"
-            placeholder="Write the full content of your post here..."
+            placeholder="Write a detailed description of the project that you wnat funded to attract the right sponsors..."
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 resize-y transition duration-150"
           ></textarea>
         </div>
 
-        {/* Submit Button */}
-        <button
-          type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg"
+ {/*Where the user inputs their project picture for the post*/}
+        <div>
+          <label htmlFor="post-thumbnail" className="block text-sm font-medium text-gray-700 mb-1">
+            Post Thumbnail 
+          </label>
+          </div>
+
+        <div className="mb-6">
+          <label htmlFor="post-thumbnail#" className="block text-lg font-semibold text-gray-800 mb-2">
+          </label>
+
+          <input
+
+            type="file"
+            id="post-thumbnail"
+            accept="image/*"
+            onChange={handleThumbnailChange}
+            className="block w-full text-base text-gray-700
+                   file:mr-4 file:py-2 file:px-4
+                   file:rounded-md file:border-0
+                   file:text-sm file:font-semibold
+                   file:bg-purple-100 file:text-purple-700
+                   hover:file:bg-purple-200"/>
+
+<div className="mt-4 p-4 border rounded-lg bg-gray-50">
+        <h3 className="text-base font-semibold mb-2">Thumbnail Preview</h3>
+        
+        <div className="flex items-center space-x-4">
+            
+            {/* The Image Tag uses the temporary URL */}
+            <img 
+                src={thumbnailUrl} 
+                alt="Thumbnail Preview" 
+                className="w-32 h-24 object-cover rounded shadow"
+            />
+        </div>
+    </div>
+            <p className="mt-2 text-sm text-gray-500">
+        Upload a single image (e.g. JPEG or PNG) to use as the post preview thumbnail.
+    </p>
+        </div>
+
+       <div className="mb-4">
+    
+    <label htmlFor="file-upload" className="block text-sm font-medium text-gray-700 mb-1">
+        Upload files (Optional)
+    </label>
+
+{/* choose files button, which allows u to upload from your device which is an extra funtionality that ive added*/}
+    <input
+        type="file"
+        id="file-upload" // Link to the label above
+        multiple // Allows user to select more than one file
+        className="block w-full text-sm text-gray-500
+                   file:mr-4 file:py-2 file:px-4
+                   file:rounded-full file:border-0
+                   file:text-sm file:font-semibold
+                   file:bg-indigo-50 file:text-indigo-700
+                   hover:file:bg-indigo-100"
+    />
+</div>
+
+<div className="mt-8 flex justify-end space-x-4">
+
+<button
+type="Draft"
+onClick={()=> alert('Your post has been saved as a draft')}
+className="w-full bg-orange-400 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg hover:scale-105 hover:shadow-lg transition duration-300"
+>
+  Save Draft
+</button>
+        {/* Post button*/}
+        <button 
+          type="Post"
+          //creates a popup when the publish button is clicked
+          onClick={() => alert('Your Post Has Been Uploaded!') }
+          className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg hover:scale-105 hover:shadow-lg transition duration-300"
         >
           Publish Post
         </button>
+        </div>
       </form>
     </div>
   );
