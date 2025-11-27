@@ -11,7 +11,10 @@ import ProgressPage from './pages/ProgressPage.jsx';
 //importing components here
 import Sidebar from './components/sidebar.jsx';
 
+
+
 const App = () => {
+  
   
   // Tracks which section is currently active for the sidebar styling
   //highlights the active link in the Sidebar component

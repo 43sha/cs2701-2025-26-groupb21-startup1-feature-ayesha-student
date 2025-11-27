@@ -17,7 +17,7 @@ function Sidebar({ onNavigate, onLogout, currentSection }) {
   return (
     //gives the gradient to the sidebar
     <div className="w-64 bg-gray-800 text-white flex flex-col p-4 shadow-2xl min-h-screen">
-      <h1 className="text-3xl font-bold mb-8 text-blue-800">Student Portal</h1>
+    
       <ul className="space-y-2 flex-grow">
         {menuItems.map(item => (
           <li key={item.id}>
