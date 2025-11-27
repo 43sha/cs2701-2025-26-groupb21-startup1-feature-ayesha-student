@@ -1,4 +1,7 @@
 //this is the code for the sidebar component 
+//the browswer should not refresh when you click on the links in the sidebar, so now the webapp is a single page application
+
+
 import React from 'react';
 //i added this line becuase i need to update my imports to use Link
 import { Link, useLocation } from 'react-router-dom';
@@ -7,11 +10,11 @@ import { Link, useLocation } from 'react-router-dom';
 // Array of navigation items that contain the differnt page tab names
 const navItems = [
   //changed the hardcoding of links to use the to property instead so that it works with react router which means the page wont refresh when you click a link
-  { name: 'student dashboard', icon: '🏠', to: '/dashboard', },
-  { name: 'opportunities', icon: '💡', to: '/opportunities', },
-  { name: 'my posts', icon: '📝', to: '/myposts'},
-  { name: 'messages', icon: '✉️', to: '/messages' },
-  { name: 'progress', icon: '📈', to:'/progress' },
+  { name: 'student dashboard', to: '/dashboard'},
+  { name: 'opportunities', to: '/opportunities'},
+  { name: 'my posts', to: '/myposts'},
+  { name: 'messages', to: '/messages' },
+  { name: 'progress', to:'/progress' },
 ];
 
 const Sidebar = () => {
@@ -21,17 +24,18 @@ const Sidebar = () => {
 
   return (
 
-    //I used gemini in order to find a gradient background for the sidebar
+    //this is the color of the background gradient
     <div className="w-72 h-screen flex flex-col justify-between 
-                    bg-gradient-to-t from-black via-indigo-900 to-violet-600 
-                    text-white p-6 shadow-2xl sticky top-0">
+                    bg-gradient-to-t from-black via-blue-900 to-blue-700 
+                    text-white
+                     p-6 shadow-2xl sticky top-0">
 
 
       <div>
         {/* Logo and title*/}
         <div className="flex items-center mb-6">
           <div className="https://share.google/images/MBAwafbAHFEkKl7Yc"></div>
-          <h1 className="text-xl font-bold">Fund Finders</h1>
+          <h1 className="text-big font-bold">Fund Finders</h1>
         </div>
 
         {/* Search bar */}
@@ -39,7 +43,7 @@ const Sidebar = () => {
           <input 
             type="text" 
             placeholder="search" 
-            className="w-full p-2 rounded-md bg-indigo-800/50 
+            className="w-full p-2 rounded-md bg-blue-600/50 
                        border border-indigo-500 placeholder-white/80 focus:outline-none"
           />
         </div>
@@ -55,11 +59,12 @@ const Sidebar = () => {
                 key={item.name}
                 to={item.to} // Use the 'to' property for routing
                 className={`flex items-center p-3 rounded-md font-medium capitalize
-                            transition-colors duration-200
+                            transition-colors duration-200 //smooth transition border border-black
                             ${isActive
-                              ? 'bg-purple-600 shadow-lg'
+                              ? 'bg-blue-600 shadow-lg text-white '
                               //when you hover over the other links they change color
-                              : 'bg-indigo-700/50 hover:bg-indigo-600'
+                              : 'bg-blue-300 hover:bg-blue-900 text-black '
+                              
                             }`}
               >
                 {/*mr sets the margin to the right of the icon*/}
@@ -76,7 +81,7 @@ const Sidebar = () => {
 
       {/* Bottom Section: Settings Gear */}
       <div className="pb-4">
-        <button className="text-white hover:text-purple-400 transition-colors">
+        <button className="text-red hover:text-blue-400 transition-colors">
           {/* Gear icon, emoji taken from keyboard but will be replaced with an image*/}
               
           <span className="text-3xl">⚙️</span>

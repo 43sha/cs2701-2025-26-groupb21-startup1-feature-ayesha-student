@@ -33,7 +33,7 @@ const App = () => {
   return (
     // We wrap the entire application in the Router component
     <Router> 
-        <div className="flex w-full min-h-screen font-sans bg-gray-50">
+        <div className="flex w-full font-sans bg-white-500 align-CENTER">
          {/* side bar is put into to app.jsx so it renders*/}
           <Sidebar
             onNavigate={handleNavigate}
@@ -45,7 +45,7 @@ const App = () => {
           <div className="flex-1">
            
             
-            {/* The Routes determine which page component to display */}
+            {/* The Routes determine which page component to display as shown in week 9 lab*/}
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
@@ -54,7 +54,7 @@ const App = () => {
               <Route path="/create-post" element={<CreatePostPage />} />
               <Route path="/progress" element={<ProgressPage />} />
               
-              {/* Optional: Add a 404/Not Found route */}
+              {/* if the route is not found*/}
               <Route path="*" element={
                 <div className="text-center p-12 bg-red-100 rounded-lg">
                   <h3 className="text-xl text-red-700">Page Not Found</h3>
