@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import "./CreatePost.css"; // Assuming it shares styles with CreatePost
+import "./CreatePost.css";
 
-// --- NEW: Added isViewOnly and onDelete to props ---
 export default function ViewEditButton({ post, type, onClose, onSave, onDelete, isViewOnly }) {
   const [form, setForm] = useState({
     title: post.title || "",
@@ -11,9 +10,9 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
     applications: post.applications || 0,
     status: post.status || "open",
     deadline: post.deadline || "",
-    // --- Added fields for funding tab ---
     projectBy: post.projectBy || "",
     fund: post.fund || "",
+    studentEmail: post.studentEmail || "",
   });
 
   const handleChange = (e) => {
@@ -23,34 +22,34 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isViewOnly) return; // Don't submit in view-only mode
-    
-    // Your validation is good
+    if (isViewOnly) return;
+
     if (!form.title.trim()) return alert("Please enter a title.");
     if (!form.deadline) return alert("Please pick a deadline.");
     if (type === "my" && !form.category) return alert("Please choose a category.");
-    
-    onSave(form); // Call the onSave function from props
+
+    onSave(form);
   };
 
-  // --- REMOVED: The check that blocked the "funding" tab ---
-  // if (type !== "tester" && type !== "my") return null;
+  const downloadFile = (file) => {
+    alert(`Downloading: ${file.name} (${file.size})`);
+  };
 
-  // Helper to get the right title
   const getTitle = () => {
     const action = isViewOnly ? "View" : "Edit";
-    if (type === 'funding') return `${action} Funding Opportunity`;
-    if (type === 'tester') return `${action} Tester Opportunity`;
-    if (type === 'my') return `${action} My Project`;
+    if (type === "funding") return `${action} Funding Opportunity`;
+    if (type === "tester") return `${action} Tester Opportunity`;
+    if (type === "my") return `${action} My Project`;
     return `${action} Post`;
-  }
+  };
 
   return (
     <div className="create-modal-overlay">
       <div className="create-modal">
-        <button className="create-close" onClick={onClose}>✖</button>
+        <button className="create-close" onClick={onClose}>
+          ✖
+        </button>
 
-        {/* --- NEW: Dynamic Title --- */}
         <h2>{getTitle()}</h2>
 
         <div className="scroll-area">
@@ -65,21 +64,50 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
               <textarea name="description" value={form.description} onChange={handleChange} rows="3" disabled={isViewOnly} />
             </label>
 
-            {/* --- NEW: Show fields for "Funding" tab --- */}
+            {/* Funding Tab Specific Fields */}
             {type === "funding" && (
               <>
                 <label>
                   Project By
                   <input name="projectBy" value={form.projectBy} onChange={handleChange} disabled={isViewOnly} />
                 </label>
+
+                <label>
+                  Student Email
+                  <input name="studentEmail" value={form.studentEmail} onChange={handleChange} disabled />
+                </label>
+
                 <label>
                   Fund Required
                   <input name="fund" value={form.fund} onChange={handleChange} disabled={isViewOnly} />
                 </label>
+
+                {/* Display Project Files in View Mode */}
+                {isViewOnly && post.projectFiles && post.projectFiles.length > 0 && (
+                  <div className="files-section">
+                    <h3>Project Files ({post.projectFiles.length})</h3>
+                    <div className="files-grid">
+                      {post.projectFiles.map((file) => (
+                        <div key={file.id} className="file-item">
+                          <div className="file-icon">📄</div>
+                          <div className="file-info">
+                            <p className="file-name">{file.name}</p>
+                            <p className="file-meta">
+                              {file.size} • {file.uploadDate}
+                            </p>
+                          </div>
+                          <button type="button" className="download-btn" onClick={() => downloadFile(file)}>
+                            ⬇
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </>
             )}
 
-            {/* Show Category for "Funding" and "My" */}
+            {/* Category for Funding and My Projects */}
             {(type === "my" || type === "funding") && (
               <label>
                 Category
@@ -98,6 +126,7 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
               </label>
             )}
 
+            {/* Tester Tab Specific Fields */}
             {type === "tester" && (
               <>
                 <label>
@@ -118,7 +147,7 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
                 <input type="date" name="deadline" value={form.deadline} onChange={handleChange} disabled={isViewOnly} />
               </label>
 
-              {/* Show Status for "Tester" and "My" */}
+              {/* Status for Tester and My Projects */}
               {(type === "tester" || type === "my") && (
                 <label>
                   Status
@@ -130,22 +159,20 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
               )}
             </div>
 
-            {/* --- NEW: Dynamic actions footer --- */}
+            {/* Actions Footer */}
             <div className="create-actions">
-              {/* Show Delete button only in "Edit" mode */}
               {!isViewOnly ? (
                 <button type="button" className="btn-delete" onClick={onDelete}>
                   Delete
                 </button>
               ) : (
-                <div /> // Empty div to keep alignment
+                <div />
               )}
-              
+
               <div className="create-actions-right">
                 <button type="button" className="btn-cancel" onClick={onClose}>
                   {isViewOnly ? "Close" : "Cancel"}
                 </button>
-                {/* Show Save button only in "Edit" mode */}
                 {!isViewOnly && (
                   <button type="submit" className="btn-create">
                     Save Changes
@@ -153,7 +180,6 @@ export default function ViewEditButton({ post, type, onClose, onSave, onDelete, 
                 )}
               </div>
             </div>
-
           </form>
         </div>
       </div>

@@ -9,13 +9,31 @@ export default function CreatePost({ onClose, type, onCreate }) {
     category: "",
     deadline: "",
     status: "open",
-    applications: "", // for My Projects / Tester
-    fund: "",        // for Funding (optional)
+    applications: 0,
+    fund: "",
   });
+
+  const [uploadedFiles, setUploadedFiles] = useState([]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleFileUpload = (e) => {
+    const files = Array.from(e.target.files);
+    const newFiles = files.map((file, idx) => ({
+      id: Date.now() + idx,
+      name: file.name,
+      size: (file.size / 1024 / 1024).toFixed(2) + " MB",
+      type: file.type,
+      uploadDate: new Date().toISOString().split("T")[0],
+    }));
+    setUploadedFiles((prev) => [...prev, ...newFiles]);
+  };
+
+  const removeFile = (fileId) => {
+    setUploadedFiles((prev) => prev.filter((f) => f.id !== fileId));
   };
 
   const handleSubmit = (e) => {
@@ -25,27 +43,29 @@ export default function CreatePost({ onClose, type, onCreate }) {
     if (!form.deadline) return alert("Please pick a deadline.");
     if (type === "my" && !form.category) return alert("Please choose a category.");
 
-    // Prepare the new post object depending on type
     let newPost = {};
     if (type === "tester") {
       newPost = {
         title: form.title,
-        applications: form.applications || 0,
-        payment: form.payment || "$0",
+        description: form.description,
+        applications: 0,
+        payment: form.payment || "£0",
         status: form.status,
         deadline: form.deadline,
+        applicants: [], // Initialize empty applicants array
       };
     } else if (type === "my") {
       newPost = {
         title: form.title,
-        applications: form.applications || 0,
+        description: form.description,
+        applications: 0,
         category: form.category,
         status: form.status,
         deadline: form.deadline,
+        applicants: [], // Initialize empty applicants array
       };
     }
 
-    // Call the onCreate callback from Opportunities.jsx
     onCreate(newPost);
 
     // Reset form
@@ -56,15 +76,18 @@ export default function CreatePost({ onClose, type, onCreate }) {
       category: "",
       deadline: "",
       status: "open",
-      applications: "",
+      applications: 0,
       fund: "",
     });
+    setUploadedFiles([]);
   };
 
   return (
     <div className="create-modal-overlay">
       <div className="create-modal">
-        <button className="create-close" onClick={onClose}>✖</button>
+        <button className="create-close" onClick={onClose}>
+          ✖
+        </button>
 
         <h2>{type === "tester" ? "Create Tester Opportunity" : "Create My Project"}</h2>
 
@@ -72,7 +95,7 @@ export default function CreatePost({ onClose, type, onCreate }) {
           <form className="create-form" onSubmit={handleSubmit}>
             <label>
               Title
-              <input name="title" value={form.title} onChange={handleChange} />
+              <input name="title" value={form.title} onChange={handleChange} required />
             </label>
 
             <label>
@@ -97,28 +120,42 @@ export default function CreatePost({ onClose, type, onCreate }) {
               </label>
             )}
 
-            <label>
-              Applications (optional)
-              <input
-                name="applications"
-                type="number"
-                min="0"
-                value={form.applications}
-                onChange={handleChange}
-              />
-            </label>
-
             {type === "tester" && (
               <label>
                 Payment (per hour)
-                <input name="payment" value={form.payment} onChange={handleChange} />
+                <input name="payment" value={form.payment} onChange={handleChange} placeholder="£20" />
               </label>
             )}
+
+            {/* File Upload Section */}
+            <div className="file-upload-section">
+              <label>
+                Upload Requirements/Documents (Optional)
+                <input type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onChange={handleFileUpload} />
+              </label>
+              <p className="file-hint">Max 250MB total. Accepted: PDF, DOC, DOCX, PNG, JPG</p>
+
+              {uploadedFiles.length > 0 && (
+                <div className="uploaded-files-preview">
+                  <h4>Uploaded Files ({uploadedFiles.length})</h4>
+                  {uploadedFiles.map((file) => (
+                    <div key={file.id} className="file-preview-item">
+                      <span>
+                        {file.name} ({file.size})
+                      </span>
+                      <button type="button" onClick={() => removeFile(file.id)}>
+                        ✖
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <div className="row">
               <label>
                 Deadline
-                <input type="date" name="deadline" value={form.deadline} onChange={handleChange} />
+                <input type="date" name="deadline" value={form.deadline} onChange={handleChange} required />
               </label>
 
               <label>
@@ -131,8 +168,12 @@ export default function CreatePost({ onClose, type, onCreate }) {
             </div>
 
             <div className="create-actions">
-              <button type="button" className="btn-cancel" onClick={onClose}>Cancel</button>
-              <button type="submit" className="btn-create">Create</button>
+              <button type="button" className="btn-cancel" onClick={onClose}>
+                Cancel
+              </button>
+              <button type="submit" className="btn-create">
+                Create
+              </button>
             </div>
           </form>
         </div>
