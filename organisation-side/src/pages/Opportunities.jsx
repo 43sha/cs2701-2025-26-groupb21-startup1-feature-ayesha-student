@@ -6,14 +6,14 @@ import ApplicationsModal from "../components/ApplicationsModal";
 
 // Mock file data for student uploads
 const mockFiles = [
-  { id: 1, name: "project_proposal.pdf", size: "2.5 MB", uploadDate: "2025-11-15" },
-  { id: 2, name: "budget_breakdown.xlsx", size: "500 KB", uploadDate: "2025-11-15" },
-  { id: 3, name: "final_outcome_mockup.png", size: "1.2 MB", uploadDate: "2025-11-16" },
-  { id: 4, name: "team_description.docx", size: "800 KB", uploadDate: "2025-11-16" },
-  { id: 5, name: "resume.pdf", size: "450 KB", uploadDate: "2025-11-20" },
-  { id: 6, name: "achievements.pdf", size: "1.1 MB", uploadDate: "2025-11-20" },
-  { id: 7, name: "portfolio.pdf", size: "3.2 MB", uploadDate: "2025-11-21" },
-  { id: 8, name: "cover_letter.docx", size: "200 KB", uploadDate: "2025-11-21" },
+  { id: 1, name: "project_proposal.pdf", size: "2.5 MB", uploadDate: "15-11-2025" },
+  { id: 2, name: "budget_breakdown.xlsx", size: "500 KB", uploadDate: "15-11-2025" },
+  { id: 3, name: "final_outcome_mockup.png", size: "1.2 MB", uploadDate: "16-11-2025" },
+  { id: 4, name: "team_description.docx", size: "800 KB", uploadDate: "16-11-2025" },
+  { id: 5, name: "resume.pdf", size: "450 KB", uploadDate: "20-11-2025" },
+  { id: 6, name: "achievements.pdf", size: "1.1 MB", uploadDate: "20-11-2025" },
+  { id: 7, name: "portfolio.pdf", size: "3.2 MB", uploadDate: "21-11-2025" },
+  { id: 8, name: "cover_letter.docx", size: "200 KB", uploadDate: "21-11-2025" },
 ];
 
 // --- Favourites Modal Component ---
@@ -75,7 +75,7 @@ function Opportunities() {
       projectBy: "Aishka Verma",
       studentEmail: "aishka.verma@university.ac.uk",
       category: "AI",
-      deadline: "2025-11-25",
+      deadline: "25-11-2025",
       fund: "£15,000",
       description: "A grant for students developing new AI applications.",
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
@@ -85,20 +85,90 @@ function Opportunities() {
       projectBy: "Josie Barreto",
       studentEmail: "josie.b@university.ac.uk",
       category: "Technology",
-      deadline: "2025-12-02",
+      deadline: "02-12-2025",
       fund: "£50,000",
       description: "Funding for research into sustainable energy sources.",
-      projectFiles: [mockFiles[0], mockFiles[2]]
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
       title: "EdTech Startup Support",
       projectBy: "Ayesha Ali",
       studentEmail: "ayesha.ali@university.ac.uk",
       category: "Education",
-      deadline: "2025-12-20",
+      deadline: "20-12-2025",
       fund: "£30,000",
       description: "Support for startups innovating in educational technology.",
-      projectFiles: [mockFiles[1], mockFiles[3]]
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "AgriTech Development Grant",
+      projectBy: "Ehsan Daad",
+      studentEmail: "ehsan.daad@university.ac.uk",
+      category: "Agriculture",
+      deadline: "10-01-2026",
+      fund: "£25,000",
+      description: "Grant for projects focused on agricultural technology advancements.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "Business Innovation Fund",
+      projectBy: "Liam Smith",
+      studentEmail: "liam.smth@university.ac.uk",
+      category: "Business",
+      deadline: "28-11-2025",
+      fund: "£40,000",
+      description: "Funding for innovative business ideas from students.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "HealthTech Research Grant",
+      projectBy: "Sophia Lee",
+      studentEmail: "sophia.lee@university.ac.uk",
+      category: "Health",
+      deadline: "15-12-2025",
+      fund: "£60,000",
+      description: "Grant for research in health technology solutions.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "Environmental Solutions Fund",
+      projectBy: "Noah Johnson",
+      studentEmail: "noah.johnson@university.ac.uk",
+      category: "Environment",
+      deadline: "05-01-2026",
+      fund: "£35,000",
+      description: "Funding for projects addressing environmental challenges.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "Communication Tech Grant",
+      projectBy: "Olivia Brown",
+      studentEmail: "olivia.brown@university.ac.uk",
+      category: "Communication",
+      deadline: "30-12-2025",
+      fund: "£20,000",
+      description: "Grant for innovative communication technology projects.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "Design Innovation Fund",
+      projectBy: "Mia Davis",
+      studentEmail: "mia.davis@university.ac.uk",
+      category: "Design",
+      deadline: "20-01-2026",
+      fund: "£45,000",
+      description: "Funding for cutting-edge design projects by students.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
+    },
+    {
+      title: "Tech for Good Grant",
+      projectBy: "James Wilson",
+      studentEmail: "james.wilson@university.ac.uk",
+      category: "Technology",
+      deadline: "30-11-2025",
+      fund: "£55,000",
+      description: "Grant for technology projects with a social impact.",
+      projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
   ];
 
@@ -108,20 +178,20 @@ function Opportunities() {
       applications: 2,
       payment: "£20",
       status: "open",
-      deadline: "2025-12-10",
+      deadline: "10-12-2025",
       description: "Test our new robotics arm.",
       applicants: [
         {
           studentName: "John Smith",
           studentEmail: "john.smith@student.ac.uk",
-          appliedDate: "2025-11-20",
+          appliedDate: "20-11-2025",
           status: "pending",
           uploadedFiles: [mockFiles[4], mockFiles[5]]
         },
         {
           studentName: "Emma Johnson",
           studentEmail: "emma.j@student.ac.uk",
-          appliedDate: "2025-11-21",
+          appliedDate: "21-11-2025",
           status: "reviewed",
           uploadedFiles: [mockFiles[6], mockFiles[7]]
         }
@@ -132,15 +202,200 @@ function Opportunities() {
       applications: 1,
       payment: "£15",
       status: "open",
-      deadline: "2026-01-05",
+      deadline: "05-01-2026",
       description: "Beta test our new social media app.",
       applicants: [
         {
           studentName: "Sarah Williams",
           studentEmail: "sarah.w@student.ac.uk",
-          appliedDate: "2025-11-22",
+          appliedDate: "22-11-2025",
           status: "pending",
           uploadedFiles: [mockFiles[4], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Web Platform Usability Testing",
+      applications: 2,
+      payment: "£10",
+      status: "closed",
+      deadline: "20-12-2025",
+      description: "Help us improve our web platform.",
+      applicants: [
+        {
+          studentName: "David Miller",
+          studentEmail: "liam.smth@university.ac.uk",
+          appliedDate: "25-11-2025",
+          status: "accepted",
+          uploadedFiles: [mockFiles[5], mockFiles[7]]
+        },
+        { 
+          studentName: "Sophia Wilson",
+          studentEmail: "liam.smth@university.ac.uk",
+          appliedDate: "26-11-2025",
+          status: "rejected",
+          uploadedFiles: [mockFiles[4], mockFiles[5]]
+        }
+      ]
+    },
+    {
+      title: "Virtual Reality Game Testing",
+      applications: 2,
+      payment: "£25",
+      status: "open",
+      deadline: "31-01-2025",
+      description: "Test our latest VR game experience.",
+      applicants: [
+      {
+        studentName: "John Salth",
+        studentEmail: "john.salt@student.ac.uk",
+        appliedDate: "30-11-2025",
+        status: "pending",
+        uploadedFiles: [mockFiles[4], mockFiles[5]]
+      },
+      {
+        studentName: "Emma Snow",
+        studentEmail: "emma.s@student.ac.uk",
+        appliedDate: "01-12-2025",
+        status: "pending",
+        uploadedFiles: [mockFiles[6], mockFiles[7]]
+      }
+      ]
+    },
+    {
+      title: "E-commerce Site Testing",
+      applications: 2,
+      payment: "£18",
+      status: "open",
+      deadline: "15-12-2025",
+      description: "Help us test our new e-commerce platform.",
+      applicants: [
+        {
+          studentName: "Liam Turner",
+          studentEmail: "liam.turner@university.ac.uk",
+          appliedDate: "05-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[4], mockFiles[7]]
+        },
+        {
+          studentName: "Olivia Harris",
+          studentEmail: "olivia.harris@university.ac.uk",
+          appliedDate: "06-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Educational Software Testing",
+      applications: 3,
+      payment: "£22",
+      status: "open",
+      deadline: "10-01-2026",
+      description: "Test our new educational software for schools.",
+      applicants: [
+        {
+          studentName: "Noah Scott",
+          studentEmail: "noah.scott@university.ac.uk",
+          appliedDate: "10-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        },
+        {
+          studentName: "Ava Green",
+          studentEmail: "ava.green@university.ac.uk",
+          appliedDate: "11-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        },
+        {
+          studentName: "Isabella Adams",
+          studentEmail: "isabella.adams@university.ac.uk",
+          appliedDate: "12-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Fitness App User Testing",
+      applications: 1,
+      payment: "£12",
+      status: "closed",
+      deadline: "05-12-2025",
+      description: "Help us improve our fitness tracking app.",
+      applicants: [
+        {
+          studentName: "Mason Baker",
+          studentEmail: "mason.baker@university.ac.uk",
+          appliedDate: "28-11-2025",
+          status: "accepted",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Social Media Platform Testing",
+      applications: 2,
+      payment: "£15",
+      status: "open",
+      deadline: "15-01-2026",
+      description: "Test new features on our social media platform.",
+      applicants: [
+        {
+          studentName: "Ethan Campbell",
+          studentEmail: "ethan.campbell@university.ac.uk",
+          appliedDate: "15-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        },
+        {
+          studentName: "Harper Mitchell",
+          studentEmail: "harper.mitchell@university.ac.uk",
+          appliedDate: "16-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Language Learning App Testing",
+      applications: 1,
+      payment: "£14",
+      status: "open",
+      deadline: "25-01-2026",
+      description: "Help us test our new language learning app.",
+      applicants: [
+        {
+          studentName: "Charlotte Perez",
+          studentEmail: "charlotter.perez@university.ac.uk",
+          appliedDate: "20-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        }
+      ]
+    },
+    {
+      title: "Cybersecurity Software Testing",
+      applications: 2,
+      payment: "£30",
+      status: "open",
+      deadline: "10-02-2026",
+      description: "Test our latest cybersecurity solutions.",
+      applicants: [
+        {
+          studentName: "Logan Rivera",
+          studentEmail: "logan.rivera@university.ac.uk",
+          appliedDate: "22-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
+        },
+        {
+          studentName: "Amelia Cooper",
+          studentEmail: "amelia.cooper@university.ac.uk",
+          appliedDate: "23-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6]]
         }
       ]
     },
@@ -152,13 +407,13 @@ function Opportunities() {
       applications: 1,
       category: "Technology",
       status: "open",
-      deadline: "2025-11-30",
+      deadline: "30-11-2025",
       description: "My project seeking AI funding.",
       applicants: [
         {
           studentName: "Michael Brown",
           studentEmail: "michael.b@student.ac.uk",
-          appliedDate: "2025-11-18",
+          appliedDate: "18-11-2025",
           status: "pending",
           uploadedFiles: [mockFiles[4], mockFiles[5], mockFiles[7]]
         }
@@ -169,10 +424,110 @@ function Opportunities() {
       applications: 0,
       category: "Design",
       status: "closed",
-      deadline: "2025-12-15",
+      deadline: "15-12-2025",
       description: "A design challenge I posted.",
       applicants: []
     },
+    {
+      title: "EdTech Startup Funding",
+      applications: 2,
+      category: "Education",
+      status: "open",
+      deadline: "10-01-2026",
+      description: "Funding opportunity for my EdTech startup.",
+      applicants: [
+        {
+          studentName: "Laura White",
+          studentEmail: "laura.white@university.ac.uk",
+          appliedDate: "22-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[4], mockFiles[6], mockFiles[7]]
+        },
+        {
+          studentName: "Daniel Harris",
+          studentEmail: "daniel.harris@university.ac.uk",
+          appliedDate: "23-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[4], mockFiles[6], mockFiles[7]]
+        },
+      ]
+    },
+    {
+      title: "HealthTech Research Grant",
+      applications: 3,
+      category: "Health",
+      status: "open",
+      deadline: "31-12-2025",
+      description: "Research funding for my HealthTech project.",
+      applicants: [
+        {
+          studentName: "Sarah Lewis",
+          studentEmail: "sarah.lewis@university.ac.uk",
+          appliedDate: "25-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        },
+        {
+          studentName: "James Walker",
+          studentEmail: "james.walker@university.ac.uk",
+          appliedDate: "26-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        },
+        {
+          studentName: "Patricia Hall",
+          studentEmail: "patricial.hall@university.ac.uk",
+          appliedDate: "27-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        }
+      ]
+    },
+    {
+      title: "Sustainable Tech Grant",
+      applications: 5,
+      category: "Environment",
+      status: "open",
+      deadline: "20-01-2026",
+      description: "Grant for my sustainable technology project.",
+      applicants: [
+        {
+          studentName: "Steven Young",
+          studentEmail: "steven.young@university.ac.uk",
+          appliedDate: "30-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        },
+        {
+          studentName: "Kimberly King",
+          studentEmail: "kimberly.king@university.ac.uk",
+          appliedDate: "01-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        }, 
+        {
+          studentName: "Brian Wright",
+          studentEmail: "brian.wright@university.ac.uk",
+          appliedDate: "02-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        }, 
+        {
+          studentName: "Angela Lopez",
+          studentEmail: "angela.lopez@university.ac.uk",
+          appliedDate: "03-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        }, 
+        {
+          studentName: "Kevin Hill",
+          studentEmail: "kevin.hill@university.ac.uk",
+          appliedDate: "04-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
+        }
+      ]
+    }
   ];
 
   const [fundingPosts, setFundingPosts] = useState(initialFundingPosts);
