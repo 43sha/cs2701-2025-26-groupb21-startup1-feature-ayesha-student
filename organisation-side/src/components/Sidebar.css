@@ -10,10 +10,23 @@
   }
 
   .logo {
-    font-size: 22px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 40px;
   }
+
+  .logo-image {
+    width: 55px;
+    height: 60px;
+    border-radius: 4px;
+}
+
+/* ---- Style for the logo text ---- */
+.logo-text {
+  font-size: 22px;
+  font-weight: bold;
+}
 
   .nav-links {
     display: flex;
