@@ -3,7 +3,7 @@
   padding: 30px;
 }
 
-/* Title */
+/* ---- Title ---- */
 .page-title {
   font-size: 40px;
   font-weight: 700;
@@ -88,14 +88,14 @@
   font-size: 15px;
 }
 
-/* Row Hover Effect */
+/* ---- Row Hover Effect ---- */
 .opportunity-table tbody tr:hover {
   background-color: #f5faff;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
-/* Action buttons */
+/* ---- Action buttons ---- */
 .view-btn,
 .edit-btn,
 .favourite-btn,
@@ -141,7 +141,7 @@
   transform: translateY(-2px);
 }
 
-/* Status Badges */
+/* ---- Status Badges ---- */
 .status-badge {
   display: inline-block;
   padding: 6px 12px;
@@ -168,7 +168,7 @@
   background-color: #2196f3;
 }
 
-/* Create New Post Button */
+/* ---- Create New Post Button ---- */
 .create-post-btn,
 .view-favourite-btn {
   margin-left: auto;
@@ -189,7 +189,7 @@
   transform: scale(1.05);
 }
 
-/* ---- MODAL STYLES ---- */
+/* ---- Modal Styles ---- */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -213,7 +213,7 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* ---- APPLICATIONS MODAL SPECIFIC STYLES ---- */
+/* ---- Applications Button Specific Styles ---- */
 .applications-modal {
   max-width: 800px;
   width: 90%;
@@ -239,19 +239,19 @@
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* 🟢 NEW: Style for accepted applications (light green) */
+/* ---- Style for accepted applications ---- */
 .application-card.accepted {
   background-color: #e6ffed;
   border-color: #6ddf6d;
 }
 
-/* 🟢 NEW: Style for rejected applications (light red) */
+/* ---- Style for rejected applications ---- */
 .application-card.rejected {
   background-color: #ffeeee;
   border-color: #ff6b6b;
 }
 
-/* 🟢 NEW: Style for pending (default) */
+/* ---- Style for pending ---- */
 .application-card.pending {
   background: #f9f9f9;
   border: 1px solid #e0e0e0;
@@ -294,7 +294,7 @@
   font-size: 16px;
 }
 
-/* ---- FILE DISPLAY STYLES ---- */
+/* ---- File Display Styles ---- */
 .files-section {
   margin-top: 20px;
   padding: 15px;
@@ -366,72 +366,4 @@
 .download-btn:hover {
   background: #1f8ef1;
   transform: scale(1.05);
-}
-
-/* ---- FILE UPLOAD SECTION (in CreatePost) ---- */
-.file-upload-section {
-  margin: 15px 0;
-  padding: 15px;
-  background: #f9f9f9;
-  border-radius: 8px;
-}
-
-.file-upload-section label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.file-upload-section input[type="file"] {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.file-hint {
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: #777;
-}
-
-.uploaded-files-preview {
-  margin-top: 15px;
-}
-
-.uploaded-files-preview h4 {
-  margin: 0 0 10px;
-  font-size: 14px;
-  color: #333;
-}
-
-.file-preview-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  margin-bottom: 8px;
-}
-
-.file-preview-item span {
-  font-size: 13px;
-  color: #333;
-}
-
-.file-preview-item button {
-  background: #e53935;
-  color: white;
-  border: none;
-  padding: 4px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.file-preview-item button:hover {
-  background: #c62828;
 }

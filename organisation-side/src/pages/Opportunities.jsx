@@ -483,6 +483,7 @@ function Opportunities() {
       ]
     },
     {
+      id: "my-4",
       title: "HealthTech Research Grant",
       applications: 3,
       category: "Health",
@@ -491,6 +492,7 @@ function Opportunities() {
       description: "Research funding for my HealthTech project.",
       applicants: [
         {
+          studentId: "student-13",
           studentName: "Sarah Lewis",
           studentEmail: "sarah.lewis@university.ac.uk",
           appliedDate: "25-11-2025",
@@ -498,6 +500,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         },
         {
+          studentId: "student-14",
           studentName: "James Walker",
           studentEmail: "james.walker@university.ac.uk",
           appliedDate: "26-11-2025",
@@ -505,6 +508,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         },
         {
+          studentId: "student-15",
           studentName: "Patricia Hall",
           studentEmail: "patricial.hall@university.ac.uk",
           appliedDate: "27-11-2025",
@@ -514,6 +518,7 @@ function Opportunities() {
       ]
     },
     {
+      id: "my-5",
       title: "Sustainable Tech Grant",
       applications: 5,
       category: "Environment",
@@ -522,6 +527,7 @@ function Opportunities() {
       description: "Grant for my sustainable technology project.",
       applicants: [
         {
+          studentId: "student-16",
           studentName: "Steven Young",
           studentEmail: "steven.young@university.ac.uk",
           appliedDate: "30-11-2025",
@@ -529,6 +535,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         },
         {
+          studentId: "student-17",
           studentName: "Kimberly King",
           studentEmail: "kimberly.king@university.ac.uk",
           appliedDate: "01-12-2025",
@@ -536,6 +543,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         }, 
         {
+          studentId: "student-18",
           studentName: "Brian Wright",
           studentEmail: "brian.wright@university.ac.uk",
           appliedDate: "02-12-2025",
@@ -543,6 +551,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         }, 
         {
+          studentId: "student-19",
           studentName: "Angela Lopez",
           studentEmail: "angela.lopez@university.ac.uk",
           appliedDate: "03-12-2025",
@@ -550,6 +559,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         }, 
         {
+          studentId: "student-20",
           studentName: "Kevin Hill",
           studentEmail: "kevin.hill@university.ac.uk",
           appliedDate: "04-12-2025",
