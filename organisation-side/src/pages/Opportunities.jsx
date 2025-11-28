@@ -71,6 +71,7 @@ function Opportunities() {
   // Enhanced initial data with student emails, project files, and applicants
   const initialFundingPosts = [
     {
+      id: "funding-1",
       title: "AI Student Innovation Grant",
       projectBy: "Aishka Verma",
       studentEmail: "aishka.verma@university.ac.uk",
@@ -81,6 +82,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-2",
       title: "Green Energy Research Fund",
       projectBy: "Josie Barreto",
       studentEmail: "josie.b@university.ac.uk",
@@ -91,6 +93,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-3",
       title: "EdTech Startup Support",
       projectBy: "Ayesha Ali",
       studentEmail: "ayesha.ali@university.ac.uk",
@@ -101,6 +104,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-4",
       title: "AgriTech Development Grant",
       projectBy: "Ehsan Daad",
       studentEmail: "ehsan.daad@university.ac.uk",
@@ -111,6 +115,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-5",
       title: "Business Innovation Fund",
       projectBy: "Liam Smith",
       studentEmail: "liam.smth@university.ac.uk",
@@ -121,6 +126,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-6",
       title: "HealthTech Research Grant",
       projectBy: "Sophia Lee",
       studentEmail: "sophia.lee@university.ac.uk",
@@ -131,6 +137,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-7",
       title: "Environmental Solutions Fund",
       projectBy: "Noah Johnson",
       studentEmail: "noah.johnson@university.ac.uk",
@@ -141,6 +148,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-8",
       title: "Communication Tech Grant",
       projectBy: "Olivia Brown",
       studentEmail: "olivia.brown@university.ac.uk",
@@ -151,6 +159,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-9",
       title: "Design Innovation Fund",
       projectBy: "Mia Davis",
       studentEmail: "mia.davis@university.ac.uk",
@@ -161,6 +170,7 @@ function Opportunities() {
       projectFiles: [mockFiles[0], mockFiles[1], mockFiles[2], mockFiles[3]]
     },
     {
+      id: "funding-10",
       title: "Tech for Good Grant",
       projectBy: "James Wilson",
       studentEmail: "james.wilson@university.ac.uk",
@@ -174,6 +184,7 @@ function Opportunities() {
 
   const initialTesterPosts = [
     {
+      id: "tester-1",
       title: "Robotics Trial Program",
       applications: 2,
       payment: "£20",
@@ -182,6 +193,7 @@ function Opportunities() {
       description: "Test our new robotics arm.",
       applicants: [
         {
+          studentId: "student-1",
           studentName: "John Smith",
           studentEmail: "john.smith@student.ac.uk",
           appliedDate: "20-11-2025",
@@ -189,15 +201,17 @@ function Opportunities() {
           uploadedFiles: [mockFiles[4], mockFiles[5]]
         },
         {
+          studentId: "student-2",
           studentName: "Emma Johnson",
           studentEmail: "emma.j@student.ac.uk",
           appliedDate: "21-11-2025",
-          status: "reviewed",
+          status: "pending",
           uploadedFiles: [mockFiles[6], mockFiles[7]]
         }
       ]
     },
     {
+      id: "tester-2",
       title: "Mobile App Beta Testing",
       applications: 1,
       payment: "£15",
@@ -206,6 +220,7 @@ function Opportunities() {
       description: "Beta test our new social media app.",
       applicants: [
         {
+          studentId: "student-3",
           studentName: "Sarah Williams",
           studentEmail: "sarah.w@student.ac.uk",
           appliedDate: "22-11-2025",
@@ -215,6 +230,7 @@ function Opportunities() {
       ]
     },
     {
+      id: "tester-3",
       title: "Web Platform Usability Testing",
       applications: 2,
       payment: "£10",
@@ -223,15 +239,17 @@ function Opportunities() {
       description: "Help us improve our web platform.",
       applicants: [
         {
+          studentId: "student-4",
           studentName: "David Miller",
-          studentEmail: "liam.smth@university.ac.uk",
+          studentEmail: "david.miller@university.ac.uk",
           appliedDate: "25-11-2025",
           status: "accepted",
           uploadedFiles: [mockFiles[5], mockFiles[7]]
         },
         { 
+          studentId: "student-5",
           studentName: "Sophia Wilson",
-          studentEmail: "liam.smth@university.ac.uk",
+          studentEmail: "sophia.wilson@university.ac.uk",
           appliedDate: "26-11-2025",
           status: "rejected",
           uploadedFiles: [mockFiles[4], mockFiles[5]]
@@ -239,30 +257,34 @@ function Opportunities() {
       ]
     },
     {
+      id: "tester-4",
       title: "Virtual Reality Game Testing",
       applications: 2,
       payment: "£25",
       status: "open",
-      deadline: "31-01-2025",
+      deadline: "31-01-2026",
       description: "Test our latest VR game experience.",
       applicants: [
-      {
-        studentName: "John Salth",
-        studentEmail: "john.salt@student.ac.uk",
-        appliedDate: "30-11-2025",
-        status: "pending",
-        uploadedFiles: [mockFiles[4], mockFiles[5]]
-      },
-      {
-        studentName: "Emma Snow",
-        studentEmail: "emma.s@student.ac.uk",
-        appliedDate: "01-12-2025",
-        status: "pending",
-        uploadedFiles: [mockFiles[6], mockFiles[7]]
-      }
+        {
+          studentId: "student-6",
+          studentName: "John Salth",
+          studentEmail: "john.salt@student.ac.uk",
+          appliedDate: "30-11-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[4], mockFiles[5]]
+        },
+        {
+          studentId: "student-7",
+          studentName: "Emma Snow",
+          studentEmail: "emma.s@student.ac.uk",
+          appliedDate: "01-12-2025",
+          status: "pending",
+          uploadedFiles: [mockFiles[6], mockFiles[7]]
+        }
       ]
     },
     {
+      id: "tester-5",
       title: "E-commerce Site Testing",
       applications: 2,
       payment: "£18",
@@ -271,6 +293,7 @@ function Opportunities() {
       description: "Help us test our new e-commerce platform.",
       applicants: [
         {
+          studentId: "student-8",
           studentName: "Liam Turner",
           studentEmail: "liam.turner@university.ac.uk",
           appliedDate: "05-12-2025",
@@ -278,6 +301,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[4], mockFiles[7]]
         },
         {
+          studentId: "student-9",
           studentName: "Olivia Harris",
           studentEmail: "olivia.harris@university.ac.uk",
           appliedDate: "06-12-2025",
@@ -403,6 +427,7 @@ function Opportunities() {
 
   const initialMyProjects = [
     {
+      id: "my-1",
       title: "AI Innovation Grant",
       applications: 1,
       category: "Technology",
@@ -411,6 +436,7 @@ function Opportunities() {
       description: "My project seeking AI funding.",
       applicants: [
         {
+          studentId: "student-10",
           studentName: "Michael Brown",
           studentEmail: "michael.b@student.ac.uk",
           appliedDate: "18-11-2025",
@@ -420,6 +446,7 @@ function Opportunities() {
       ]
     },
     {
+      id: "my-2",
       title: "UI/UX Design Challenge",
       applications: 0,
       category: "Design",
@@ -429,6 +456,7 @@ function Opportunities() {
       applicants: []
     },
     {
+      id: "my-3",
       title: "EdTech Startup Funding",
       applications: 2,
       category: "Education",
@@ -437,6 +465,7 @@ function Opportunities() {
       description: "Funding opportunity for my EdTech startup.",
       applicants: [
         {
+          studentId: "student-11",
           studentName: "Laura White",
           studentEmail: "laura.white@university.ac.uk",
           appliedDate: "22-11-2025",
@@ -444,6 +473,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[4], mockFiles[6], mockFiles[7]]
         },
         {
+          studentId: "student-12",
           studentName: "Daniel Harris",
           studentEmail: "daniel.harris@university.ac.uk",
           appliedDate: "23-11-2025",
@@ -527,7 +557,7 @@ function Opportunities() {
           uploadedFiles: [mockFiles[5], mockFiles[6], mockFiles[7]]
         }
       ]
-    }
+    },
   ];
 
   const [fundingPosts, setFundingPosts] = useState(initialFundingPosts);
@@ -607,6 +637,50 @@ function Opportunities() {
       );
     }
     handleCloseModal();
+  };
+
+  // 🟢 NEW: Function to update application status
+  const handleUpdateApplicationStatus = (postId, studentId, newStatus) => {
+    // Determine which array to update based on activeTab
+    if (activeTab === "tester") {
+      setTesterPosts((prevPosts) =>
+        prevPosts.map((post) => {
+          if (post.id === postId) {
+            return {
+              ...post,
+              applicants: post.applicants.map((app) =>
+                app.studentId === studentId ? { ...app, status: newStatus } : app
+              ),
+            };
+          }
+          return post;
+        })
+      );
+    } else if (activeTab === "my") {
+      setMyProjects((prevPosts) =>
+        prevPosts.map((post) => {
+          if (post.id === postId) {
+            return {
+              ...post,
+              applicants: post.applicants.map((app) =>
+                app.studentId === studentId ? { ...app, status: newStatus } : app
+              ),
+            };
+          }
+          return post;
+        })
+      );
+    }
+
+    // 🟢 Also update the selectedPost so the modal shows the updated status immediately
+    if (selectedPost && selectedPost.id === postId) {
+      setSelectedPost((prevPost) => ({
+        ...prevPost,
+        applicants: prevPost.applicants.map((app) =>
+          app.studentId === studentId ? { ...app, status: newStatus } : app
+        ),
+      }));
+    }
   };
 
   const favouriteFundingPosts = fundingPosts.filter((post) =>
@@ -841,6 +915,7 @@ function Opportunities() {
             setShowApplicationsModal(false);
             setSelectedPost(null);
           }}
+          onUpdateApplicationStatus={handleUpdateApplicationStatus}
         />
       )}
     </div>
