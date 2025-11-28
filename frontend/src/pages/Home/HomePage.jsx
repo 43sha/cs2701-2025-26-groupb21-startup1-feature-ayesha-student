@@ -2,9 +2,9 @@
 // src/components/HomePage.jsx
 
 import React from 'react';
-import '../App.css';
-import BridgeIcon from '../components/BridgeIcon';
-import PuzzlesImagePath from '../assets/puzzles.png';
+import "../../App.css";
+import BridgeIcon from '../../components/BridgeIcon';
+import PuzzlesImagePath from '../../assets/puzzles.png';
 
 import { Link } from 'react-router-dom';
 

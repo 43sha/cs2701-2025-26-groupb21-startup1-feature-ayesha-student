@@ -3,13 +3,13 @@
 import React from 'react';
 import { useLocation, BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import HomePage from './Home/HomePage';
-import RegistrationPage from './Home/Registration';
-import LoginPage from './Home/Login';
-import ForSponsors from './Home/ForSponsors'; 
-import ForStudents from './Home/ForStudents'; 
+import HomePage from './pages/Home/HomePage';
+import RegistrationPage from './pages/Login&Registration/Registration';
+import LoginPage from './pages/Login&Registration/Login';
+import ForSponsors from './pages/Home/ForSponsors';
+import ForStudents from './pages/Home/ForStudents';
 import Navbar from './components/Navbar';
-import MessagesPage from './Messages/Messages';
+import MessagesPage from './pages/Messages/Messages';
 
 
 const AppContent = () =>  {
@@ -33,6 +33,14 @@ const AppContent = () =>  {
         <Route path="/ForSponsors" element={<ForSponsors />} />
         <Route path="/ForStudents" element={<ForStudents />} />
         <Route path="/Messages" element={<MessagesPage />} />
+        <Route path="/HomePage" element={<HomePage />} />
+
+
+        {/* DASHBOARD ROUTES NEED TO BE DEFINED HERE- HOMEPAGE PLACEHOLDER FOR NOW*/}
+        <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/HomePage" element={<HomePage />} />
+        
        
       </Routes>
       </>

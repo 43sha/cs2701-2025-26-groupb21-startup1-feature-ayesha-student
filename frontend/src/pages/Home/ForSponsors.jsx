@@ -1,7 +1,6 @@
 import React from 'react';
-import '../App.css';
-import BridgeIcon from '../components/BridgeIcon';
-import SponsorsImagePath from '../assets/Sponsors.png';
+import "../../App.css";
+import SponsorsImagePath from '../../assets/Sponsors.png';
 
 const ForSponsors = () => {
 	  return (

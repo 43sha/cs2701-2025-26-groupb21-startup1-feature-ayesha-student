@@ -1,7 +1,6 @@
 import React from 'react';
-import '../App.css';
-import BridgeIcon from '../components/BridgeIcon';
-import StudentsImagePath from '../assets/Students.png';
+import "../../App.css";
+import StudentsImagePath from '../../assets/Students.png';
 
 const ForStudents = () => {
 		 return (
