@@ -19,7 +19,7 @@ const HomePage = () => {
       <div className="section1 grid">
         <div className="section1__left">
           <div className="section1--colorBox colorBox">
-            {/* The main marketing text */}
+           
             Our platform provides a bridges the gap between students and sponsors, allowing ground-breaking, compelling project proposals from the next generation of innovators.<br />
             <br />
             Students or Sponsors, we have something in store for you.<br />
@@ -27,7 +27,7 @@ const HomePage = () => {
             Join GRANTFINDER today and have your projects come to life for a future that fosters sustainable development with technology! <br />
             <br />
 
-            {/* The bottom controls group */}
+           
             <div className="bottom_controls">
               <Link to="/Registration" className="regBtn">Register</Link>
               <BridgeIcon /> 
