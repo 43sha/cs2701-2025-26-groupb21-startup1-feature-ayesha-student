@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import LogoImg from '../assets/Logo.png';
 
 const Navbar = () => {
  
@@ -10,8 +11,8 @@ const Navbar = () => {
     <nav>
       <div className="navbar">
         <div className="navbar__logo">
-          <img src="/logo.png" alt="logo" className="navbar__logo--image" />
-          <div className="navbar__logo--text text-gradient">GRANTFINDER</div>
+          <img src={LogoImg} alt="logo" className="navbar__logo--image" />
+          <div className="navbar__logo--text text-gradient">FUNDFINDERS</div>
         </div>
 
         {/* This input controls the sidebar visibility via CSS :checked selector */}

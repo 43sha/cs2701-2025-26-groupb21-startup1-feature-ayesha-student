@@ -1,7 +1,7 @@
 import React from 'react';
 import '../App.css';
 import BridgeIcon from '../components/BridgeIcon';
-import PuzzlesImagePath from '../assets/puzzles.png';
+import StudentsImagePath from '../assets/Students.png';
 
 const ForStudents = () => {
 		 return (
@@ -17,7 +17,7 @@ const ForStudents = () => {
                   <div className="section1--colorBox colorBox">
                     Have a project idea but no funds?<br />
                     <br />
-                    GRANTFINDER helps link students directly to sponsors by allowing students:<br />
+                    FUNDFINDERS helps link students directly to sponsors by allowing students:<br />
                     <br />
                     <ul>- to market their idea for diffrent sponsors to see.</ul>
                     <ul>- to apply to funding opportunities that sponsors have put up.</ul>
@@ -29,7 +29,7 @@ const ForStudents = () => {
                 </div>
         
                 <div className="section1--image">
-                 <img src={PuzzlesImagePath} alt="Puzzles icon" className="responsive-image" />
+                 <img src={StudentsImagePath} alt="Student icon" className="responsive-image" />
                 </div>
               </div>
             </>
