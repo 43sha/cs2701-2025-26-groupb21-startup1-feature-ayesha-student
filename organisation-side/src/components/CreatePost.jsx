@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./CreatePost.css";
 
 export default function CreatePost({ onClose, type, onCreate }) {
@@ -13,7 +13,8 @@ export default function CreatePost({ onClose, type, onCreate }) {
     fund: "",
   });
 
-  const [uploadedFiles, setUploadedFiles] = useState([]);
+  // The state for uploadedFiles is no longer needed in this component for 'tester'/'my' types
+  const [uploadedFiles, setUploadedFiles] = useState([]); // Kept, but logic is removed
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,6 +22,7 @@ export default function CreatePost({ onClose, type, onCreate }) {
   };
 
   const handleFileUpload = (e) => {
+    // This function will only be used if we re-introduce file uploads for the organisation later
     const files = Array.from(e.target.files);
     const newFiles = files.map((file, idx) => ({
       id: Date.now() + idx,
@@ -126,31 +128,8 @@ export default function CreatePost({ onClose, type, onCreate }) {
                 <input name="payment" value={form.payment} onChange={handleChange} placeholder="£20" />
               </label>
             )}
-
-            {/* File Upload Section */}
-            <div className="file-upload-section">
-              <label>
-                Upload Requirements/Documents (Optional)
-                <input type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onChange={handleFileUpload} />
-              </label>
-              <p className="file-hint">Max 250MB total. Accepted: PDF, DOC, DOCX, PNG, JPG</p>
-
-              {uploadedFiles.length > 0 && (
-                <div className="uploaded-files-preview">
-                  <h4>Uploaded Files ({uploadedFiles.length})</h4>
-                  {uploadedFiles.map((file) => (
-                    <div key={file.id} className="file-preview-item">
-                      <span>
-                        {file.name} ({file.size})
-                      </span>
-                      <button type="button" onClick={() => removeFile(file.id)}>
-                        ✖
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            
+            {/* 🛑 FILE UPLOAD SECTION REMOVED FOR 'TESTER' AND 'MY PROJECTS' 🛑 */}
 
             <div className="row">
               <label>

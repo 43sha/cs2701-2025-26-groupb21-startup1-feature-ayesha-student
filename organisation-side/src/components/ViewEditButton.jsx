@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./CreatePost.css";
 
 export default function ViewEditButton({ post, type, onClose, onSave, onDelete, isViewOnly }) {
