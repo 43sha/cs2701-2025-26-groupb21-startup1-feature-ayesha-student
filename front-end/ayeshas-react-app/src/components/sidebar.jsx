@@ -71,6 +71,7 @@ const Sidebar = () => {
                 <span className="mr-3">{item.icon}</span>
                 {item.name}
               </Link>
+
             );
           })}
         </nav>
