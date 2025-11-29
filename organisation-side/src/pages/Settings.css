@@ -1,0 +1,194 @@
+.settings-page-container {
+    padding: 30px;
+    margin-left: 250px; /* Sidebar width */
+}
+
+.settings-page-container h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* --- Tab Navigation --- */
+.settings-tabs {
+    display: flex;
+    gap: 20px;
+    margin-bottom: -1px; /* Overlap with separator */
+}
+
+.settings-tabs .tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    font-size: 16px;
+    cursor: pointer;
+    color: #777;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.settings-tabs .tab-btn.active {
+    color: #007bff; /* Blue for active tab */
+    font-weight: 600;
+}
+
+.settings-tabs .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #007bff;
+}
+
+.tab-separator {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 30px;
+}
+
+/* --- Content Grid Layout --- */
+.settings-content-grid {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.settings-profile-info,
+.settings-password-notifications,
+.settings-payment-info, /* Added for Payment Tab columns */
+.settings-security-info { /* Added for Payment Tab columns */
+    flex: 1;
+}
+
+/* --- Section Headings --- */
+.settings-content-grid h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* 🟢 NEW: Specific margin for the Security H3 to align with Payment Details */
+.settings-security-info h3 {
+    /* Removed the inline style { marginTop: '30px' } or { marginBottom: '20px' } 
+       and relied on the default margin-bottom, or adjusted if necessary for alignment */
+    margin-bottom: 20px; 
+}
+
+
+/* --- Input Styling --- */
+/* Target all relevant columns for inputs and labels */
+.settings-profile-info label,
+.settings-password-notifications label,
+.settings-payment-info label,
+.settings-security-info label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.settings-profile-info input,
+.settings-password-notifications input,
+.settings-payment-info input,
+.settings-security-info input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.disabled-input {
+    background-color: #f4f4f4;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* 🟢 NEW: Error styling for input fields */
+.input-error {
+    border-color: red !important;
+}
+
+/* 🟢 NEW: Error message styling */
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* --- Location Selector --- */
+/* 🟢 NEW CLASS: Styles for the Organisation Location Selector (replaces inline styles) */
+.settings-location-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    gap: 15px; /* Added spacing between label and button */
+}
+
+/* Ensure the label inside the selector is positioned correctly */
+.settings-location-selector label {
+    margin: 0; /* Remove default margin-top/bottom */
+    font-weight: 600;
+}
+
+
+/* --- Toggle Button (2FA and Notifications) --- */
+.settings-notifications,
+.settings-2fa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    /* 🟢 FIX: Added gap for spacing between label and button */
+    gap: 15px; 
+}
+
+.toggle-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 150px; /* Increased width to accommodate longer text */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.toggle-btn.on {
+    background-color: #6ddf6d; /* Green */
+    color: white;
+}
+
+.toggle-btn.off {
+    background-color: #ff6b6b; /* Red */
+    color: white;
+}
+
+/* --- Save Button --- */
+.save-changes-btn {
+    background-color: #4da6ff; /* Blue */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    margin-top: 20px;
+}
+
+.save-changes-btn:hover {
+    background-color: #388ae6;
+}
