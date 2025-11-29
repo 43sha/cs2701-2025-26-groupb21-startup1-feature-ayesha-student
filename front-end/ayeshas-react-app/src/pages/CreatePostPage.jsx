@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const CreatePostPage = () => {
 const [thumbnailUrl, setThumbnailUrl] = useState(null);
 const [thumbnailFile, setThumbnailFile] = useState(null);
+
+//initialising hook to navigate the publish post button back to the myposts page
+const navigate = useNavigate();
+const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+
 
 
 const handleThumbnailChange = (event) => {
@@ -30,6 +37,8 @@ const handleThumbnailChange = (event) => {
             id="post-title"
             type="text"
             placeholder="Title for your post"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150"
           />
         </div>
