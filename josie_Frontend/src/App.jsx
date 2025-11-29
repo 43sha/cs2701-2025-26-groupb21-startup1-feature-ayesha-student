@@ -9,7 +9,9 @@ import LoginPage from './pages/Login&Registration/Login';
 import ForSponsors from './pages/Home/ForSponsors';
 import ForStudents from './pages/Home/ForStudents';
 import Navbar from './components/Navbar';
+import Opportunities from '../../organisation-side/src/pages/Opportunities';
 import MessagesPage from './pages/Messages/Messages';
+/**IMPORT UR DASHBOARDS HERE */
 
 
 const AppContent = () =>  {
@@ -34,6 +36,7 @@ const AppContent = () =>  {
         <Route path="/ForStudents" element={<ForStudents />} />
         <Route path="/Messages" element={<MessagesPage />} />
         <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/Opportunities" element={<Opportunities />} /> 
 
 
         {/* DASHBOARD ROUTES NEED TO BE DEFINED HERE- HOMEPAGE PLACEHOLDER FOR NOW*/}

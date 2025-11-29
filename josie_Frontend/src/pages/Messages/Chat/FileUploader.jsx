@@ -15,10 +15,12 @@ const FileUploader = forwardRef(({
     }
   };
 
+  //makes it so rhat the raw <input> element is not exposed to the parent//
   useImperativeHandle(ref, () => ({
     openFile
   }));
-
+  
+  //converts selcted files into arrays- resets each time so same file can be chosen again//
   const handleChange = (e) => {
     const selected = Array.from(e.target.files);
     setFiles(selected);

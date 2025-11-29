@@ -1,5 +1,5 @@
 import '../../../App.css';
-import AvatarIcon from '../../../components//AvatarIcon';
+import AvatarIcon from '../../../components/AvatarIcon';
 
 //shows the latest message- last item on array//
 const lastMessage = (user) => {

@@ -1,6 +1,6 @@
 import "../../../App.css";
 import AvatarIcon from '../../../components/AvatarIcon';
-import BlockIcon from '../../../components//Block';
+import BlockIcon from '../../../components/Block';
 import InfoIcon from '../../../components/InfoIcon';
 import { useNavigate } from "react-router-dom";
 
