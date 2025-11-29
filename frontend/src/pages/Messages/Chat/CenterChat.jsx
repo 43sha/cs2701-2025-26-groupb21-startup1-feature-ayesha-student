@@ -14,7 +14,8 @@ const CenterChat = ({
   setEditingMessageIndex
 }) => {
   if (!user) return <div className="center">Select a user to view messages…</div>;
-
+  
+  //trcaks which ,essage currently has the three dot menu//
   const [openMessageMoreIcon, setOpenMessageMoreIcon] = useState(null);
   const messagesEndRef = useRef(null); // keeps chat scrolled to bottom
 
@@ -30,10 +31,12 @@ const CenterChat = ({
   return (
     <div className="center">
       <img src={LogoImg} alt="LogoWatermark" className='LogoWatermark' />
+      {/*checks if the current message's index (i) matches the global state variable that tracks which message is being edited*/}
       {user.messages.map((msg, i) => {
         const isEditing = i === editingMessageIndex;
 
         return (
+          // how the message bubbles are aligned//
           <div key={i} className={msg.sender === 'me' ? 'messageMine' : 'messageOther'}>
             <div className="lineTexts">
               <div className="texts">
@@ -58,12 +61,12 @@ const CenterChat = ({
                         ) : (
                           <a
                             href={file.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            target="_blank" //opening behaviour
+                            rel="noopener noreferrer" //security precaution
                             className="fileLink"
                             download={file.name}
                           >
-                            📎 {file.name}
+                             {file.name}
                           </a>
                         )}
                       </div>

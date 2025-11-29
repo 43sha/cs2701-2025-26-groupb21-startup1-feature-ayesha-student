@@ -7,6 +7,7 @@ import CenterChat from './Chat/CenterChat';
 import BottomChat from './Chat/BottomChat';
 import Img from '../../assets/anton-repponen-3MNzGlQM7qs-unsplash.jpg';
 
+// Stores main list of chat users//
 const MessagesPage = () => {
   const [users, setUsers] = useState([
     {
@@ -17,14 +18,15 @@ const MessagesPage = () => {
     },
     {
       id: 2,
-      name: "Ineda Braganca",
+      name: "Fia Fernendes",
       blocked: false,
       messages: [{ text: "This looks fantastic!!", sender: "other", time: "11:02" }]
     }
   ]);
-
+// Tracks which user's chat is being opened from the uSerList//
   const [selectedUser, setSelectedUser] = useState(users[0]);
 
+  //Creates messages from user - text or files//
   const sendMessage = ({ text, files = [] }) => {
     if (!selectedUser) return;
     if (selectedUser.blocked) return;
@@ -39,10 +41,11 @@ const MessagesPage = () => {
       files
     };
 
+    //Iterates through each user in the user array and checks if their id matches the one of the slected user//
     const updatedUsers = users.map(user =>
       user.id === selectedUser.id
-        ? { ...user, messages: [...user.messages, newMessage] }
-        : user
+        ? { ...user, messages: [...user.messages, newMessage] } // if true a new user object is created with all the old properties and creates a new messages array, copying old messages and the adding new in it.
+        : user // if false, no changes are made.
     );
 
     setUsers(updatedUsers);
@@ -52,11 +55,12 @@ const MessagesPage = () => {
     }));
   };
 
+  //New users are added//
   const addUser = (name) => {
     if (!name.trim()) return;
 
     const newUser = {
-      id: Date.now(),
+      id: Date.now(), 
       name,
       blocked: false,
       messages: [
@@ -67,10 +71,11 @@ const MessagesPage = () => {
         }
       ]
     };
-
+    // creates a new array by copying all elements from the previous state and placing the new useer at the end//
     setUsers(prev => [...prev, newUser]);
   };
-
+  
+  //if user is found, a new user object is created and the blocked property is witched to its opposite value//
   const toggleBlock = (userId) => {
     const updatedUsers = users.map(user =>
       user.id === userId ? { ...user, blocked: !user.blocked } : user
@@ -83,46 +88,59 @@ const MessagesPage = () => {
     }
   };
 
+  // Filtering users in UserList- creates a new array conatining elemenst that meet the specifc condition/
   const [searchUsers, setSearchUsers] = useState("");
   const filteredUsers = users.filter(user =>
     user.name.toLowerCase().includes(searchUsers.toLowerCase())
   );
 
-  const [editingMessageIndex, setEditingMessageIndex] = useState(null);
-  const [editText, setEditText] = useState("");
+  // filetered_array = old array.filter(item => condition(item))//
 
+
+  //Stores the index of themessage being edited, if null, no message is being edited//
+  const [editingMessageIndex, setEditingMessageIndex] = useState(null);
+  //stores the actual edited text message//
+  const [editText, setEditText] = useState("");
+  
+  //saving the index and the old message to the scracthpad//
   const handleEdit = (index, currentText) => {
     setEditingMessageIndex(index);
     setEditText(currentText);
   };
 
+
   const handleUpdate = () => {
     if (editingMessageIndex === null || !editText.trim()) return;
 
+    //loops through all the message in the current chat and cerates new message object when found//
     const updatedMessages = selectedUser.messages.map((msg, i) =>
       i === editingMessageIndex
         ? { ...msg, text: editText, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }
         : msg
     );
 
+    //same as above but does it for the user, replaced ysers entire messages array with the upadted messages//
     const updatedUsers = users.map(user =>
       user.id === selectedUser.id
         ? { ...user, messages: updatedMessages }
         : user
     );
 
+    // updates and resets index to null and text to "", turning off edit mode//
     setUsers(updatedUsers);
     setSelectedUser(prev => ({ ...prev, messages: updatedMessages }));
     setEditingMessageIndex(null);
     setEditText("");
   };
 
+  // code first makes a copy of the message list and than deletes a message at given index//
   const handleDelete = (index) => {
     if (index === undefined) return;
 
     const messagesClone = [...selectedUser.messages];
     messagesClone.splice(index, 1);
-
+    
+    //find selectedUser and gives them the messageclone wuith the deletd message//
     const updatedUsers = users.map(user =>
       user.id === selectedUser.id
         ? { ...user, messages: messagesClone }

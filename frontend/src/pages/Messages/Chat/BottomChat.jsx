@@ -7,12 +7,13 @@ import React, {useState, useRef} from 'react';
 import FileUploader from "./FileUploader";
 
 const BottomChat = ({ onSend, disabled = false }) => {
-  const [openEmojiPicker, setOpenEmojiPicker] = useState(false);
-  const [text, setText] = useState("");
-  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [openEmojiPicker, setOpenEmojiPicker] = useState(false); //boolean for emoji picker visibility
+  const [text, setText] = useState(""); //stores text currently bein typed
+  const [selectedFiles, setSelectedFiles] = useState([]); //stores selected files
 
   const fileUploaderRef = useRef(null);
 
+  //apending emoji to text//
   const handleEmoji = (emojiData) => {
     setText(prev => prev + emojiData.emoji);
   };
@@ -21,6 +22,7 @@ const BottomChat = ({ onSend, disabled = false }) => {
     if (disabled) return;
     if (!text.trim() && selectedFiles.length === 0) return;
 
+    //passes object to messagespage to be saved//
     onSend && onSend({ text, files: selectedFiles });
 
     setText("");
@@ -31,7 +33,7 @@ const BottomChat = ({ onSend, disabled = false }) => {
     const filesWithUrl = files.map(file => ({
       name: file.name,
       type: file.type,
-      url: URL.createObjectURL(file),
+      url: URL.createObjectURL(file),//display image previews or create clickable download links before the file is potentially uploaded to a remote server//
       originalFile: file
     }));
 
@@ -43,8 +45,9 @@ const BottomChat = ({ onSend, disabled = false }) => {
       const fileToRemove = prev.find(file => file.name === fileName);
       if (fileToRemove) {
         URL.revokeObjectURL(fileToRemove.url);
+        
       }
-      return prev.filter(file => file.name !== fileName);
+      return prev.filter(file => file.name !== fileName); //create a new array of files that excludes the file being removed
     });
   };
 
@@ -52,6 +55,7 @@ const BottomChat = ({ onSend, disabled = false }) => {
     <>
       {selectedFiles.length > 0 && (
         <div className="filePreviewArea">
+          {/*maps over selectedFiles to show file name and a remove button*/}
           {selectedFiles.map((file, index) => (
             <div key={index} className="filePreviewItem">
               <p>{file.name}</p>

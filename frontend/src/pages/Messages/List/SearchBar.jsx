@@ -4,22 +4,25 @@ import AddIcon from '../../../components//AddIcon';
 import RemoveIcon from '../../../components//RemoveIcon';
 
 const SearchBar = ({ onAddUser, onSearchChange}) => {
-  const [popupOpen, setPopupOpen] = useState(false);  // toggle popup
-  const [newUserName, setNewUserName] = useState("");
+  const [popupOpen, setPopupOpen] = useState(false);  // toggle popup- boolean
+  const [newUserName, setNewUserName] = useState(""); // stores the text being types by user before they lcik the add button
 
+  //call function passed down from messages.jsx, sending the new name up for processing.
   const handleAddUser = () => {
     if (!newUserName.trim()) return;
     onAddUser(newUserName);
-    setNewUserName("");
+    setNewUserName(""); //clears input field.
     setPopupOpen(false); // close popup after adding
   };
-
+  
+  // stores text being typed in searchbar
   const [searchText, setSearchText] = useState("");
 
+  
   const handleSearchInput = (e) =>{
-    const value = e.target.value;
-    setSearchText(value);
-    onSearchChange(value);
+    const value = e.target.value; //extarcts the current text from input field.
+    setSearchText(value);// updates local state to store typed text
+    onSearchChange(value);// call parent class for triggering of filtering
   }
 
 

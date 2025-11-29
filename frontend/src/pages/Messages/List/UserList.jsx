@@ -1,6 +1,7 @@
 import '../../../App.css';
 import AvatarIcon from '../../../components//AvatarIcon';
 
+//shows the latest message- last item on array//
 const lastMessage = (user) => {
   const messageText = user.messages[user.messages.length - 1]?.text || '';
 
@@ -11,6 +12,7 @@ const lastMessage = (user) => {
   return messageText;
 };
 
+//loops through the users and see if their id mastches the one sleceted//
 const UserList = ({ users, selectedUser, onSelectUser }) => {
   return (
     <div className="UserList">
