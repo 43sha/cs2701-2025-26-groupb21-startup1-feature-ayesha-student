@@ -25,7 +25,7 @@ const Sidebar = () => {
     //this is the color of the background gradient
     <div
       className="w-72 h-screen flex flex-col justify-between 
-                    bg-gradient-to-t from-black via-blue-900 to-blue-700 
+                    bg-[#062245] 
                     text-white
                      p-6 shadow-2xl sticky top-0"
     >
