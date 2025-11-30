@@ -76,7 +76,7 @@ const OpportunitiesPage = () => {
 
   return (
     <div className="px-6 py-4 md:px-10 md:py-6 max-w-6xl mx-auto">
-      <h1 className="text-4xl font-semibold text-yellow-700 mb-4 text-center underline">
+      <h1 className="text-4xl font-extrabold text-gray-900 mb-8 border-b pb-3 text-center">
         Opportunities/Sponsors
       </h1>
 

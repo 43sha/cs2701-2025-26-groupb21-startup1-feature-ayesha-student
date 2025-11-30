@@ -33,7 +33,7 @@ const ProgressPage = () => {
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-lg">
-      <h2 className="text-4xl font-semibold text-purple-700 mb-4 text-center underline">
+      <h2 className="text-4xl font-extrabold text-gray-900 mb-8 border-b pb-3 text-center">
         Progress Tracker
       </h2>
 

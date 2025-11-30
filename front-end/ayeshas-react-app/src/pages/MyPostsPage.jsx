@@ -54,7 +54,7 @@ const MyPostsPage = () => {
   return (
     <div className="px-6 py-4 md:px-10 md:py-4">
       <div className="mt-10">
-        <h2 className="text-3xl font-bold mb-6 text-gray-700 text-center ">
+        <h2 className="text-4xl font-extrabold text-gray-900 mb-8 border-b pb-3 text-center">
           My Posts ({posts.length})
         </h2>
         

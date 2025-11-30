@@ -45,7 +45,7 @@ const Sidebar = () => {
                      p-6 shadow-2xl sticky top-0"
     >
       <div>
-        {/*logo and title*/}
+        {/*logo and title these will also link back to the student dashboard*/}
 
         <Link to="/dashboard">
           <div className="flex items-center space-x-2 mb-8 p-2 cursor-pointer">
