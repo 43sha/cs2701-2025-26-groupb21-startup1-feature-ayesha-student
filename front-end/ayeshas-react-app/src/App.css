@@ -57,53 +57,78 @@
 /* --- Opportunity Search Bar Styles --- */
 
 .search-bar-container {
-    display: flex;
-    gap: 15px; /* Spacing between the fields */
-    padding: 20px;
-    margin: 0 auto;
-    max-width: 1000px;
+  display: flex;
+  gap: 15px; /* Spacing between the fields */
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1000px;
 }
 
 /* Base style for all inputs/buttons to get the rounded, elevated look */
-.search-input-wrapper, 
+.search-input-wrapper,
 .dropdown-wrapper {
-    background-color: white;
-    border-radius: 10px; /* Rounded corners */
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-    padding: 0;
-    overflow: hidden; /* Ensures input fits inside wrapper */
+  background-color: white;
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 0;
+  overflow: hidden; /* Ensures input fits inside wrapper */
 }
 
 /* Style for the main search input field */
 .search-input {
-    border: none;
-    padding: 12px 15px;
-    width: 300px; /* Set a specific width for the main search field */
-    font-size: 16px;
-    outline: none; /* Removes default focus border */
+  border: none;
+  padding: 12px 15px;
+  width: 300px; /* Set a specific width for the main search field */
+  font-size: 16px;
+  outline: none; /* Removes default focus border */
 }
 
 /* Style for the dropdown buttons */
 .dropdown-wrapper {
-    flex-grow: 1; /* Allows dropdowns to share the remaining space */
-    max-width: 150px;
+  flex-grow: 1; /* Allows dropdowns to share the remaining space */
+  max-width: 150px;
 }
 
 .dropdown-button {
-    background-color: transparent;
-    border: none;
-    padding: 12px 15px;
-    width: 100%;
-    text-align: left;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #333;
+  background-color: transparent;
+  border: none;
+  padding: 12px 15px;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #333;
 }
 
 .dropdown-arrow {
-    font-size: 0.8em;
-    padding-left: 5px;
+  font-size: 0.8em;
+  padding-left: 5px;
+}
+
+
+/* Bookmark button (default state) */
+.bookmark-btn {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid red;
+  background-color: transparent;
+  transition: 0.2s ease-in-out;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bookmark button when saved (clicked) */
+.bookmark-btn.saved {
+  background-color: red;
+  border-color: red;
+}
+
+/* Bookmark icon (default state) */
+.bookmark-icon {
+  width: 32p
 }

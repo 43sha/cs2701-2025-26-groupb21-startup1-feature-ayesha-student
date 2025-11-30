@@ -57,6 +57,14 @@ const OpportunitiesPage = () => {
     },
   ]);
 
+  const [applied, setApplied] = useState();
+
+  const [saved, setSaved] = useState(false);
+
+  const toggleSave = () => {
+    setSaved(!saved);
+  };
+
   return (
     <div className="px-6 py-4 md:px-10 md:py-6 max-w-6xl mx-auto">
       <h1 className="text-4xl font-semibold text-yellow-700 mb-4 text-center underline">
@@ -107,16 +115,44 @@ const OpportunitiesPage = () => {
                 </span>
               </p>
 
-              {/* Action Button */}
-              <button
-                className={`mt-3 px-4 py-2 text-sm font-semibold rounded-lg shadow-md transition duration-200 cursor-pointer ${
-                  opp.status === "Open"
-                    ? "bg-indigo-600 text-white hover:bg-indigo-700"
-                    : "bg-gray-300 text-gray-800"
-                }`}
-              >
-                {opp.status === "Open" ? "Apply Now" : "Details"}
-              </button>
+              {/* Apply button and styling*/}
+              <div className="flex flex-row items-center gap-2">
+                <button
+                  className={`px-4 py-2 rounded transition-colors duration-200
+          ${
+            applied
+              ? "bg-indigo-600 text-white hover:bg-indigo-900" // Clicked color
+              : "bg-blue-600 text-white hover:bg-blue-700 " // Default + hover
+          }`}
+                  onClick={() => {
+                    setApplied(true); // Optional: keep button in clicked state
+                    alert("Applied!"); // Show alert
+                  }}
+                >
+                  Apply Now
+                </button>
+
+                {/* Saved / Bookmark button */}
+                <button
+                  className={`px-4 py-2 rounded border transition-colors duration-200
+          ${
+            saved
+              ? "bg-white text-red-500 border-red-500 hover:bg-red-100"
+              : "bg-red-500 text-white border-red-500 hover:bg-red-600"
+          }`}
+                  onClick={() => setSaved(!saved)}
+                >
+                  {/*bookmark icon */}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M6 4v16l6-6 6 6V4z" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         ))}
