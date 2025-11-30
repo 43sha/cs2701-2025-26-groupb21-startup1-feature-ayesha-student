@@ -251,9 +251,11 @@ const DashboardPage = () => {
                 <TaskItem key={index} {...task} />
               ))}
           </ul>
-          <button className="mt-6 w-full text-indigo-600 font-medium py-2 border border-indigo-200 rounded-lg hover:bg-indigo-50 transition duration-200">
-            View All Tasks
-          </button>
+          <Link to="/progress">
+            <button className="mt-6 w-full text-indigo-600 font-medium py-2 border border-indigo-200 rounded-lg hover:bg-indigo-50 transition duration-200">
+              View All Tasks
+            </button>
+          </Link>
         </div>
 
         {/* Quick Links / Progress Overview (1/3 width on large screens) */}
