@@ -56,12 +56,22 @@ const OpportunitiesPage = () => {
     },
   ]);
 
-  const [applied, setApplied] = useState();
+  const [appliedCards, setAppliedCards] = useState({});
+  const [savedCards, setSavedCards] = useState({});
 
-  const [saved, setSaved] = useState(false);
+  const toggleApply = (id) => {
+    setAppliedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id], // toggles only the clicked card
+    }));
+    alert(appliedCards[id] ? "Unapplied!" : "Applied!");
+  };
 
-  const toggleSave = () => {
-    setSaved(!saved);
+  const toggleSave = (id) => {
+    setSavedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id], // toggles only the clicked card
+    }));
   };
 
   return (
@@ -69,8 +79,6 @@ const OpportunitiesPage = () => {
       <h1 className="text-4xl font-semibold text-yellow-700 mb-4 text-center underline">
         Opportunities/Sponsors
       </h1>
-
-
 
       <div className="space-y-6">
         {opportunities.map((opp) => (
@@ -114,29 +122,24 @@ const OpportunitiesPage = () => {
               {/* Apply button and styling*/}
               <div className="flex flex-row items-center gap-2">
                 <button
-                  className={`px-4 py-2 rounded transition-colors duration-200
-          ${
-            applied
-              ? "bg-indigo-600 text-white hover:bg-indigo-900" // Clicked color
-              : "bg-blue-600 text-white hover:bg-blue-700 " // Default + hover
-          }`}
-                  onClick={() => {
-                    setApplied(true); // Optional: keep button in clicked state
-                    alert("Applied!"); // Show alert
-                  }}
+                  className={`px-4 py-2 rounded transition-colors duration-200 ${
+                    appliedCards[opp.id]
+                      ? "bg-indigo-600 text-white hover:bg-indigo-900"
+                      : "bg-blue-600 text-white hover:bg-blue-700"
+                  }`}
+                  onClick={() => toggleApply(opp.id)}
                 >
                   Apply Now
                 </button>
 
                 {/* Saved / Bookmark button */}
                 <button
-                  className={`px-4 py-2 rounded border transition-colors duration-200
-          ${
-            saved
-              ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
-              : "bg-white text-red-500 border-red-500 hover:bg-red-100"
-          }`}
-                  onClick={() => setSaved(!saved)}
+                  className={`px-4 py-2 rounded border transition-colors duration-200 ${
+                    savedCards[opp.id]
+                      ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+                      : "bg-white text-red-500 border-red-500 hover:bg-red-100"
+                  }`}
+                  onClick={() => toggleSave(opp.id)}
                 >
                   {/*bookmark icon */}
                   <svg
