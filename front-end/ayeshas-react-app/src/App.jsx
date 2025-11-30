@@ -8,6 +8,7 @@ import CreatePostPage from "./pages/CreatePostPage.jsx";
 import MyPostsPage from "./pages/MyPostsPage.jsx";
 import ProgressPage from "./pages/ProgressPage.jsx";
 
+
 //importing components here
 import Sidebar from "./components/sidebar.jsx";
 
@@ -51,6 +52,7 @@ const App = () => {
             <Route path="/myposts" element={<MyPostsPage />} />
             <Route path="/create-post" element={<CreatePostPage />} />
             <Route path="/progress" element={<ProgressPage />} />
+            
 
             {/* if the route is not found*/}
             <Route

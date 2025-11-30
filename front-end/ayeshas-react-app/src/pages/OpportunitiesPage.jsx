@@ -1,5 +1,4 @@
 import { useState } from "react";
-import OpportunitySearchBar from "../components/OpportunitySearchBar";
 
 const OpportunitiesPage = () => {
   //adding dummy data that is going to be replaced by real data once the backend is developed
@@ -71,10 +70,7 @@ const OpportunitiesPage = () => {
         Opportunities/Sponsors
       </h1>
 
-      <div className="opportunities-page-container">
-        {/*rendering search bar*/}
-        <OpportunitySearchBar />
-      </div>
+
 
       <div className="space-y-6">
         {opportunities.map((opp) => (
@@ -137,8 +133,8 @@ const OpportunitiesPage = () => {
                   className={`px-4 py-2 rounded border transition-colors duration-200
           ${
             saved
-              ? "bg-white text-red-500 border-red-500 hover:bg-red-100"
-              : "bg-red-500 text-white border-red-500 hover:bg-red-600"
+              ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+              : "bg-white text-red-500 border-red-500 hover:bg-red-100"
           }`}
                   onClick={() => setSaved(!saved)}
                 >

@@ -5,6 +5,8 @@ import React from "react";
 //i added this line becuase i need to update my imports to use Link
 import { Link, useLocation } from "react-router-dom";
 import LogoImage from "../assets/logo.png";
+// Import the Link component
+
 // Array of navigation items that contain the differnt page tab names
 const navItems = [
   //changed the hardcoding of links to use the to property instead so that it works with react router which means the page wont refresh when you click a link
@@ -23,7 +25,7 @@ const Sidebar = () => {
   return (
 
 
-    
+
     //this is the color of the background gradient
     <div
       className="w-72 h-screen flex flex-col justify-between 
@@ -31,19 +33,19 @@ const Sidebar = () => {
                     text-white
                      p-6 shadow-2xl sticky top-0"
     >
-      <div>
-        {/* Logo and title*/}
-        <div className="flex items-center space-x-2 mb-8 p-2">
-          <img 
-          src={LogoImage} 
-    alt="App Logo"
-    className="h-16 w-auto rounded-md" // Adjust size for better alignment
-  />
-          <div className="https://share.google/images/MBAwafbAHFEkKl7Yc"></div>
-          
-          <h1 className="text-2xl font-extrabold text-white tracking-wider">Fund Finder</h1>
-        </div>
 
+<div>
+  {/*logo and title*/}
+
+  <div className="flex items-center space-x-2 mb-8 p-2">
+    <img src={LogoImage}
+    alt="App Logo"
+    className="h-16 w-auto rounded-md"/>
+
+<div className="https://share.google/images/MBAwafbAHFEkKI7Yc"></div>
+<h1 className="text-2xl font-extrabold text-white tracking-wider">Fund Finder</h1>
+
+  </div>
 
         {/* Navigation Links */}
         <nav className="space-y-3">
@@ -60,9 +62,9 @@ const Sidebar = () => {
                             transition-colors duration-200 //smooth transition 
                             ${
                               isActive
-                                ? " shadow-lg text-white "
+                                ? "bg-blue-600 shadow-lg text-white "
                                 : //when you hover over the other links they change color
-                                  " hover:bg-blue-900 text-White "
+                                  "bg[#062245] hover:bg-blue-900 text-white "
                             }`}
               >
                 {/*mr sets the margin to the right of the icon*/}
@@ -70,6 +72,7 @@ const Sidebar = () => {
                 <span className="mr-3">{item.icon}</span>
                 {item.name}
               </Link>
+
             );
           })}
         </nav>
@@ -86,7 +89,7 @@ const Sidebar = () => {
 
     </div>
 
-    
+
   );
 };
 

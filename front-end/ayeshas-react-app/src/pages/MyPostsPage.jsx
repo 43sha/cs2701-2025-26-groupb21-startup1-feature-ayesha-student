@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 //importing the link to redirect the user to a different page
 import { Link } from "react-router-dom";
-import OpportunitySearchBar from "../components/OpportunitySearchBar";
+
 
 const MyPostsPage = () => {
   //hardcoded posts until backend gets developed
@@ -57,9 +57,7 @@ const MyPostsPage = () => {
         <h2 className="text-3xl font-bold mb-6 text-gray-700 text-center ">
           My Posts ({posts.length})
         </h2>
-        <div className="my-posts-page-container">
-          <OpportunitySearchBar />
-        </div>
+        
         <p>You have 6 active posts.</p>
         <div className="space-y-4 max-w-4xl mx-auto cursor-pointer ">
           {posts.map((post) => (
