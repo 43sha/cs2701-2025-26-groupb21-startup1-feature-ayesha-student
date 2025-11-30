@@ -10,7 +10,29 @@ const StatCard = ({ title, value, icon, color }) => (
     <div className="flex items-center justify-between">
       <div>
         <p className="text-sm font-medium text-gray-500">{title}</p>
-        <p className="text-3xl font-extrabold text-gray-900 mt-1">{value}</p>
+        <p className="text-3xl font-extrabold text-gray-900 mt-1">
+          {/* Default value hidden on hover for certain cards */}
+          {title === "Applications Submitted" ||
+          title === "New Opportunities" ? (
+            <span className="group-hover:hidden">{value}</span>
+          ) : (
+            value
+          )}
+
+          {/* Hover replacement for Applications Submitted */}
+          {title === "Applications Submitted" && (
+            <span className="hidden group-hover:inline text-indigo-600">
+              Create New Post
+            </span>
+          )}
+
+          {/* Hover replacement for New Opportunities */}
+          {title === "New Opportunities" && (
+            <span className="hidden group-hover:inline text-blue-600">
+              View Opportunities
+            </span>
+          )}
+        </p>
       </div>
       <div className={`p-3 rounded-full bg-${color}-100 text-${color}-600`}>
         {icon}
@@ -48,7 +70,7 @@ const TaskItem = ({ title, status, deadline, priority }) => {
 // Main Dashboard Component
 const DashboardPage = () => {
   // Hardcoded Data
-  const studentName = "Alex Johnson";
+  const studentName = "Ayesha Ali";
 
   const stats = [
     {
@@ -194,7 +216,7 @@ const DashboardPage = () => {
           if (stat.title === "New Opportunities") {
             return (
               <Link to="/opportunities" key={index}>
-                <div className="cursor-pointer">
+                <div className="cursor-pointer group">
                   <StatCard {...stat} />
                 </div>
               </Link>
@@ -205,7 +227,7 @@ const DashboardPage = () => {
             return (
               //when the user clicks application submitted they are promted to make a new post
               <Link to="/create-post" key={index}>
-                <div className="cursor-pointer">
+                <div className="cursor-pointer group">
                   <StatCard {...stat} />
                 </div>
               </Link>
