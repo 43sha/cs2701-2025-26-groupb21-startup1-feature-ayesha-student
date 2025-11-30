@@ -286,7 +286,7 @@ function Reports() {
       });
     }
 
-    // Friendly feedback
+    //feedback
     if (modalAction === 'ban') alert(`✓ User ${selectedReport.reportedUser} has been banned.`);
     if (modalAction === 'delete') alert(`✓ Account for ${selectedReport.reportedUser} has been deleted.`);
     if (modalAction === 'approve') alert(`✓ Report ${selectedReport.id} has been approved.`);
