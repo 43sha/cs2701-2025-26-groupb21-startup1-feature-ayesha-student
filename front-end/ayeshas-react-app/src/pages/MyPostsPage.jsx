@@ -2,7 +2,6 @@ import React, { useState } from "react";
 //importing the link to redirect the user to a different page
 import { Link } from "react-router-dom";
 
-
 const MyPostsPage = () => {
   //hardcoded posts until backend gets developed
   const [posts] = useState([
@@ -57,7 +56,7 @@ const MyPostsPage = () => {
         <h2 className="text-4xl font-extrabold text-gray-900 mb-8 border-b pb-3 text-center">
           My Posts ({posts.length})
         </h2>
-        
+
         <p>You have 6 active posts.</p>
         <div className="space-y-4 max-w-4xl mx-auto cursor-pointer ">
           {posts.map((post) => (

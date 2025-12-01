@@ -303,9 +303,12 @@ export default function Settings() {
         {activeTab === "Profile" && renderProfileTab()}
         {activeTab === "Payment and Security" && renderPaymentandSecurity()}
 
-        <button 
-        onClick={()=> alert("Changes have been saved")}
-        className="save-changes-btn">Save Changes</button>
+        <button
+          onClick={() => alert("Changes have been saved")}
+          className="save-changes-btn"
+        >
+          Save Changes
+        </button>
 
         <button
           onClick={() => alert("You have been logged out!")}

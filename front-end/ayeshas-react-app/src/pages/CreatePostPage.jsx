@@ -4,20 +4,31 @@ import { useNavigate } from "react-router-dom";
 const CreatePostPage = () => {
   const [thumbnailUrl, setThumbnailUrl] = useState(null);
   const [thumbnailFile, setThumbnailFile] = useState(null);
+  const [alertMessage, setAlertMessage] = useState(""); // stores the alert text
 
   //initialising hook to navigate the publish post button back to the myposts page
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
-  const handlePublish = () => {
-    alert("Your Post Has Been Uploaded!");
-    navigate("/myposts");
+  const handlePublish = (e) => {
+    e.preventDefault();
+    setAlertMessage("Your Post Has Been Uploaded!");
+
+    setTimeout(() => {
+      setAlertMessage("");
+      navigate("/myposts");
+    }, 10000); // 10 seconds
   };
-  //this allows the save draft button to navigate back to the myposts page
-  const handleSaveDraft = () => {
-    alert("Your post has been saved as a draft!");
-    navigate("/myposts");
+  //handles save drafft and publish post button buttons appear on screen for 10seconds and then dissapear and user is redirected to myposts page or they can manually click the x button and then they are redirected
+  const handleSaveDraft = (e) => {
+    e.preventDefault();
+    setAlertMessage("Your Post Has Been Saved as a Draft!");
+
+    setTimeout(() => {
+      setAlertMessage("");
+      navigate("/myposts");
+    }, 10000);
   };
 
   const handleThumbnailChange = (event) => {
@@ -31,6 +42,22 @@ const CreatePostPage = () => {
 
   return (
     <div className="p-6">
+      {/*the alerts styling for when the user clicks save draft or publish post button*/}
+      {alertMessage && (
+        <div className="fixed top-4 right-4 bg-green-100 text-green-800 p-4 rounded shadow-lg flex items-center justify-between min-w-[250px]">
+          <span>{alertMessage}</span>
+          <button
+            onClick={() => {
+              setAlertMessage("");
+              navigate("/myposts");
+            }}
+            className="ml-4 font-bold text-xl leading-none"
+          >
+            &times;
+          </button>
+        </div>
+      )}
+
       <h2 className="text-3xl font-extrabold text-blue-700 mb-6 border-b pb-2">
         Create a New Post
       </h2>
@@ -142,7 +169,7 @@ const CreatePostPage = () => {
 
         <div className="mt-8 flex justify-end space-x-4">
           <button
-            type="Draft"
+            type="button"
             //recalls the navigate to the my posts code
             onClick={handleSaveDraft}
             className="w-full bg-orange-400 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg hover:scale-105 hover:shadow-lg transition duration-300"
@@ -152,7 +179,7 @@ const CreatePostPage = () => {
 
           {/* Post button*/}
           <button
-            type="Post"
+            type="button"
             //creates a popup when the publish button is clicked
             //recursive so this recalls the constant above to navigate back to the myposts page once the user clicks publish post
             onClick={handlePublish}

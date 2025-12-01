@@ -7,15 +7,15 @@ import OpportunitiesPage from "./pages/OpportunitiesPage.jsx";
 import CreatePostPage from "./pages/CreatePostPage.jsx";
 import MyPostsPage from "./pages/MyPostsPage.jsx";
 import ProgressPage from "./pages/ProgressPage.jsx";
-import SettingsPage from "./pages/SettingsPage.jsx"
-import MessagesPage from "./pages/MessagesPage.jsx"
+import SettingsPage from "./pages/SettingsPage.jsx";
+import MessagesPage from "./pages/MessagesPage.jsx";
+
 
 
 //importing components here
 import Sidebar from "./components/sidebar.jsx";
 
 const App = () => {
-  
   // Tracks which section is currently active for the sidebar styling
   //highlights the active link in the Sidebar component
   const [currentSection, setCurrentSection] = useState("dashboard");
@@ -54,9 +54,9 @@ const App = () => {
             <Route path="/myposts" element={<MyPostsPage />} />
             <Route path="/create-post" element={<CreatePostPage />} />
             <Route path="/progress" element={<ProgressPage />} />
-             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="/messages" element={<MessagesPage />} />
-
+          
             {/* if the route is not found*/}
             <Route
               path="*"
