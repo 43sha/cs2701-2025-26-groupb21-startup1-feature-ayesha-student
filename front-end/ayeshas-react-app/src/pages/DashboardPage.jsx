@@ -1,8 +1,9 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import React, { useState } from "react";
 
-// Card Component for Metrics
+
+
 const StatCard = ({ title, value, icon, color }) => (
   <div
     className={`p-6 bg-white rounded-2xl shadow-xl border-l-4 border-${color}-500 transition duration-300 hover:shadow-2xl`}
@@ -69,6 +70,13 @@ const TaskItem = ({ title, status, deadline, priority }) => {
 
 // Main Dashboard Component
 const DashboardPage = () => {
+
+  const [showNotifications, setShowNotifications] = React.useState(false);
+
+const notifications = [
+  { id: 1, company: "Tech Innovations Corp", message: "Your application has been reviewed!" },
+  { id: 2, company: "Global Data Solutions", message: "New opportunity posted for you!" }
+];
   // Hardcoded Data
   const studentName = "Ayesha Ali";
 
@@ -194,21 +202,71 @@ const DashboardPage = () => {
         Student Dashboard
       </h1>
 
-      {/* Welcome Banner */}
+      {/* Welcome banner */}
       <div className="bg-indigo-600 text-white p-6 rounded-2xl shadow-xl mb-8">
         <h2 className="text-3xl font-bold">Welcome back, {studentName}!</h2>
         <p className="mt-1 text-indigo-200">
           You have 3 critical deadlines approaching. Keep up the great work!
         </p>
 
-        <div className="mt-4">
-          <Link to="/opportunities">
-            <button className="bg-white text-indigo-600 font-semibold py-2 px-4 rounded-full shadow-md hover:bg-indigo-50 transition duration-200">
-              View Opportunities
-            </button>
-          </Link>
+        <div className="mt-4 flex justify-between items-center">
+  {/* View opportunities button */}
+  <Link to="/opportunities">
+    <button className="bg-white text-indigo-600 font-semibold py-2 px-4 rounded-full shadow-md hover:bg-indigo-50 transition duration-200">
+      View Opportunities
+    </button>
+  </Link>
+
+  {/* Notifications bell */}
+  <div className="relative">
+    <button
+      onClick={() => setShowNotifications(!showNotifications)}
+      className="p-2 rounded-full hover:bg-gray-200 transition duration-200"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-6 w-6 text-white"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+        />
+      </svg>
+
+      {/* Red dot for new notifications */}
+      {notifications.length > 0 && (
+        <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+      )}
+    </button>
+
+    {/* Dropdown */}
+    {showNotifications && (
+      <div className="absolute right-0 mt-2 w-64 bg-white shadow-lg rounded-lg border border-gray-200 z-50">
+        <div className="p-3">
+          {notifications.length === 0 ? (
+            <p className="text-sm text-gray-500">You have no notifications.</p>
+          ) : (
+            notifications.map((notif) => (
+              <div
+                key={notif.id}
+                className="mb-2 last:mb-0 p-2 rounded hover:bg-gray-100 cursor-pointer"
+              >
+                <p className="text-sm font-medium text-gray-800">{notif.company}</p>
+                <p className="text-xs text-gray-500">{notif.message}</p>
+              </div>
+            ))
+          )}
         </div>
       </div>
+    )}
+  </div>
+  </div>
+  </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {stats.map((stat, index) => {
