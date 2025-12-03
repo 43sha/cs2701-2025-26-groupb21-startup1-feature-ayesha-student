@@ -9,6 +9,7 @@ import MyPostsPage from "./pages/MyPostsPage.jsx";
 import ProgressPage from "./pages/ProgressPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import MessagesPage from "./pages/MessagesPage.jsx";
+import AboutUsPage from "./pages/AboutUsPage.jsx";
 
 
 
@@ -56,7 +57,7 @@ const App = () => {
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/messages" element={<MessagesPage />} />
-          
+           <Route path="/aboutus" element={<AboutUsPage />} />
             {/* if the route is not found*/}
             <Route
               path="*"

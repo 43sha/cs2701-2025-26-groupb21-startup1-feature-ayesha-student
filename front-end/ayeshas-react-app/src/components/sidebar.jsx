@@ -29,6 +29,7 @@ const navItems = [
   { name: "my posts", to: "/myposts" },
   { name: "messages", to: "/messages" },
   { name: "progress", to: "/progress" },
+  { name: "about us", to: "/aboutus" },
 ];
 
 const Sidebar = () => {
