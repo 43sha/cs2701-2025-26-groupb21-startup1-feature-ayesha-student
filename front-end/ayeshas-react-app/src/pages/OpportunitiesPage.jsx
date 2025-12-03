@@ -156,6 +156,9 @@ const OpportunitiesPage = () => {
           </div>
         ))}
       </div>
+      <button className="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-full shadow-lg flex justify-center items-center space-x-2 transition duration-200">
+        <span>Saved Posts</span>
+      </button>
     </div>
   );
 };
