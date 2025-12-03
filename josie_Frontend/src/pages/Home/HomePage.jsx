@@ -22,7 +22,7 @@ const HomePage = () => {
            
             Our platform provides a bridges the gap between students and sponsors, allowing ground-breaking, compelling project proposals from the next generation of innovators.<br />
             <br />
-            Students or Sponsors, we have something in store for you.<br />
+            Students of any background or Sponsors, we have something in store for you.<br />
             <br />
             Join GRANTFINDER today and have your projects come to life for a future that fosters sustainable development with technology! <br />
             <br />

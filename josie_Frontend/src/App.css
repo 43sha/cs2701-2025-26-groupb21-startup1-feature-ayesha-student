@@ -290,6 +290,28 @@ nav svg {
         min-width: 40px;
         min-height: 40px;
     }
+
+    nav {
+        padding: 0 5px;
+    }
+
+    .navbar__logo--image {
+        width: 60px;
+        height: 60px;
+
+    }
+
+    .navbar__logo--text {
+        font-size: var(--h4);
+    }
+
+    .navbar__logo{
+        gap: 10px;
+    }
+    .openSidebar, .closeSidebar {
+        padding: 10px;
+        display: block;
+    }
 }
 
 /*--------------------------REGISTRATION AND LOGIN PAGE -------------------*/
