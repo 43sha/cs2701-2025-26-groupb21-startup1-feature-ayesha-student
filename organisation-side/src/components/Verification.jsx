@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../pages/FundTracker.css"; // reuse modal classes
+import "../pages/FundTracker.css";
 
 export default function Verification({ onCancel, onVerified }) {
   const [code, setCode] = useState("");

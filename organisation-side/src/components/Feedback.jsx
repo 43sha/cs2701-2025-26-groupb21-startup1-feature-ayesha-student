@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import StarRating from './StarRating'; // We will create this component
+import StarRating from './StarRating';
 
 export default function Feedback({ txId, onClose, onSubmit }) {
     const [rating, setRating] = useState(5);
@@ -11,7 +11,6 @@ export default function Feedback({ txId, onClose, onSubmit }) {
     };
 
     return (
-        // Reusing your modal styling classes
         <div className="create-modal-overlay"> 
             <div className="create-modal" style={{ maxWidth: 450 }}>
                 <button className="create-close" onClick={onClose}>✖</button>

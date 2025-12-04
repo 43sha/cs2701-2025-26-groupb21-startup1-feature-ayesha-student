@@ -649,7 +649,7 @@ function Opportunities() {
     handleCloseModal();
   };
 
-  // 🟢 NEW: Function to update application status
+  // Function to update application status
   const handleUpdateApplicationStatus = (postId, studentId, newStatus) => {
     // Determine which array to update based on activeTab
     if (activeTab === "tester") {
@@ -682,7 +682,7 @@ function Opportunities() {
       );
     }
 
-    // 🟢 Also update the selectedPost so the modal shows the updated status immediately
+    // update the selectedPost so the modal shows the updated status immediately
     if (selectedPost && selectedPost.id === postId) {
       setSelectedPost((prevPost) => ({
         ...prevPost,
