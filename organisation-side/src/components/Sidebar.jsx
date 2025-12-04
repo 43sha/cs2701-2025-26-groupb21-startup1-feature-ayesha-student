@@ -1,6 +1,5 @@
 import "./Sidebar.css";
 import { NavLink } from "react-router-dom";
-// 🟢 1. Import your logo file
 import logoImage from "../assets/Logo.png";
 
 function Sidebar() {

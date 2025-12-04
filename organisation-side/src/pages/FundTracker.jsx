@@ -5,16 +5,13 @@ import Verification from "../components/Verification";
 import Feedback from "../components/Feedback"; 
 import SuccessRateAnalytics from "../components/SuccessRateAnalytics"; 
 
-// 🟢 Chart.js imports and Registration
+//Chart.js imports and Registration
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-// Local image you uploaded (optional)
-const HERO_IMG = "/mnt/data/Organisation Side - Fund Tracker Page.png";
-
 export default function FundTracker() {
     // sample initial data
-    // 🟢 INITIAL DATA: Added new fields (rating and isSuccessful) to existing completed transactions 
+    //INITIAL DATA: Added new fields (rating and isSuccessful) to existing completed transactions 
     // to populate the analytics chart initially.
     const initialTransactions = [
         { id: "FF01", title: "Smart Farming", amount: "£23,000", date: "2025-10-19", status: "Pending", notes: "" },
@@ -40,11 +37,11 @@ export default function FundTracker() {
     const [showVerification, setShowVerification] = useState(false);
     const [pendingTxId, setPendingTxId] = useState(null);
 
-    // 🟢 CORRECTED: Feedback Modal State (Moved inside component)
+    // Feedback Modal State (Moved inside component)
     const [showFeedbackModal, setShowFeedbackModal] = useState(false);
     const [feedbackTxId, setFeedbackTxId] = useState(null); // ID for feedback
 
-    // 🟢 CORRECTED: Analytics State (Moved inside component)
+    // Analytics State (Moved inside component)
     const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
 
     // derived stats
@@ -87,7 +84,7 @@ export default function FundTracker() {
         setShowVerification(true);
     }
 
-    // 🟢 UPDATED LOGIC: Called when verification code entered successfully
+    // Called when verification code entered successfully
     function handleCompletePaymentVerified(codeEntered) {
         if (!codeEntered || codeEntered.trim() === "") {
             alert("Please enter the verification code.");
@@ -107,7 +104,7 @@ export default function FundTracker() {
         setPendingTxId(null); // Clear the pending ID
     }
 
-    // 🟢 NEW FUNCTION: Handles feedback submission
+    // Handles feedback submission
     function handleFeedbackSubmit(txId, rating, wasSuccessful) {
         setTransactions(prev => prev.map(t => 
             (t.id === txId 
@@ -134,7 +131,6 @@ export default function FundTracker() {
         <div className="fundtracker-container">
             <div className="page-header">
                 <h1>Fund Tracker</h1>
-                {/* 🟢 HEADER STRUCTURE FOR BUTTON ALIGNMENT */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                     <p>Monitor and Manage your funding transactions securely</p>
                     <button 
@@ -146,9 +142,6 @@ export default function FundTracker() {
                     </button>
                 </div>
             </div>
-
-            {/* optional hero image (comment out if you don't want it) */}
-            {/* <img src={HERO_IMG} alt="Fund tracker hero" style={{ width: 360, marginBottom: 14 }} /> */}
 
             <div className="stats-row">
                 <div className="stat-card blue">
@@ -256,7 +249,7 @@ export default function FundTracker() {
                 />
             )}
             
-            {/* 🟢 NEW: Feedback Modal (Uses your component name: Feedback.jsx) */}
+            {/* Feedback Modal */}
             {showFeedbackModal && feedbackTxId && (
                 <Feedback
                     txId={feedbackTxId}
@@ -265,7 +258,7 @@ export default function FundTracker() {
                 />
             )}
 
-            {/* 🟢 NEW: Analytics Modal (Uses your component name: SuccessRateAnalytics.jsx) */}
+            {/* Analytics Modal */}
             {showAnalyticsModal && (
                 <SuccessRateAnalytics
                     transactions={transactions}
