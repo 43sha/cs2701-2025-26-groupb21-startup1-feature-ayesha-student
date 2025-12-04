@@ -70,10 +70,8 @@
     color: #444;
 }
 
-/* 🟢 NEW: Specific margin for the Security H3 to align with Payment Details */
+/* Specific margin for the Security H3 to align with Payment Details */
 .settings-security-info h3 {
-    /* Removed the inline style { marginTop: '30px' } or { marginBottom: '20px' } 
-       and relied on the default margin-bottom, or adjusted if necessary for alignment */
     margin-bottom: 20px; 
 }
 
@@ -110,12 +108,12 @@
     cursor: not-allowed;
 }
 
-/* 🟢 NEW: Error styling for input fields */
+/* Error styling for input fields */
 .input-error {
     border-color: red !important;
 }
 
-/* 🟢 NEW: Error message styling */
+/* Error message styling */
 .error-message {
     color: red;
     font-size: 12px;
@@ -124,7 +122,7 @@
 
 
 /* --- Location Selector --- */
-/* 🟢 NEW CLASS: Styles for the Organisation Location Selector (replaces inline styles) */
+/* Styles for the Organisation Location Selector */
 .settings-location-selector {
     display: flex;
     align-items: center;
@@ -151,7 +149,6 @@
     margin-top: 20px;
     padding: 10px 0;
     border-bottom: 1px dashed #eee;
-    /* 🟢 FIX: Added gap for spacing between label and button */
     gap: 15px; 
 }
 

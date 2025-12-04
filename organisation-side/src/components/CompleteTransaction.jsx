@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "../pages/FundTracker.css"; // reuse modal classes from the page CSS (or import specific css)
+import "../pages/FundTracker.css";
 
 export default function CompleteTransaction({ transaction, mode = "view", onClose, onSave }) {
   const isViewOnly = mode === "view";
@@ -43,7 +43,7 @@ export default function CompleteTransaction({ transaction, mode = "view", onClos
   }
 
   // Ensure date input value is a YYYY-MM-DD (if original value is that already it's fine)
-  const dateValue = form.date && form.date.includes("-") ? form.date : form.date; // leave as-is for your demo data
+  const dateValue = form.date && form.date.includes("-") ? form.date : form.date;
 
   return (
     <div className="create-modal-overlay">
