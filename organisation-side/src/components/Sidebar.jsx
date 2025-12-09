@@ -9,7 +9,7 @@ function Sidebar() {
       {/* ---- Logo section ---- */}
       <div className="logo">
         <img src={logoImage} alt="Logo" className="logo-image" />
-        <span className="logo-text">Fund Finder</span>
+        <div className="logo-text text-gradient">FundFinders</div>
       </div>
 
       <nav className="nav-links">
