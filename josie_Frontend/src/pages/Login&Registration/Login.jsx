@@ -1,14 +1,15 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import '../../App.css';
-
+import '../../App.css'; 
+import Dashboard from "../Organisation/Dashboard";
 const LoginPage = () => {
-
+    
     const navigate = useNavigate();
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
-    const [status, setStatus] = React.useState(""); // tells if there was an error or not
+    const [status, setStatus] = React.useState(""); 
 
+    // --- Validation Logic (Kept from your original code) ---
     const validateForm = (formData) => {
         let mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
@@ -18,11 +19,12 @@ const LoginPage = () => {
         } else if (!formData.email.match(mailformat)){
             alert("Invalid e-mail address. Please enter your e-mail again.");
             return false;
-        }  else {
+        } else {
             return true;
         }
     };
 
+    // --- MAIN FORM SUBMISSION (Modified to handle all roles) ---
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -32,43 +34,84 @@ const LoginPage = () => {
         };
 
         if (validateForm(formData)) {
-
+            
             let userRole = '';
-             if (formData.email.toLocaleLowerCase() === 'student@test.com') {
+            // Determine role based on the entered email
+            if (formData.email.toLocaleLowerCase() === 'student@test.com') {
                 userRole = 'student';
-             } else if (formData.email.toLocaleLowerCase() === 'sponsor@test.com') {
+            } else if (formData.email.toLocaleLowerCase() === 'sponsor@test.com') {
                 userRole = 'sponsor';
-             } else {
+            } else if (formData.email.toLocaleLowerCase() === 'admin@test.com') {
                 userRole = 'admin';
-             }
+            } else {
+                alert("Unknown user for test environment. Use student@test.com, sponsor@test.com, or admin@test.com.");
+                return; 
+            }
 
             let formText = "Login successful for: " + formData.email;
             setStatus(formText);
             console.log(formText);
 
-/* PUT THE ACTUAL LINKS HERE- PLACEHOLD IS HOMEPAGE*/
-
-            if (userRole === 'student') {
+            // Navigate based on the identified role
+            if (userRole === 'sponsor') {
+                // *** SPONSOR LOGIN SUCCESS ***
+                navigate('/Dashboard'); 
+            } else {
+                // Keep other roles pointed at HomePage for now as requested
                 navigate('/HomePage');
             }
-            else if (userRole === 'sponsor') {
-                navigate('/HomePage');
-            }
-                else if (userRole === 'admin') {
-                    navigate('/HomePage');
-            }
 
-                 setEmail("");
-                 setPassword("");
+            setEmail("");
+            setPassword("");
         }
+    };
+
+    // --- NEW: Test Login Function (for the buttons) ---
+    const handleTestLogin = (role) => {
+        if (role === 'sponsor') {
+            // 1. Set the email to the specific sponsor test email
+            setEmail('sponsor@test.com');
+            
+            // 2. Set the password (can be anything, like a placeholder)
+            setPassword('testpass');
+            
+            // 3. Immediately trigger navigation (this bypasses handleSubmit but ensures instant action)
+            navigate('/Dashboard');
+            
+        } 
+        // Student and Admin logic would go here later
     };
 
     return (
         <form className="Login-form" onSubmit={handleSubmit}>
 
             <h2>Login</h2>
-            <br></br>
+            
+            {/* --- NEW BUTTONS SECTION --- */}
+            <div className="test-login-buttons" style={{marginBottom: '20px', display: 'flex', justifyContent: 'space-around'}}>
+                <button type="button" 
+                        onClick={() => handleTestLogin('sponsor')} 
+                        className="loginBtn" 
+                        style={{backgroundColor: 'green'}}>
+                    Sponsor Login 
+                </button>
 
+                <button type="button" 
+                        onClick={() => handleTestLogin('student')} 
+                        className="loginBtn" 
+                        style={{backgroundColor: 'gray'}}>
+                    Student Login
+                </button>
+
+                <button type="button" 
+                        onClick={() => handleTestLogin('admin')} 
+                        className="loginBtn" 
+                        style={{backgroundColor: 'gray'}}>
+                    Admin Login
+                </button>
+            </div>
+            
+            {/* --- EMAIL/PASSWORD FIELDS --- */}
             <label className="textInput" htmlFor="email">Email:</label>
             <input 
                 type="email" 
@@ -90,7 +133,8 @@ const LoginPage = () => {
             />
             <br /><br />
 
-            <button type="submit" id="loginButton">Login</button>
+            <button type="submit">Login</button>
+
             <br></br>
 
             {status && (
@@ -100,13 +144,9 @@ const LoginPage = () => {
             )}
             <p>Don't have an account?
                 <Link to ="/Registration">Register here</Link>
-            </p>        
+            </p> 
         </form>
     );
-    
-    
-    
-    };
-
+};
 
 export default LoginPage;

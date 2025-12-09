@@ -13,6 +13,31 @@
     --font1: 'Arial', sans-serif;
 }
 
+.app-container {
+   display: flex;
+  }
+
+  .dashboard-container {
+    margin-left: 250px; /* Width of the sidebar */
+    flex: 1;
+  }
+
+  .opportunities-container {
+    margin-left: 250px; /* Width of the sidebar */
+    flex: 1;
+    padding: 20px 30px;
+  }
+  
+  .fundtracker-container {
+    margin-left: 250px; /* Width of the sidebar */
+    flex: 1;
+  }
+
+  .settings-container {
+    margin-left: 250px; /* Width of the sidebar */
+    flex: 1;
+  }
+
 /* -----------------------GLOBAL BASICS-------------------*/
 
 * {
