@@ -2,18 +2,28 @@
     height: 100vh;      
     background-color: #062245;
     padding: 20px;
-    color: white;
+    --gradient1: linear-gradient(180deg,#997300,#dc970d);
     position: fixed;
     top: 0;
     left: 0;
-    width: 190px;
+    width: 270px;
+    flex-shrink: 0;
   }
+
+  .text-gradient {
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
 
   .logo {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 40px;
+    overflow: hidden  ;
   }
 
   .logo-image {
@@ -50,7 +60,7 @@
 
   /* ACTIVE link when page is selected */
   .nav-item.active {
-    background: #1b3b62;
+    background: #1e4062;
     font-weight: bold;
   }
   

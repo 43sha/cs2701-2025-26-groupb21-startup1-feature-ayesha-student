@@ -1,8 +1,8 @@
 import "./Opportunities.css";
 import { useState } from "react";
-import CreatePost from "../../components/CreatePost";
-import ViewEditButton from "../../components/ViewEditButton";
-import ApplicationsModal from "../../components/ApplicationsModal";
+import CreatePost from "../../components/Organisation/CreatePost";
+import ViewEditButton from "../../components/Organisation/ViewEditButton";
+import ApplicationsModal from "../../components/Organisation/ApplicationsModal";
 
 // Mock file data for student uploads
 const mockFiles = [

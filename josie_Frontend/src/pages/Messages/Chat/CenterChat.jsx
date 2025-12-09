@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import '../../../App.css';
-import MoreIcon from '../../../components/MoreIcon';
+import MoreIcon from '../../../components/Visitor/MoreIcon';
 import LogoImg from '../../../assets/Logo.png';
 
 const CenterChat = ({

@@ -1,7 +1,7 @@
 import '../../../App.css';
 import React, { useState } from 'react';
-import AddIcon from '../../../components/AddIcon';
-import RemoveIcon from '../../../components/RemoveIcon';
+import AddIcon from '../../../components/Visitor/AddIcon';
+import RemoveIcon from '../../../components/Visitor/RemoveIcon';
 
 const SearchBar = ({ onAddUser, onSearchChange}) => {
   const [popupOpen, setPopupOpen] = useState(false);  // toggle popup- boolean

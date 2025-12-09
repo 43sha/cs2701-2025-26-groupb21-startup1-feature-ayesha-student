@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "../pages/Organisation/FundTracker.css";
+import "../../pages/Organisation/FundTracker.css";
 
 export default function CompleteTransaction({ transaction, mode = "view", onClose, onSave }) {
   const isViewOnly = mode === "view";

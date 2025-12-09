@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../../App.css'; 
-import Dashboard from "../Organisation/Dashboard";
+
 const LoginPage = () => {
     
     const navigate = useNavigate();
@@ -9,7 +9,7 @@ const LoginPage = () => {
     const [password, setPassword] = React.useState("");
     const [status, setStatus] = React.useState(""); 
 
-    // --- Validation Logic (Kept from your original code) ---
+    // --- Validation Logic ---
     const validateForm = (formData) => {
         let mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
@@ -34,52 +34,49 @@ const LoginPage = () => {
         };
 
         if (validateForm(formData)) {
-            
-            let userRole = '';
+
+            let destination = '';
+
             // Determine role based on the entered email
             if (formData.email.toLocaleLowerCase() === 'student@test.com') {
-                userRole = 'student';
+                destination = '/StudentDashboard';
             } else if (formData.email.toLocaleLowerCase() === 'sponsor@test.com') {
-                userRole = 'sponsor';
+                destination = '/Dashboard';
             } else if (formData.email.toLocaleLowerCase() === 'admin@test.com') {
-                userRole = 'admin';
+                destination = '/AdminDashboard';
             } else {
                 alert("Unknown user for test environment. Use student@test.com, sponsor@test.com, or admin@test.com.");
                 return; 
             }
 
-            let formText = "Login successful for: " + formData.email;
-            setStatus(formText);
-            console.log(formText);
-
-            // Navigate based on the identified role
-            if (userRole === 'sponsor') {
-                // *** SPONSOR LOGIN SUCCESS ***
-                navigate('/Dashboard'); 
-            } else {
-                // Keep other roles pointed at HomePage for now as requested
-                navigate('/HomePage');
-            }
+            navigate(destination);
 
             setEmail("");
             setPassword("");
         }
     };
 
-    // --- NEW: Test Login Function (for the buttons) ---
+    // --- Test Login Function (for the buttons) ---
     const handleTestLogin = (role) => {
+        let testEmail = '';
+        let destination = '';
+
+        //Set the email and destination based on each role
         if (role === 'sponsor') {
-            // 1. Set the email to the specific sponsor test email
-            setEmail('sponsor@test.com');
-            
-            // 2. Set the password (can be anything, like a placeholder)
-            setPassword('testpass');
-            
-            // 3. Immediately trigger navigation (this bypasses handleSubmit but ensures instant action)
-            navigate('/Dashboard');
-            
-        } 
-        // Student and Admin logic would go here later
+            testEmail = 'sponsor@test.com';
+            destination = '/Dashboard';
+        } else if (role === 'student') {
+            testEmail = 'student@test.com';
+            destination = '/StudentDashboard';
+        } else if (role == 'admin'){
+            testEmail = 'admin@test.com';
+            destination = '/AdminDashboard';
+        }
+
+        setEmail(testEmail);
+        setPassword('testpass');
+
+        navigate(destination);
     };
 
     return (
@@ -99,14 +96,14 @@ const LoginPage = () => {
                 <button type="button" 
                         onClick={() => handleTestLogin('student')} 
                         className="loginBtn" 
-                        style={{backgroundColor: 'gray'}}>
+                        style={{backgroundColor: 'blue'}}>
                     Student Login
                 </button>
 
                 <button type="button" 
                         onClick={() => handleTestLogin('admin')} 
                         className="loginBtn" 
-                        style={{backgroundColor: 'gray'}}>
+                        style={{backgroundColor: 'red'}}>
                     Admin Login
                 </button>
             </div>

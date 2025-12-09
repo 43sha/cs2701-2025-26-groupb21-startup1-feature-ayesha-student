@@ -1,7 +1,7 @@
 import "../../../App.css";
-import AttachmentIcon from "../../../components/AttachmentIcon";
-import EmojiIcon from '../../../components/EmojiIcon';
-import SendIcon from '../../../components/SendIcon';
+import AttachmentIcon from "../../../components/Visitor/AttachmentIcon";
+import EmojiIcon from '../../../components/Visitor/EmojiIcon';
+import SendIcon from '../../../components/Visitor/SendIcon';
 import EmojiPicker from "emoji-picker-react";
 import React, {useState, useRef} from 'react';
 import FileUploader from "./FileUploader";

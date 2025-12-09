@@ -1,6 +1,6 @@
 import "./Dashboard.css";
 import { useState } from "react";
-import AnalyticsButton from "../../components/AnalyticsButton";
+import AnalyticsButton from "../../components/Organisation/AnalyticsButton";
 
 function Dashboard() {
   

@@ -14,29 +14,11 @@
 }
 
 .app-container {
-   display: flex;
-  }
-
-  .dashboard-container {
-    margin-left: 250px; /* Width of the sidebar */
-    flex: 1;
-  }
-
-  .opportunities-container {
-    margin-left: 250px; /* Width of the sidebar */
-    flex: 1;
-    padding: 20px 30px;
-  }
-  
-  .fundtracker-container {
-    margin-left: 250px; /* Width of the sidebar */
-    flex: 1;
-  }
-
-  .settings-container {
-    margin-left: 250px; /* Width of the sidebar */
-    flex: 1;
-  }
+    margin-left: 150px;
+    padding: 30px;
+    width: calc(100% - 270px);
+    box-sizing: border-box;
+}
 
 /* -----------------------GLOBAL BASICS-------------------*/
 
@@ -822,7 +804,7 @@ nav svg {
 
 
     #sidebar-active:checked ~ .container .List {
-          transform: translateX(0);
+        transform: translateX(0);
     }
     
     
@@ -840,6 +822,3 @@ nav svg {
         position: relative;
     }
 }
-
-
-

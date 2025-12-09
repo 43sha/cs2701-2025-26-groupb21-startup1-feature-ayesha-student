@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from "react";
 import "./FundTracker.css";
-import CompleteTransaction from "../../components/CompleteTransaction";
-import Verification from "../../components/Verification";
-import Feedback from "../../components/Feedback"; 
-import SuccessRateAnalytics from "../../components/SuccessRateAnalytics"; 
+import CompleteTransaction from "../../components/Organisation/CompleteTransaction";
+import Verification from "../../components/Organisation/Verification";
+import Feedback from "../../components/Organisation/Feedback"; 
+import SuccessRateAnalytics from "../../components/Organisation/SuccessRateAnalytics"; 
 
 //Chart.js imports and Registration
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";

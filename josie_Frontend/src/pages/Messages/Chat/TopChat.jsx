@@ -1,7 +1,7 @@
 import "../../../App.css";
-import AvatarIcon from '../../../components/AvatarIcon';
-import BlockIcon from '../../../components/Block';
-import InfoIcon from '../../../components/InfoIcon';
+import AvatarIcon from '../../../components/Visitor/AvatarIcon';
+import BlockIcon from '../../../components/Visitor/Block';
+import InfoIcon from '../../../components/Visitor/InfoIcon';
 import { useNavigate } from "react-router-dom";
 
 const TopChat = ({ user, onToggleBlock }) => {

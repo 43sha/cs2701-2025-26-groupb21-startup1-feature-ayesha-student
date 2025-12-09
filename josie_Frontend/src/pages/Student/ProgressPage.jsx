@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ProgressTable from "../components/ProgressTable.jsx";
+import ProgressTable from "../../components/Student/ProgressTable.jsx";
 
 const ProgressPage = () => {
   // Data state is correctly named 'assignments'

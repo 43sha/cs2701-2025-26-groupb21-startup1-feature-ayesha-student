@@ -1,6 +1,8 @@
 .settings-page-container {
+    width: 100%;
     padding: 30px;
-    margin-left: 250px; /* Sidebar width */
+    margin: 0;
+    box-sizing: border-box;
 }
 
 .settings-page-container h1 {

@@ -114,46 +114,46 @@ export default function Settings() {
     const renderProfileTab = () => (
         <div className="settings-content-grid">
              {/* ---- Profile Information Section ---- */}
-             <div className="settings-profile-info">
-                 <h3>Profile Information</h3>
-                 <label>Full Name</label>
-                 <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+            <div className="settings-profile-info">
+                <h3>Profile Information</h3>
+                <label>Full Name</label>
+                <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} />
 
-                 <label>Email Address</label>
-                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <label>Email Address</label>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
-                 <label>Organisation</label>
-                 <input type="text" value="FinTech Corp" disabled className="disabled-input" />
-             </div>
+                <label>Organisation</label>
+                <input type="text" value="FinTech Corp" disabled className="disabled-input" />
+            </div>
 
              {/* Password and Notifications section */}
-             <div className="settings-password-notifications">
-                 <h3>Security and Notifications</h3>
-                 
-                 <label>Password</label>
-                 <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                 
-                 <div className="settings-notifications">
-                     <label>Email Notifications</label>
-                     <button
-                         className={emailNotif ? "toggle-btn on" : "toggle-btn off"}
-                         onClick={() => setEmailNotif(!emailNotif)}
-                     >
-                         {emailNotif ? "Enabled" : "Disabled"}
-                     </button>
-                 </div>
+            <div className="settings-password-notifications">
+                <h3>Security and Notifications</h3>
+                
+                <label>Password</label>
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                
+                <div className="settings-notifications">
+                    <label>Email Notifications</label>
+                    <button
+                        className={emailNotif ? "toggle-btn on" : "toggle-btn off"}
+                        onClick={() => setEmailNotif(!emailNotif)}
+                    >
+                        {emailNotif ? "Enabled" : "Disabled"}
+                    </button>
+                </div>
 
-                 <div className="settings-notifications">
-                     <label>In-Website Notifications</label>
-                     <button
-                         className={inWebsiteNotif ? "toggle-btn on" : "toggle-btn off"}
-                         onClick={() => setInWebsiteNotif(!inWebsiteNotif)}
-                     >
-                         {inWebsiteNotif ? "Enabled" : "Disabled"}
-                     </button>
-                 </div>
-             </div>
-         </div>
+                <div className="settings-notifications">
+                    <label>In-Website Notifications</label>
+                    <button
+                        className={inWebsiteNotif ? "toggle-btn on" : "toggle-btn off"}
+                        onClick={() => setInWebsiteNotif(!inWebsiteNotif)}
+                    >
+                        {inWebsiteNotif ? "Enabled" : "Disabled"}
+                    </button>
+                </div>
+            </div>
+        </div>
     );
 
     const renderPaymentandSecurity = () => (
@@ -255,7 +255,6 @@ export default function Settings() {
         </div>
     );
 
-    // Main return
     return (
         <div className="settings-page-container">
             <h1>Settings</h1>

@@ -3,7 +3,7 @@
 
 import React from 'react';
 import "../../App.css";
-import BridgeIcon from '../../components/BridgeIcon';
+import BridgeIcon from '../../components/Visitor/BridgeIcon';
 import PuzzlesImagePath from '../../assets/puzzles.png';
 
 import { Link } from 'react-router-dom';

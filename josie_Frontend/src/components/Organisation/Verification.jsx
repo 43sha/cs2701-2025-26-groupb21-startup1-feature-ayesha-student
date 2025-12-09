@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../pages/Organisation/FundTracker.css";
+import "../../pages/Organisation/FundTracker.css";
 
 export default function Verification({ onCancel, onVerified }) {
   const [code, setCode] = useState("");
