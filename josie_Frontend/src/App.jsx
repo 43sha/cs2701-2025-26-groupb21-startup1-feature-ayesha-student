@@ -16,20 +16,22 @@ import Opportunities from "./pages/Organisation/Opportunities";
 import FundTracker from "./pages/Organisation/FundTracker";
 import Settings from "./pages/Organisation/Settings";
 
-import StudentDashboard from "./pages/Student/DashboardPage";
-import StudentMyPosts from "./pages/Student/MyPostsPage";
-import StudentMessages from "./pages/Messages/Messages";
-import StudentOpportunities from "./pages/Student/OpportunitiesPage";
-import StudentProgress from "./pages/Student/ProgressPage";
-import StudentSettings from "./pages/Student/SettingsPage";
-import StudentAboutUs from "./pages/Student/AboutUsPage";
-import StudentCreatePost from "./pages/Student/CreatePostPage";
+import StudentUnified from './pages/Student/StudentUnified.jsx';
+//import StudentDashboard from "./pages/Student/DashboardPage";
+//import StudentMyPosts from "./pages/Student/MyPostsPage";
+//import StudentMessages from "./pages/Messages/Messages";
+//import StudentOpportunities from "./pages/Student/OpportunitiesPage";
+//import StudentProgress from "./pages/Student/ProgressPage";
+//import StudentSettings from "./pages/Student/SettingsPage";
+//import StudentAboutUs from "./pages/Student/AboutUsPage";
+//import StudentCreatePost from "./pages/Student/CreatePostPage";
 import StudentSidebar from './components/Student/Sidebar';
 
-import AdminDashboard from "./components/Admin/Dashboard.jsx";
-import AdminReports from "./components/Admin/Reports.jsx"; 
-import AdminAnalytics from "./components/Admin/Analytics.jsx";
-import AdminSettings from "./components/Admin/Settings.jsx";
+import AdminUnified from './pages/Admin/AdminUnified.jsx';
+//import AdminDashboard from "./components/Admin/Dashboard.jsx";
+//import AdminReports from "./components/Admin/Reports.jsx"; 
+//import AdminAnalytics from "./components/Admin/Analytics.jsx";
+//import AdminSettings from "./components/Admin/Settings.jsx";
 import AdminSidebar from './components/Admin/Sidebar.jsx';
 
 import './App.css';
@@ -103,20 +105,18 @@ const AppContent = () =>  {
             <Route path="/settings" element={<Settings />} />
 
             {/* Student side Dashboard Routes */}
-            <Route path="/StudentDashboard" element={<StudentDashboard />} />
+            {/* <Route path="/StudentDashboard" element={<StudentDashboard />} />
             <Route path="/Messages" element={<StudentMessages />} />
             <Route path="/student/myposts" element={<StudentMyPosts />} />
             <Route path="/student/opportunities" element={<StudentOpportunities />} />
             <Route path="/student/progress" element={<StudentProgress />} />
             <Route path="/student/settings" element={<StudentSettings />} />
             <Route path="/student/aboutus" element={<StudentAboutUs />} />
-            <Route path="/student/createpost" element={<StudentCreatePost />} />
+            <Route path="/student/createpost" element={<StudentCreatePost />} /> */}
+            <Route path="/Student/*" element={<StudentUnified />} /> 
 
             {/* Admin side Dashboard Routes */}
-            <Route path="/AdminDashboard" element={<AdminDashboard />} />
-            <Route path="/admin/reports" element={<AdminReports />} />
-            <Route path="/admin/analytics" element={<AdminAnalytics />} />
-            <Route path="/admin/settings" element={<AdminSettings />} />
+            <Route path="/AdminDashboard" element={<AdminUnified />} />
           </Routes>
         </div>
         </div>
