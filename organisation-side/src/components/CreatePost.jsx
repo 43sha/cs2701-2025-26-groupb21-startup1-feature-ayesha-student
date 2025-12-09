@@ -128,8 +128,6 @@ export default function CreatePost({ onClose, type, onCreate }) {
                 <input name="payment" value={form.payment} onChange={handleChange} placeholder="£20" />
               </label>
             )}
-            
-            {/* 🛑 FILE UPLOAD SECTION REMOVED FOR 'TESTER' AND 'MY PROJECTS' 🛑 */}
 
             <div className="row">
               <label>

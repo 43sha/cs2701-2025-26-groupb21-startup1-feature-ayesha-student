@@ -216,8 +216,8 @@ export default function Settings() {
                             type="text" 
                             value={cardNumber} 
                             onChange={(e) => validateCardNumber(e.target.value)}
-                            onKeyPress={handleNumberInput} // 🟢 NUMBERS ONLY
-                            maxLength="16" // 🟢 MAX LENGTH
+                            onKeyPress={handleNumberInput}
+                            maxLength="16"
                             placeholder="XXXX XXXX XXXX XXXX"
                             className={cardNumberError ? 'input-error' : ''}
                         />
@@ -229,8 +229,8 @@ export default function Settings() {
                             type="text" 
                             value={expiryDate} 
                             onChange={(e) => validateExpiryDate(e.target.value)} 
-                            onKeyPress={handleNumberInput} // 🟢 NUMBERS ONLY
-                            maxLength="5" // 🟢 MAX LENGTH
+                            onKeyPress={handleNumberInput}
+                            maxLength="5"
                             placeholder="MM/YY"
                             className={expiryDateError ? 'input-error' : ''}
                         />

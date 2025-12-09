@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Pie } from "react-chartjs-2"; 
-// Note: Assuming ChartJS registration (ArcElement, Tooltip, Legend) is done in FundTracker.jsx
 
 export default function SuccessRateAnalytics({ transactions, onClose }) {
     
@@ -71,12 +70,12 @@ export default function SuccessRateAnalytics({ transactions, onClose }) {
                         
                         <h3>Project Success Rate: {successRate.toFixed(1)}%</h3>
                         
-                        {/* 🟢 MODIFIED: Added a container with constrained dimensions (300px x 300px) */}
+                        {/* Added a container with constrained dimensions (300px x 300px) */}
                         <div style={{ padding: '20px', width: '300px', height: '300px', margin: '0 auto' }}>
                             <Pie data={successRateData} options={chartOptions} />
                         </div>
                         
-                        {/* 🟢 RE-ADDED: The detailed success/failure count line */}
+                        {/* The detailed success/failure count line */}
                         <p style={{ marginTop: '5px', fontSize: '15px', color: '#555' }}>
                             Successful projects: {stats.success} | Unsuccessful projects: {stats.failure} </p>
 

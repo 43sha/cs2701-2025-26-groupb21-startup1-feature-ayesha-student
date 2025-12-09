@@ -1,5 +1,5 @@
 import React from "react";
-import "./CreatePost.css"; // Using this CSS file as per your setup
+import "./CreatePost.css";
 
 export default function ApplicationsModal({ post, onClose, onUpdateApplicationStatus }) {
   const applications = post.applicants || [];
@@ -11,7 +11,6 @@ export default function ApplicationsModal({ post, onClose, onUpdateApplicationSt
   // This function now calls the prop passed from Opportunities.jsx
   const handleStatusChange = (studentId, newStatus) => {
     if (onUpdateApplicationStatus) {
-      // 🟢 Use post.id and app.studentId (or email if you prefer, just be consistent)
       onUpdateApplicationStatus(post.id, studentId, newStatus);
     }
   };
@@ -39,8 +38,8 @@ export default function ApplicationsModal({ post, onClose, onUpdateApplicationSt
             <p className="no-applications">No applications yet.</p>
           ) : (
             <div className="applications-list">
-              {applications.map((app) => ( // removed idx
-                // 🟢 ADDED DYNAMIC CLASS FOR COLOR
+              {applications.map((app) => (
+                // ADDED DYNAMIC CLASS FOR COLOR
                 <div key={app.studentId} className={`application-card ${app.status}`}> 
                   <div className="app-header">
                     <div>
@@ -52,12 +51,10 @@ export default function ApplicationsModal({ post, onClose, onUpdateApplicationSt
                     <div className="status-selector">
                         <select 
                             value={app.status}
-                            // 🟢 Use app.studentId
                             onChange={(e) => handleStatusChange(app.studentId, e.target.value)}
                             className="status-dropdown" 
                             style={{ width: '120px', padding: '8px 10px' }} 
                         >
-                            {/* 🟢 REMOVED "reviewed" */}
                             <option value="pending">Pending</option>
                             <option value="accepted">Accepted</option>
                             <option value="rejected">Rejected</option>
