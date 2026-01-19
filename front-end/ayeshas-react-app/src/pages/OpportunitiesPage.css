@@ -1,0 +1,233 @@
+/* Opportunities Container */
+.opportunities-container {
+  padding: 1rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .opportunities-container {
+    padding: 1.5rem 2.5rem;
+  }
+}
+
+/* Opportunities Header */
+.opportunities-header {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  text-align: center;
+}
+
+/* Opportunities List */
+.opportunities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Opportunity Card */
+.opportunity-card {
+  background-color: white;
+  padding: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .opportunity-card {
+    flex-direction: row;
+  }
+}
+
+.opportunity-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+/* Opportunity Info */
+.opportunity-info {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .opportunity-info {
+    margin-bottom: 0;
+    width: 60%;
+  }
+}
+
+.opportunity-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #312e81;
+  cursor: pointer;
+  margin: 0 0 0.25rem 0;
+}
+
+.opportunity-sponsor {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0.25rem 0;
+}
+
+.sponsor-name {
+  font-weight: 500;
+  color: #374151;
+}
+
+.opportunity-focus {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0.25rem 0;
+}
+
+.focus-text {
+  color: #6366f1;
+}
+
+/* Opportunity Actions */
+.opportunity-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .opportunity-actions {
+    width: 40%;
+    align-items: flex-end;
+  }
+}
+
+/* Opportunity Badges */
+.opportunity-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.opportunity-type {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.opportunity-amount {
+  color: #16a34a;
+}
+
+/* Opportunity Deadline */
+.opportunity-deadline {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.deadline-date {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Apply Button */
+.apply-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.apply-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.apply-btn-applied {
+  background-color: #4f46e5;
+}
+
+.apply-btn-applied:hover {
+  background-color: #4338ca;
+}
+
+/* Bookmark Button */
+.bookmark-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: white;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookmark-btn:hover {
+  background-color: #fee2e2;
+}
+
+.bookmark-btn-saved {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.bookmark-btn-saved:hover {
+  background-color: #dc2626;
+}
+
+.bookmark-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+/* Saved Posts Button */
+.saved-posts-btn {
+  margin-top: 1rem;
+  width: 100%;
+  background-color: #f97316;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.saved-posts-btn:hover {
+  background-color: #ea580c;
+}

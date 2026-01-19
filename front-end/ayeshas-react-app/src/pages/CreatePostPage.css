@@ -1,0 +1,242 @@
+/* Create Post Container */
+.createpost-container {
+  padding: 1.5rem;
+}
+
+/* Alert Message */
+.alert-message {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 250px;
+  z-index: 1000;
+}
+
+.alert-close {
+  margin-left: 1rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #065f46;
+}
+
+.alert-close:hover {
+  opacity: 0.7;
+}
+
+/* Create Post Header */
+.createpost-header {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+/* Create Post Form */
+.createpost-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Label */
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+/* Form Input */
+.form-input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  transition: all 0.15s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Form Textarea */
+.form-textarea {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  resize: vertical;
+  transition: all 0.15s;
+  outline: none;
+  font-family: inherit;
+}
+
+.form-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Thumbnail Section */
+.thumbnail-section {
+  margin-bottom: 1.5rem;
+}
+
+/* File Input */
+.file-input {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  color: #374151;
+}
+
+.file-input::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  cursor: pointer;
+}
+
+.file-input::file-selector-button:hover {
+  background-color: #e9d5ff;
+}
+
+/* Thumbnail Preview Container */
+.thumbnail-preview-container {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background-color: #f9fafb;
+}
+
+.preview-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+.preview-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.preview-image {
+  width: 8rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-help-text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* File Upload Section */
+.file-upload-section {
+  margin-bottom: 1rem;
+}
+
+/* File Input Multiple */
+.file-input-multiple {
+  display: block;
+  width: 100%;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.file-input-multiple::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #eef2ff;
+  color: #4338ca;
+  cursor: pointer;
+}
+
+.file-input-multiple::file-selector-button:hover {
+  background-color: #e0e7ff;
+}
+
+/* Form Actions */
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Save Draft Button */
+.save-draft-btn {
+  width: 100%;
+  background-color: #fb923c;
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.save-draft-btn:hover {
+  background-color: #c2410c;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+/* Publish Button */
+.publish-btn {
+  width: 100%;
+  background-color: #16a34a;
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.publish-btn:hover {
+  background-color: #15803d;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}

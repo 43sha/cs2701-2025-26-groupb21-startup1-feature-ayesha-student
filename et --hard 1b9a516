@@ -1,0 +1,16 @@
+[33m1b9a516[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/ayesha-student[m[33m, [m[1;31morigin/feature/ayesha-student[m[33m)[m fixed the styling and made it so that when u click the pages it doesnt lead you to an error
+[33mc3fd052[m created the sidebar with all of the components and started on the progress page
+[33mca661ab[m reset my code and added student dashboard heading
+[33m3d0d743[m deleted everything and started again using react
+[33m9740827[m i have added a shaddow to the button when hovered over and changed the pointer
+[33m447989f[m i have added conventions to buttons
+[33mda24e3f[m created the my posts page
+[33mf3905d3[m i have made a home button
+[33m674a9b3[m ayeshas page
+[33m051c2ee[m Update README.md
+[33m3df34b0[m Update README.md
+[33m9f7a89c[m add online IDE url
+[33md84ef3b[m Add files via upload
+[33m4db52df[m Update README.md
+[33m7b477de[m Update README.md
+[33m0454cf4[m Initial commit
