@@ -29,6 +29,11 @@ Aishka|  2407169   |--------------|
 Ayesha|  2421306   |--------------|
 Josie |  2412544   |--------------|
 Ehsan |  2456473   |--------------|
+Name  | Student ID | Feature Contribution                    |
+Aishka|  2407169   |Organisation/Sponsor side                |
+Ayesha|  2421306   |Student side                             |
+Josie |  2412544   |Visitor side & Communication/Notification|
+Ehsan |  2456473   |Admin side                               |
 
 
 ---
